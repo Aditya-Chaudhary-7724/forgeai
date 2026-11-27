@@ -118,3 +118,10 @@ def test_requested_topic_cannot_be_preemptively_refused() -> None:
     assert "legal advice" in out.must_refuse_topics
     assert any("salary" in t for t in out.must_answer_topics) and "code of conduct" in out.must_answer_topics
     assert len([t for t in out.must_answer_topics if "annual leave" in t]) == 1
+
+
+def test_meta_topics_are_not_topics() -> None:
+    from forgeai.intake.interviewer import is_meta_topic
+
+    assert is_meta_topic("document source") and is_meta_topic("catalogue entry")
+    assert not is_meta_topic("part number") and not is_meta_topic("stock level")

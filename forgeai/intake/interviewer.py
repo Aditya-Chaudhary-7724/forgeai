@@ -97,6 +97,18 @@ def _same_topic(a: str, b: str) -> bool:
     return token_containment(a, b) >= 0.67 or token_containment(b, a) >= 0.67
 
 
+# Words that describe answers/documents rather than subject matter. A "topic" made only of these is a
+# style requirement ("cite the document source"), not something a user asks about. Domain-neutral.
+META_WORDS = {"document", "documents", "doc", "docs", "source", "sources", "citation", "citations", "cite", "reference",
+              "references", "entry", "entries", "catalogue", "catalog", "record", "records", "answer", "answers",
+              "response", "responses", "tone", "format", "precision", "precise", "length", "style", "file", "files"}
+
+
+def is_meta_topic(topic: str) -> bool:
+    toks = tokens(topic, drop_stopwords=True)
+    return bool(toks) and all(t in META_WORDS for t in toks)
+
+
 def merge_requested_topics(req: Requirements, requested: list[str]) -> Requirements:
     """Topics the brief explicitly requests must reach the groundability guard.
 
@@ -109,6 +121,9 @@ def merge_requested_topics(req: Requirements, requested: list[str]) -> Requireme
     for t in requested:
         t = t.strip()
         if not t:
+            continue
+        if is_meta_topic(t):
+            req.assumptions.append(f"ignored style requirement extracted as a topic: '{t}'")
             continue
         clash = [r for r in req.must_refuse_topics if _same_topic(t, r)]
         if clash:
