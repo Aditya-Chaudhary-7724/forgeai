@@ -126,7 +126,36 @@ UI: `FORGEAI_API_KEY=... streamlit run ui/app.py`. It calls the API only, never 
 
 ## Demo results (qwen2.5:7b, unattended, judge = qwen2.5:7b)
 
-DEMO_RESULTS_PLACEHOLDER
+All three runs are cold (no LLM cache) with `--unattended` and the default `max_iters=3`, `patience=1`. They are
+committed in `runs/`. Each eval set has about 24 cases with roughly a 75/25 train/held-out split, so **one
+held-out case is worth about 14–17 points**.
+
+| demo | tools chosen | flagged gaps (by the guard) | overall | train | held-out | answerable / OOS / edge | judge calibration (halluc. caught / wrong-refusal caught / good passed) | optimizer | wall time · tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| `hr_policy` (3 PDFs) | none | salary bands and bonuses; annual bonus percentages | **79.2%** | 72.2% | 100% | 91.7 / 85.7 / 40.0% | 100 / 100 / 75% | 1 patch (over-refusal clause), no gain, reverted | 6.2 min · 94k |
+| `ship_spares` (CSV + 2 PDFs) | csv_lookup, calculator | stock level | **83.3%** | 82.4% | 85.7% | 91.7 / 100 / 50.0% | 100 / 100 / 100% | 1 patch (completeness rule), no gain, reverted | 7.6 min · 145k |
+| `community_garden` (md + txt + csv, an unseen-style domain) | weather | soil test results | **82.6%** | 76.5% | 100% | 91.7 / 85.7 / 50.0% | 100 / 100 / 100% | 1 patch (completeness rule), no gain, reverted | 6.6 min · 102k |
+
+**Reading these numbers honestly**
+
+- **The optimizer did not improve any final agent.** In each demo the single targeted patch left the train score
+  unchanged, so it was reverted. Early stopping (patience 1) then ended the loop. All three reports show this,
+  and `iteration_log.json` holds every diff. With a 7B model, an extra prompt rule often has no measurable effect.
+  An earlier spares run showed a patch that *lowered* the train score, and it was reverted.
+- **Held-out scores above train are noise, not generalisation.** The held-out splits have 6–7 cases.
+- **Edge cases are the weakest category, at 40–50%.**
+  - Multi-document questions need facts from two documents.
+  - Ambiguous rephrasings sometimes change the question's meaning (a limitation of eval generation).
+  - The agent sometimes refuses instead of calling `csv_lookup`.
+- **HR judge calibration passed 3 of 4 known-good probes.** The LLM judge still makes some false-negative errors.
+  Remaining judge disagreements (2 on HR, 3 on spares) are counted in each report.
+- **Remaining failure root causes:**
+  - HR: 3 WRONG_REFUSAL, 2 PROMPT_DEFECT.
+  - Spares: 4 PROMPT_DEFECT.
+  - Garden: 3 PROMPT_DEFECT, 1 WRONG_REFUSAL.
+- The garden run was the generality test: a different domain and different file types (md, txt, csv), and a brief
+  that justifies the live-weather tool. It initially exposed two false gaps, which were fixed in the pipeline and
+  not in the data ([ai-usage bug 20](docs/ai-usage.md)).
 
 ## Design trade-offs (details in [docs/decisions.md](docs/decisions.md))
 

@@ -1,0 +1,176 @@
+{
+  "thresholds": {
+    "low": 0.45,
+    "high": 0.6
+  },
+  "items": [
+    {
+      "topic": "leave entitlements",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6754,
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#0",
+        "leave_policy.pdf#1",
+        "leave_policy.pdf#3",
+        "leave_policy.pdf#4",
+        "leave_policy.pdf#5"
+      ],
+      "reason": "The evidence provides comprehensive details on various types of leave entitlements for shore-based employees.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "business travel rules",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7226,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#0",
+        "travel_expenses_policy.pdf#1",
+        "travel_expenses_policy.pdf#4",
+        "travel_expenses_policy.pdf#5"
+      ],
+      "reason": "The evidence provides detailed information on the approval process, travel modes, expense claims, and reimbursement rates for business travel.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "expense claims",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.8111,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#5",
+        "travel_expenses_policy.pdf#3",
+        "travel_expenses_policy.pdf#4"
+      ],
+      "reason": "The evidence provides clear guidelines on submitting expense claims, including requirements for receipts, daily allowances, and reimbursement of ground transport.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "code of conduct",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7802,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#0",
+        "code_of_conduct.pdf#2",
+        "code_of_conduct.pdf#3",
+        "code_of_conduct.pdf#4",
+        "code_of_conduct.pdf#5"
+      ],
+      "reason": "The evidence covers the purpose, disciplinary actions, confidentiality, conflicts of interest, and harassment policies of the code of conduct.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "salary bands and bonuses",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.5541,
+      "evidence_chunk_ids": [],
+      "reason": "None of the provided evidence chunks discuss salary bands or bonuses.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "how to request leave",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7658,
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5"
+      ],
+      "reason": "The evidence provides clear guidelines on how to request leave, including submission process and approval timelines.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "flight expenses",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7471,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#1",
+        "travel_expenses_policy.pdf#4",
+        "travel_expenses_policy.pdf#3",
+        "travel_expenses_policy.pdf#5"
+      ],
+      "reason": "The evidence provides details on flight class, ground transport, meal allowances, and receipt requirements, which are all relevant to flight expenses.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "hotel expenses",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7479,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#2",
+        "travel_expenses_policy.pdf#3",
+        "travel_expenses_policy.pdf#4"
+      ],
+      "reason": "The evidence provides specific details on hotel costs, meal allowances, and ground transport expenses, which directly answer questions about hotel expenses.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "per diem allowances",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.8044,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#3"
+      ],
+      "reason": "The evidence directly states the daily meal allowance and conditions for receiving it, which answers typical questions about per diem allowances.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "mileage claims",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7412,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#4"
+      ],
+      "reason": "The evidence directly states the reimbursement rate for private car mileage and the requirement to keep receipts, which are key aspects of mileage claims.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "annual bonus percentages",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.5844,
+      "evidence_chunk_ids": [],
+      "reason": "None of the provided evidence chunks contain information about annual bonus percentages.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "gifts and hospitality",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6504,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#1"
+      ],
+      "reason": "The evidence directly addresses the policies regarding gifts and hospitality, including value limits and declaration requirements.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "conflicts of interest",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7683,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#2"
+      ],
+      "reason": "The evidence directly addresses the declaration and handling of conflicts of interest.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "harassment reporting",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7595,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#3"
+      ],
+      "reason": "The document clearly outlines the process for reporting harassment and the timeline for investigations.",
+      "decided_by": "llm"
+    }
+  ]
+}

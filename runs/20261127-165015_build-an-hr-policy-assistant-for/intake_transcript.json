@@ -1,0 +1,77 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Do the documents provide specific salary bands and annual bonus percentages for each job grade, or are these details to be derived from other sources?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The documents do not provide specific salary bands and annual bonus percentages for each job grade. These details are likely to be found in a separate compensation policy or HR database."
+    },
+    {
+      "question": "Should the assistant be able to answer questions about salary bands and annual bonus percentages, or should it only refer to the leave and travel policies?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should be able to answer questions about salary bands and annual bonus percentages, as these are a common query from employees."
+    },
+    {
+      "question": "Are there any specific leave entitlements or rules that differ between the Singapore and Rotterdam offices, or are the policies uniform?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The policies are uniform and apply to all shore-based employees, regardless of location."
+    },
+    {
+      "question": "Can the assistant provide examples of how to request leave, or should it direct users to the 'Requesting Leave' section of the leave policy document?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should direct users to the 'Requesting Leave' section of the leave policy document for detailed instructions on how to request leave."
+    },
+    {
+      "question": "Are there any specific rules or guidelines for business travel and expense claims that are not covered in the provided documents, or should the assistant only refer to the provided documents?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The provided documents cover all relevant rules and guidelines for business travel and expense claims. The assistant should only refer to these documents."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 3): Is the assistant expected to handle any live data or today's date in its responses, or should it always provide static information?",
+    "skipped (low information value 3): Is there a specific tone or style that the assistant should adopt when answering questions, or should it remain neutral and formal?"
+  ],
+  "clarifications": [
+    {
+      "question": "Do the documents provide specific salary bands and annual bonus percentages for each job grade, or are these details to be derived from other sources?",
+      "answer": "The documents do not provide specific salary bands and annual bonus percentages for each job grade. These details are likely to be found in a separate compensation policy or HR database.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Should the assistant be able to answer questions about salary bands and annual bonus percentages, or should it only refer to the leave and travel policies?",
+      "answer": "The assistant should be able to answer questions about salary bands and annual bonus percentages, as these are a common query from employees.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Are there any specific leave entitlements or rules that differ between the Singapore and Rotterdam offices, or are the policies uniform?",
+      "answer": "The policies are uniform and apply to all shore-based employees, regardless of location.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Can the assistant provide examples of how to request leave, or should it direct users to the 'Requesting Leave' section of the leave policy document?",
+      "answer": "The assistant should direct users to the 'Requesting Leave' section of the leave policy document for detailed instructions on how to request leave.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Are there any specific rules or guidelines for business travel and expense claims that are not covered in the provided documents, or should the assistant only refer to the provided documents?",
+      "answer": "The provided documents cover all relevant rules and guidelines for business travel and expense claims. The assistant should only refer to these documents.",
+      "source": "default",
+      "information_value": 4
+    }
+  ]
+}
