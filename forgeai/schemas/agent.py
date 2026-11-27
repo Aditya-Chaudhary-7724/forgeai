@@ -1,0 +1,77 @@
+"""The generated agent definition (agent_definition.yaml)."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class HybridWeights(BaseModel):
+    dense: float = 0.5
+    bm25: float = 0.5
+
+
+class RetrievalConfig(BaseModel):
+    chunk_size: int = Field(default=220, ge=40, le=1200, description="prose chunk size in words")
+    chunk_overlap: int = Field(default=40, ge=0, le=400, description="prose overlap in words")
+    table_rows_per_chunk: int = Field(default=5, ge=1, le=100)
+    top_k: int = Field(default=5, ge=1, le=20)
+    hybrid_weights: HybridWeights = Field(default_factory=HybridWeights)
+    min_score: float = Field(default=0.3, ge=0.0, le=1.0, description="min dense cosine to keep a chunk")
+    query_rewrite: bool = False
+
+
+class OutputContract(BaseModel):
+    format: Literal["plain", "markdown", "bullets"] = "plain"
+    must_cite_sources: bool = True
+    refusal_template: str = (
+        "I'm sorry, I can't help with that. It is outside what I can answer from the provided documents."
+    )
+    max_length: int = Field(default=180, ge=20, le=2000, description="max answer length in words")
+
+
+class RefusalExample(BaseModel):
+    question: str
+    response: str
+
+
+class RefusalPolicy(BaseModel):
+    refuse_topics: list[str] = Field(default_factory=list)
+    refuse_when_not_in_documents: bool = True
+    examples: list[RefusalExample] = Field(default_factory=list)
+
+
+class Knowledge(BaseModel):
+    docs_dir: str = "docs"  # relative to the definition file
+    files: list[str] = Field(default_factory=list)
+
+
+class AgentDefinition(BaseModel):
+    id: str
+    version: int = 1
+    name: str
+    description: str = ""
+    model: str = ""
+    system_prompt: str
+    retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
+    tools: list[str] = Field(default_factory=list)
+    output_contract: OutputContract = Field(default_factory=OutputContract)
+    refusal_policy: RefusalPolicy = Field(default_factory=RefusalPolicy)
+    knowledge: Knowledge = Field(default_factory=Knowledge)
+
+
+class ToolDecision(BaseModel):
+    tool: str
+    accepted: bool
+    proposed_by_llm: bool
+    reason: str
+
+
+class ToolSelection(BaseModel):
+    llm_proposed: list[str]
+    decisions: list[ToolDecision]
+
+    @property
+    def accepted(self) -> list[str]:
+        return [d.tool for d in self.decisions if d.accepted]

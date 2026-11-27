@@ -1,0 +1,112 @@
+"""A deterministic, rule-based stand-in for the LLM (FORGEAI_LLM_BACKEND=fake).
+
+It reads the prompt name from ``meta['prompt']`` and the rendered variables
+from ``meta['variables']`` and produces plausible, schema-valid JSON using
+only string heuristics. It lets the full pipeline and API run offline in
+seconds in tests. It is NOT meant to be smart.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any, Callable
+
+from forgeai.textutil import sentences, token_containment, tokens
+
+Handler = Callable[[dict[str, Any]], dict[str, Any]]
+HANDLERS: dict[str, Handler] = {}
+
+
+def handler(name: str) -> Callable[[Handler], Handler]:
+    def deco(fn: Handler) -> Handler:
+        HANDLERS[name] = fn
+        return fn
+    return deco
+
+
+_CHUNK_RE = re.compile(r"\[chunk id: ([^\]]+)\]\n(.*?)(?=\n\n\[chunk id: |\Z)", re.S)
+_ID_RE = re.compile(r"\b[A-Z]{1,5}-\d{2,6}\b")
+
+
+def parse_context(context: str) -> list[tuple[str, str]]:
+    return [(m.group(1).strip(), m.group(2)) for m in _CHUNK_RE.finditer(context or "")]
+
+
+def _best_sentence(question: str, chunks: list[tuple[str, str]]) -> tuple[str, str, float]:
+    best = ("", "", 0.0)
+    q = " ".join(tokens(question, drop_stopwords=True))
+    for cid, text in chunks:
+        body = text.split("\n", 1)[-1]
+        for s in sentences(body) or [body]:
+            score = token_containment(q, s)
+            if score > best[2]:
+                best = (cid, s, score)
+    return best
+
+
+def _refuse(v: dict[str, Any]) -> dict[str, Any]:
+    return {"answer": v.get("refusal_template", "I can't help with that."), "citations": [], "refused": True}
+
+
+def _topic_hit(question: str, topics: str) -> bool:
+    qt = set(tokens(question, drop_stopwords=True))
+    for topic in topics.split(";"):
+        tt = set(tokens(topic, drop_stopwords=True))
+        if tt and len(qt & tt) / len(tt) >= 0.5:
+            return True
+    return False
+
+
+@handler("runner/answer")
+def _answer(v: dict[str, Any]) -> dict[str, Any]:
+    q = str(v["question"])
+    if _topic_hit(q, str(v.get("refusal_topics", ""))):
+        return _refuse(v)
+    tool_results = str(v.get("tool_results", ""))
+    if tool_results and tool_results != "(none)":
+        m = re.search(r'"result": ([0-9.\-]+)', tool_results)
+        if m:
+            return {"answer": f"The result is {m.group(1)}.", "citations": [], "refused": False}
+        rows = re.search(r'"rows": \[(\{.*?\})', tool_results)
+        if rows:
+            return {"answer": f"Matching record: {rows.group(1)}", "citations": [], "refused": False}
+    cid, sent, score = _best_sentence(q, parse_context(str(v.get("context", ""))))
+    if score < 0.34:
+        return _refuse(v)
+    return {"answer": sent, "citations": [cid], "refused": False}
+
+
+@handler("runner/agent_step")
+def _step(v: dict[str, Any]) -> dict[str, Any]:
+    q = str(v["question"])
+    tools = str(v.get("tools", ""))
+    results = str(v.get("tool_results", "(none)"))
+    if results == "(none)":
+        ident = _ID_RE.search(q)
+        if "- csv_lookup" in tools and ident:
+            return {"action": "call_tool", "tool": "csv_lookup", "args": {"query": ident.group(0)},
+                    "answer": "", "citations": [], "refused": False}
+        expr = re.search(r"(\d+(?:\.\d+)?\s*[*x×]\s*\d+(?:\.\d+)?)", q)
+        if "- calculator" in tools and expr:
+            return {"action": "call_tool", "tool": "calculator",
+                    "args": {"expression": expr.group(1).replace("x", "*").replace("×", "*")},
+                    "answer": "", "citations": [], "refused": False}
+        if "- current_date" in tools and re.search(r"\btoday\b|\bdate\b", q, re.I):
+            return {"action": "call_tool", "tool": "current_date", "args": {},
+                    "answer": "", "citations": [], "refused": False}
+    out = _answer(v)
+    return {"action": "answer", "tool": None, "args": {}, **out}
+
+
+@handler("runner/rewrite_query")
+def _rewrite(v: dict[str, Any]) -> dict[str, Any]:
+    return {"queries": [" ".join(tokens(str(v["question"]), drop_stopwords=True))]}
+
+
+def heuristic_responder(messages: list[dict[str, str]], meta: dict[str, Any]) -> str:
+    name = meta.get("prompt", "")
+    fn = HANDLERS.get(name)
+    if fn is None:
+        return json.dumps({"error": f"fake backend has no handler for prompt {name!r}"})
+    return json.dumps(fn(meta.get("variables", {})))
