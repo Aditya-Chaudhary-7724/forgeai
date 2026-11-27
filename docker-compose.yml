@@ -1,0 +1,70 @@
+# docker compose up  ->  api (FastAPI) + postgres + ollama (+ one-shot model pull)
+# On macOS, containerised Ollama has no Metal GPU and is slow. To use the host's Ollama instead:
+#   OLLAMA_HOST=http://host.docker.internal:11434 docker compose up api postgres
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-forgeai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-forgeai-dev-password}
+      POSTGRES_DB: ${POSTGRES_DB:-forgeai}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-forgeai} -d ${POSTGRES_DB:-forgeai}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11435:11434"   # host port 11435 so it doesn't clash with a host Ollama on 11434
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${FORGEAI_MODEL:-qwen2.5:7b}"]
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-forgeai}:${POSTGRES_PASSWORD:-forgeai-dev-password}@postgres:5432/${POSTGRES_DB:-forgeai}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      FORGEAI_LLM_BACKEND: ${FORGEAI_LLM_BACKEND:-ollama}
+      FORGEAI_MODEL: ${FORGEAI_MODEL:-qwen2.5:7b}
+      FORGEAI_JUDGE_MODEL: ${FORGEAI_JUDGE_MODEL:-qwen2.5:7b}
+      FORGEAI_API_KEY: ${FORGEAI_API_KEY:?set FORGEAI_API_KEY in .env}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.groq.com/openai/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      FORGEAI_MAX_UPLOAD_MB: ${FORGEAI_MAX_UPLOAD_MB:-10}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - runs:/app/runs
+      - hfcache:/app/.cache
+
+volumes:
+  pgdata:
+  ollama:
+  runs:
+  hfcache:

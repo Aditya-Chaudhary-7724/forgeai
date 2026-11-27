@@ -92,3 +92,16 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - Judge calibration: hallucinated-fact catch rate 1.0, wrong-refusal 1.0, known-good pass rate 1.0. The LLM-only
   hallucination catch rate was also 1.0 on these easy probes.
 - 24 cases were generated in 38 s and evaluated in 121 s on an M-series Mac with 16 GB.
+
+### Verification V1: docker compose (2026-11-27)
+- `docker compose up` brought up postgres (healthy), ollama (healthy), ollama-pull (pulled `qwen2.5:0.5b` for the
+  test) and api (healthy). Alembic migrated Postgres to `0001_initial`.
+- A real build was then submitted through `POST /builds`, with the containerised API pointed at the host's Ollama
+  (`OLLAMA_HOST=http://host.docker.internal:11434`, qwen2.5:3b). It succeeded. Chat returned 200, eval 201, and
+  Postgres held 1 build, 1 iteration, 43 eval_result rows and 32 change_log rows.
+- **Assumption A6:** containerised Ollama on macOS has no Metal GPU and is far slower. The compose file documents
+  the host-Ollama override. On Linux with a GPU you would add the GPU device reservation to the `ollama` service.
+- **Observation:** with qwen2.5:3b the build scored 55% overall and *wrongly* flagged "sick leave entitlement"
+  as unsupported. This is why the 3b model is used only for quick dev runs and the demos use 7b.
+- Compose requires `FORGEAI_API_KEY` even for `docker compose build` (`${FORGEAI_API_KEY:?}`). This is intended:
+  the API must never start without a key.
