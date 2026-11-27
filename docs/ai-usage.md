@@ -1,0 +1,45 @@
+# AI usage log
+
+This project was built with an AI coding assistant. This file records every
+**uncertain assumption** made during the build and every **bug / failing test**
+hit, with how it was fixed, so a human reviewer can verify each one.
+
+## Assumptions to verify
+
+| # | Assumption | Where | How to verify |
+|---|-----------|-------|---------------|
+| A1 | Chunk sizes are measured in **words** (not tokenizer tokens); ~0.75 words/token is close enough for budgeting a 8k context. | `forgeai/rag/chunker.py` | Inspect `runs/*/agent_definition.yaml` retrieval block vs prompt token counts in `usage.json`. |
+| A2 | `expected_sources` in evals are **document file names**, not chunk ids, so evals stay valid when the optimizer re-chunks. Chunk-level evidence is kept separately in `evidence_chunk_ids`. | `forgeai/schemas/evals.py` | Design note D4 in `docs/decisions.md`. |
+| A3 | bge-small cosine similarities: relevant passages ≈ 0.6–0.8, unrelated ≈ 0.3–0.45 (observed on the fixture corpus). Thresholds (`min_score`, groundability) are derived from that. | `forgeai/intake/groundability.py`, `forgeai/schemas/agent.py` | Smoke run output in this file (Phase 1) and `runs/*/groundability.json` similarity values. |
+| A4 | Ollama is run with `num_ctx=8192` because the default context silently truncates long RAG prompts. | `forgeai/llm/backends.py` | `FORGEAI_NUM_CTX` in `.env.example`. |
+
+## Bugs and failing tests hit during the build
+
+### Bug 1: segfault (exit 139) when faiss is imported before torch (macOS arm64)
+- **Symptom:** the first real-model smoke test crashed with no Python traceback; `faulthandler`
+  pointed inside `torch.nn.functional.embedding`.
+- **Diagnosis:** a minimal repro showed that importing faiss and then sentence-transformers crashes, while the
+  reverse order works. Both libraries bundle an OpenMP runtime.
+- **Fix:** `HybridIndex` imports faiss lazily, after the embedder has run, and `SentenceTransformerEmbedder` imports
+  torch in its constructor. As an extra safeguard `OMP_NUM_THREADS` defaults to 1 in `forgeai/__init__.py`.
+- **Verify:** `python -c "import forgeai.rag"` and then any `forgeai chat` run.
+
+### Bug 2: model returned `{}` / an empty answer
+- **Symptom:** "How many sick days do I get?" came back as a refusal with note "empty answer replaced".
+- **Cause:** the LLM output schema had default values, so Ollama's structured-output grammar did not *require* the
+  keys and the model emitted an empty object.
+- **Fix:** LLM-facing output models (`AnswerOut`, `StepOut`) have **no defaults**, so every key is required.
+
+### Bug 3: invented tool arguments
+- **Symptom:** the calculator received keys such as `toolbench_rapid_prompting`.
+- **Cause:** `args` is a free-form object in the JSON schema, so constrained decoding hallucinated keys.
+- **Fix:** the runner drops undeclared args (and logs a note) before strict validation.
+
+### Bug 4: citation copied from the prompt example
+- **Symptom:** the agent cited `policy.pdf#3`, which was the example id in the prompt.
+- **Fix:** the prompt now says "the exact ids shown after `chunk id:`". The runner always dropped invented ids;
+  the prompt change stops the model producing them.
+
+### Test fix: calculator "never uses eval" test was a string search
+- It matched the docstring "Never uses eval()". It was replaced with an AST walk that checks for calls to `eval`,
+  `exec`, `compile` and `__import__`.
