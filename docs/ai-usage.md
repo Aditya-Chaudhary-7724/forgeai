@@ -151,3 +151,11 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Fix:** only the brief and answers a *human* typed count as evidence (`tool_filter._evidence_text`). The old
   test asserted the opposite and was rewritten (`test_llm_default_answers_are_not_evidence_but_human_answers_are`).
   The spares demo was re-run.
+
+### Bug 17: a correct tool answer was scored "ungrounded"
+- **Symptom:** "Today's date is 2026-11-27." with the `current_date` result `{"date": "2026-11-27"}` scored
+  groundedness 0. "today's" tokenised to `today` + `s`, and neither token is in the tool JSON.
+- **Fix:** single-character tokens are ignored in containment, and the question's wording counts as lexical
+  context. Numbers must still come from the context or the question. Test:
+  `test_tool_answer_restating_question_is_grounded`.
+- All three demos were restarted so they run on identical, final code.

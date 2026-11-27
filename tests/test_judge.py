@@ -138,3 +138,12 @@ def test_self_inconsistent_llm_no_is_overridden_but_contradiction_is_not() -> No
     assert combine(case, checks, negated) == (False, "llm")
     # LLM says the fact is not supported -> stays a fail
     assert combine(case, checks, LLMJudgement(verdict="no", facts_supported=[]))[0] is False
+
+
+def test_tool_answer_restating_question_is_grounded() -> None:
+    score, bad = groundedness("Today's date is 2026-11-27.",
+                              ['{"date": "2026-11-27", "weekday": "Friday", "timezone": "UTC"}'], None,
+                              question="What is today's date?")
+    assert score == 1.0 and not bad
+    # but a number that is in neither context nor question is still ungrounded
+    assert groundedness("Today's date is 2027-01-01.", ['{"date": "2026-11-27"}'], None, "What is today's date?")[0] == 0.0

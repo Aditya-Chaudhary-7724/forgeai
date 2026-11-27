@@ -55,7 +55,8 @@ def groundedness(answer: str, context: list[str], embedder: Embedder | None,
         if not _numbers_supported(s, joined + "\n" + question):  # numbers the user stated are not hallucinated
             ungrounded.append(s)
             continue
-        if token_containment(s, joined) >= GROUND_LEXICAL:
+        # restating the user's own wording is not a hallucination, so the question counts as context lexically
+        if token_containment(s, joined + "\n" + question) >= GROUND_LEXICAL:
             continue
         if ctx_vecs is not None and sent_vecs is not None and float(np.max(ctx_vecs @ sent_vecs[i])) >= dense_thr:
             continue
