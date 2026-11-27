@@ -54,3 +54,10 @@ def test_default_answers_count_but_unknown_tools_rejected() -> None:
     sel = decide_tools(req, "Policy assistant.", _profile(), ["web_search"])
     assert "current_date" in sel.accepted
     assert any(d.tool == "web_search" and not d.accepted for d in sel.decisions)
+
+
+def test_policy_deadlines_do_not_imply_date_tool() -> None:
+    req = Requirements(scope="x", required_capabilities=["date awareness"])
+    req.canonical_capabilities = canonical_capabilities(req.required_capabilities)
+    sel = decide_tools(req, "Answer questions about expense claim deadlines and notice periods.", _profile(), [])
+    assert "current_date" not in sel.accepted

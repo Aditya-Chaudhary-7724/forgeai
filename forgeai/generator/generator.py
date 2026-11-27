@@ -148,11 +148,9 @@ def generate_agent(req: Requirements, profile: CorpusProfile, docs: list[LoadedD
 
     tone = (req.tone or "").lower()
     fmt = "bullets" if "bullet" in tone else "plain"
-    short_scope = re.sub(r"\.$", "", req.scope.strip())[:160]
     contract = OutputContract(
         format=fmt, must_cite_sources=True, max_length=150,
-        refusal_template=("I'm sorry, I can't help with that. I can only answer questions covered by the "
-                          f"provided documents ({short_scope[:100]})."),
+        refusal_template="I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
     )
     defn = AgentDefinition(
         id=agent_id, version=1, name=name, description=desc, model=model, system_prompt=system_prompt,

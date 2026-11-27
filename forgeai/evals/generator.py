@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 import numpy as np
 from pydantic import BaseModel, Field
 
+from forgeai.intake.groundability import check_topic, thresholds_for
 from forgeai.llm import LLMClient, LLMError
 from forgeai.rag.index import HybridIndex
 from forgeai.rag.loaders import LoadedDoc
@@ -26,7 +27,7 @@ from forgeai.textutil import fuzzy_contains, normalize, token_containment, token
 
 TARGET_MIX = {"answerable": 0.5, "out_of_scope": 0.25, "edge": 0.25}
 DEDUP_COSINE = 0.92
-ADJACENT_MAX_SIM = {"hash": 0.6, "default": 0.8}
+ADJACENT_MAX_SIM = {"hash": 0.6, "default": 0.75}
 TEST_FRACTION = 0.25
 
 
@@ -277,6 +278,11 @@ class _Gen:
             if sim >= thr:
                 self.drop(q, "out_of_scope/adjacent", f"too close to corpus chunk {self.index.chunks[i].id} "
                                                        f"(cos {sim:.2f} >= {thr}); may be answerable")
+                continue
+            # second gate: an adjacent question the documents can actually answer is mislabelled -> drop it
+            verdict = check_topic(q, self.index, self.llm, thresholds_for(self.index))
+            if verdict.verdict != "UNSUPPORTED":
+                self.drop(q, "out_of_scope/adjacent", f"groundability says {verdict.verdict}: {verdict.reason}"[:200])
                 continue
             cases.append(EvalCase(id="", question=q.strip(), category="out_of_scope", subtype="adjacent",
                                   expected_refusal=True))

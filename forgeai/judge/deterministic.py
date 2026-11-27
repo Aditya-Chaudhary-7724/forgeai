@@ -98,6 +98,9 @@ def run_checks(case: EvalCase, resp: AgentResponse, retrieved_texts: list[str], 
             checks.vetoes.append("does not cite any expected source")
         used = {tc.tool for tc in resp.tool_calls if tc.error is None}
         missing_tools = [t for t in case.requires_tools if t not in used]
-        if case.requires_tools and len(missing_tools) == len(case.requires_tools):
+        fully_ok = checks.fact_coverage == 1.0 and (checks.groundedness or 0) == 1.0
+        # Not calling the tool is only a defect when the answer is not otherwise correct and grounded
+        # (e.g. the CSV row was already retrieved as context). Mental arithmetic fails the number check anyway.
+        if case.requires_tools and len(missing_tools) == len(case.requires_tools) and not fully_ok:
             checks.vetoes.append(f"required tool not used: {missing_tools}")
     return checks

@@ -104,7 +104,7 @@ def test_pairwise_requires_agreement_across_orders() -> None:
 
 def test_required_tool_veto() -> None:
     case = _case(category="edge", subtype="tool", key_facts=["3750"], requires_tools=["calculator"])
-    c = run_checks(case, _resp("The total is 3750.", cite=False), ["unit_price: 1250"], None,
+    c = run_checks(case, _resp("The total for those units is 3750 dollars.", cite=False), ["unit_price: 1250"], None,
                    refusal_template=TEMPLATE, must_cite=True)
     assert any("required tool not used" in v for v in c.vetoes)
     r = _resp("The total is 3750.", cite=False,
@@ -112,3 +112,17 @@ def test_required_tool_veto() -> None:
                                    result={"expression": "1250*3", "result": 3750})])
     c2 = run_checks(case, r, ["unit_price: 1250"], None, refusal_template=TEMPLATE, must_cite=True)
     assert not c2.vetoes and c2.fact_coverage == 1.0
+
+
+def test_tool_not_required_when_context_already_answers() -> None:
+    case = _case(category="edge", subtype="tool", key_facts=["30"], requires_tools=["csv_lookup"])
+    ctx = ["part_no: AB-1003 | lead_time_days: 30"]
+    c = run_checks(case, _resp("The lead time for part AB-1003 is 30 days."), ctx, None, refusal_template=TEMPLATE,
+                   must_cite=True)
+    assert not c.vetoes
+
+
+def test_decimal_and_stem_normalisation() -> None:
+    from forgeai.textutil import fuzzy_contains, token_containment
+    assert fuzzy_contains("1261.5", "The total is 1261.50 USD")
+    assert token_containment("declaring gifts", "declare any gift") == 1.0
