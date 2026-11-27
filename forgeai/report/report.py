@@ -22,7 +22,8 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
                  requirements: Requirements, groundability: GroundabilityReport, tools: ToolSelection,
                  initial: AgentDefinition, final: AgentDefinition, evalset: EvalSet, baseline: EvalRun,
                  final_run: EvalRun, iterations: IterationLog, calibration: CalibrationReport | None,
-                 usage: UsageReport, wall_time_s: float, intake_log: list[str]) -> str:
+                 usage: UsageReport, wall_time_s: float, intake_log: list[str], tournament=None,  # type: ignore[no-untyped-def]
+                 review_log: list[str] | None = None, budget: dict | None = None) -> str:
     L: list[str] = []
     add = L.append
     b, f = baseline.scorecard, final_run.scorecard
@@ -134,6 +135,9 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
         add("\nNo topic was flagged as unsupported.")
     add("")
 
+    if review_log:
+        add("**Human checkpoint:** " + "; ".join(review_log) + "\n")
+
     # ------------------------------------------------------------ evals
     add("## Eval set\n")
     mix = Counter((c.category, c.subtype) for c in evalset.cases)
@@ -145,10 +149,27 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
     add(f"\n{len(evalset.dropped)} candidate(s) were dropped or trimmed during generation and validation: "
         + "; ".join(f"{k} ({v})" for k, v in reasons.most_common(6)) + ".\n")
 
+    # ------------------------------------------------------------ tournament
+    if tournament is not None:
+        add("## Prompt tournament (train split)\n")
+        add("The candidates differ only in the persona paragraph. Scope, rules, retrieval and tools are identical. "
+            "Ties are broken by the pairwise judge, which runs both orders and needs them to agree.\n")
+        add("| candidate | train pass rate | by category | persona (excerpt) |")
+        add("|---|---|---|---|")
+        for e in tournament.entries:
+            mark = " **(winner)**" if e.name == tournament.winner else ""
+            add(f"| {e.name}{mark} | {_pct(e.train_score)} | "
+                f"{', '.join(f'{k} {_pct(v)}' for k, v in e.by_category.items())} | {_md_escape(e.persona, 120)} |")
+        if tournament.tie_break:
+            add(f"\n{tournament.tie_break}")
+        add("")
+
     # ------------------------------------------------------------ iterations
     add("## Critic-optimizer iterations\n")
     add(f"Stop reason: **{iterations.stop_reason}**. Keep/revert decisions use **train only**. Held-out "
         "failures are never shown to the critic.\n")
+    if budget:
+        add("Budget: " + ", ".join(f"{k}={v}" for k, v in budget.items() if v is not None) + "\n")
     add("| iter | failure counts (train) | target | patch | train before→after | test before→after | kept |")
     add("|---|---|---|---|---|---|---|")
     for it in iterations.iterations:
@@ -250,4 +271,13 @@ def render_from_run(run_dir) -> str:  # type: ignore[no-untyped-def]
         iterations=IterationLog.model_validate(j("iteration_log.json")),
         calibration=CalibrationReport.model_validate(j("judge_calibration.json")) if cal.exists() else None,
         usage=UsageReport.model_validate(j("usage.json")), wall_time_s=float(summary["wall_time_s"]),
-        intake_log=j("intake_transcript.json").get("selection_log", []))
+        intake_log=j("intake_transcript.json").get("selection_log", []),
+        tournament=_load_tournament(d), budget=summary.get("budget"), review_log=(j("requirements_review.json")["log"]
+                                                    if (d / "requirements_review.json").exists() else None))
+
+
+def _load_tournament(d):  # type: ignore[no-untyped-def]
+    from forgeai.optimizer.tournament import TournamentReport
+
+    p = d / "tournament.json"
+    return TournamentReport.model_validate_json(p.read_text(encoding="utf-8")) if p.exists() else None
