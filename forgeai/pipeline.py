@@ -31,11 +31,11 @@ from forgeai.rag import HybridIndex, chunk_corpus, get_embedder
 from forgeai.rag.loaders import SUPPORTED_SUFFIXES
 from forgeai.report import build_report
 from forgeai.runner.agent import AgentRuntime, save_definition
-from forgeai.schemas import EvalRun, IterationRecord
+from forgeai.schemas import EvalRun, IterationRecord, Requirements
 from forgeai.textutil import slugify
 
-STAGES = ["profile", "interview", "requirements", "tools", "groundability", "generate", "evals", "baseline",
-          "calibration", "optimize", "report"]
+STAGES = ["profile", "interview", "requirements", "tools", "groundability", "review", "generate", "evals",
+          "tournament", "baseline", "calibration", "optimize", "report"]
 
 
 @dataclass
@@ -60,6 +60,9 @@ class BuildConfig:
     settings: Settings = field(default_factory=get_settings)
     token_budget: int | None = None  # stop optimising once total tokens exceed this
     time_budget_s: float | None = None
+    # stretch: human checkpoint on requirements (ignored when unattended) and prompt tournament
+    review: Callable[[Requirements], tuple[Requirements, list[str]]] | None = None
+    tournament: bool = False
 
 
 @dataclass
@@ -154,8 +157,15 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
     index_cache = {(retrieval_cfg.chunk_size, retrieval_cfg.chunk_overlap, retrieval_cfg.table_rows_per_chunk): index}
     with usage.stage("groundability"):
         req, ground = apply_groundability(req, index, llm, profile=profile, tools=selection.accepted)
+    review_log: list[str] = []
+    if cfg.review is not None and not cfg.unattended:
+        stage("review")
+        req, review_log = cfg.review(req)
+        log("; ".join(review_log))
     write_json(run_dir / "groundability.json", ground)
     write_json(run_dir / "requirements.json", req)
+    if review_log:
+        write_json(run_dir / "requirements_review.json", {"log": review_log})
     log(f"groundability: {sum(i.verdict == 'SUPPORTED' for i in ground.items)} supported, "
         f"{sum(i.verdict == 'PARTIAL' for i in ground.items)} partial, flagged gaps={[g.topic for g in req.flagged_gaps]}")
 
@@ -174,6 +184,18 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
         evalset = generate_evalset(req, profile, docs, runtime.index, defn.tools, llm, total=cfg.n_evals)
     write_json(run_dir / "evalset.json", evalset)
     log(f"eval set: {len(evalset.cases)} cases, {len(evalset.dropped)} dropped, sha256 {evalset.sha256[:12]}")
+
+    tournament = None
+    if cfg.tournament:
+        from forgeai.optimizer.tournament import run_tournament
+
+        stage("tournament")
+        with usage.stage("tournament"):
+            runtime, tournament, _ = run_tournament(runtime, evalset, judge_llm=judge_llm, llm=llm)
+        write_json(run_dir / "tournament.json", tournament)
+        save_definition(runtime.definition, run_dir / "agent_definition.v1.yaml")
+        log(f"prompt tournament winner: {tournament.winner} "
+            f"({[(e.name, e.train_score) for e in tournament.entries]})")
 
     classifier = make_classifier(llm)
     stage("baseline")
@@ -218,12 +240,14 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
 
     stage("report")
     rep = usage.report()
+    budget = {"tokens": cfg.token_budget, "seconds": cfg.time_budget_s, "min_gain": cfg.min_gain,
+              "patience": cfg.patience, "max_iters": cfg.max_iters}
     write_json(run_dir / "usage.json", rep)
     md = build_report(run_id=run_id, brief=cfg.brief, model=s.model, judge_model=s.judge_model, profile=profile,
                       requirements=req, groundability=ground, tools=selection, initial=defn,
                       final=best_rt.definition, evalset=evalset, baseline=baseline, final_run=final_run,
                       iterations=it_log, calibration=calibration, usage=rep, wall_time_s=time.time() - t0,
-                      intake_log=q_log)
+                      intake_log=q_log, tournament=tournament, review_log=review_log, budget=budget)
     (run_dir / "report.md").write_text(md, encoding="utf-8")
     summary = {
         "run_id": run_id, "agent_id": best_rt.definition.id, "model": s.model, "judge_model": s.judge_model,
@@ -231,6 +255,7 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
         "final_version": best_rt.definition.version, "flagged_gaps": [g.topic for g in req.flagged_gaps],
         "tools": best_rt.definition.tools, "stop_reason": it_log.stop_reason,
         "wall_time_s": round(time.time() - t0, 1), "tokens": rep.total.prompt_tokens + rep.total.completion_tokens,
+        "budget": budget,
     }
     write_json(run_dir / "build_summary.json", summary)
     log("done")

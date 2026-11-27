@@ -94,6 +94,9 @@ def build(
     token_budget: Optional[int] = typer.Option(None, "--token-budget", help="stop optimising beyond N tokens"),
     time_budget: Optional[float] = typer.Option(None, "--time-budget", help="stop optimising after N seconds"),
     run_id: Optional[str] = typer.Option(None, "--run-id"),
+    tournament: bool = typer.Option(False, "--tournament", help="stretch: pick the best of 3 candidate prompts"),
+    review: bool = typer.Option(True, "--review/--no-review",
+                                help="human checkpoint: approve/edit requirements.json (skipped when --unattended)"),
 ) -> None:
     """Build, evaluate and optimise an agent from a brief + documents -> runs/<run_id>/."""
     from forgeai.pipeline import BuildConfig, BuildHooks, run_build
@@ -106,10 +109,22 @@ def build(
                             title="clarifying question", border_style="cyan"))
         return console.input(f"[bold]answer[/] [dim](enter = '{q.default_answer}')[/]: ")
 
+    def review_fn(req):  # type: ignore[no-untyped-def]
+        from rich.syntax import Syntax
+
+        from forgeai.intake.checkpoint import review_requirements
+
+        return review_requirements(
+            req, confirm=lambda p: console.input(f"[bold]{p}[/] "),
+            edit=lambda text: typer.edit(text, extension=".json"),
+            show=lambda text: console.print(Syntax(text, "json", word_wrap=True) if text.lstrip().startswith("{")
+                                            else f"[red]{text}[/]"))
+
     hooks = BuildHooks(stage=lambda st: console.rule(f"[bold]{st}"), log=lambda m: console.print(f"[dim]{m}[/]"))
     cfg = BuildConfig(brief=brief.read_text(encoding="utf-8"), docs_dir=docs, unattended=unattended, asker=ask,
                       max_iters=max_iters, n_evals=n_evals, patience=patience, min_gain=min_gain,
-                      run_id=run_id, settings=settings, token_budget=token_budget, time_budget_s=time_budget)
+                      run_id=run_id, settings=settings, token_budget=token_budget, time_budget_s=time_budget,
+                      review=review_fn if review else None, tournament=tournament)
     res = run_build(cfg, hooks)
     t = Table("", "overall", "train", "test", *sorted(res.final["by_category"]), title=f"run {res.run_id}")
     for label, sc in (("baseline", res.baseline), ("final", res.final)):

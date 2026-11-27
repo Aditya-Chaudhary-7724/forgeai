@@ -171,6 +171,12 @@ def _tools(v: dict[str, Any]) -> dict[str, Any]:
     return {"tools": [{"name": n, "reason": "fake"} for n in names]}
 
 
+@handler("generator/persona_variant")
+def _persona_variant(v: dict[str, Any]) -> dict[str, Any]:
+    style = str(v["style"]).split(";")[0]
+    return {"persona": f"You are a {style} assistant that answers staff questions using the provided documents."}
+
+
 @handler("generator/persona")
 def _persona(v: dict[str, Any]) -> dict[str, Any]:
     return {"name": "Test Assistant", "description": "Answers questions from the documents.",
