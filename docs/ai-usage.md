@@ -105,3 +105,17 @@ hit, with how it was fixed, so a human reviewer can verify each one.
   as unsupported. This is why the 3b model is used only for quick dev runs and the demos use 7b.
 - Compose requires `FORGEAI_API_KEY` even for `docker compose build` (`${FORGEAI_API_KEY:?}`). This is intended:
   the API must never start without a key.
+
+### Bug 12: the groundability guard was bypassed by "pre-emptive refusal" (HR demo, real model)
+- **Symptom:** the HR brief deliberately asks for "the salary band and annual bonus percentage for each job grade".
+  The requirements LLM put "specific salary amounts" into **must_refuse** on its own, influenced by its own
+  unattended default answer "the documents do not provide salary bands". The guard never saw the topic and the
+  report showed "no flagged gaps". The outcome (refuse) was right, but the gap was hidden, and that is exactly
+  what the guard exists to prevent.
+- **Second symptom:** an 8-topic cap kept only the LLM's fine-grained leave and travel topics and silently dropped
+  every code-of-conduct topic.
+- **Fix:** a new extractive prompt `intake/brief_topics` lists the topics the *brief* requests, using the brief
+  alone. `merge_requested_topics` puts them first in must_answer and removes near-duplicates from must_refuse
+  (logged as an assumption), so the guard decides. The cap was raised to 14 and applies after the brief topics.
+- **Result:** 14 topics checked, and "salary bands and bonuses" plus "annual bonus percentages" are flagged
+  UNSUPPORTED. Test: `test_requested_topic_cannot_be_preemptively_refused`.

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Callable
 
+from pydantic import BaseModel
+
 from forgeai.llm import LLMClient, LLMError
 from forgeai.schemas import (Clarification, ClarifyingQuestion, CorpusProfile, QuestionList, Requirements,
                              RequirementsDraft)
@@ -11,7 +13,7 @@ from forgeai.textutil import slugify, token_containment, tokens
 from forgeai.tools.registry import canonical_capabilities
 
 MAX_QUESTIONS = 5
-MAX_TOPICS = 8
+MAX_TOPICS = 14
 
 # Asker: (question, default_answer) -> answer text. Interactive CLI passes a Rich prompt.
 Asker = Callable[[ClarifyingQuestion], str]
@@ -87,6 +89,41 @@ def _fallback_topics(profile: CorpusProfile) -> list[str]:
     return topics[:MAX_TOPICS]
 
 
+class _BriefTopics(BaseModel):
+    requested_topics: list[str]
+
+
+def _same_topic(a: str, b: str) -> bool:
+    return token_containment(a, b) >= 0.67 or token_containment(b, a) >= 0.67
+
+
+def merge_requested_topics(req: Requirements, requested: list[str]) -> Requirements:
+    """Topics the brief explicitly requests must reach the groundability guard.
+
+    The requirements LLM sometimes pre-emptively moves a requested-but-undocumented topic into
+    must_refuse (it 'knows' the docs lack it). That would bypass the guard and hide the gap, so any
+    requested topic is (re)added to must_answer and removed from must_refuse; the guard decides.
+    """
+    req = req.model_copy(deep=True)
+    ordered: list[str] = []  # the brief's own topics first, so a cap can never drop them
+    for t in requested:
+        t = t.strip()
+        if not t:
+            continue
+        clash = [r for r in req.must_refuse_topics if _same_topic(t, r)]
+        if clash:
+            req.must_refuse_topics = [r for r in req.must_refuse_topics if r not in clash]
+            req.assumptions.append(f"brief explicitly requests '{t}'; removed from refusals {clash} so the "
+                                   "groundability guard decides")
+        if not any(_same_topic(t, a) for a in ordered):
+            ordered.append(t)
+    for a in req.must_answer_topics:
+        if not any(_same_topic(a, o) for o in ordered):
+            ordered.append(a)
+    req.must_answer_topics = ordered
+    return req
+
+
 def build_requirements(brief: str, profile: CorpusProfile, clarifications: list[Clarification],
                        llm: LLMClient) -> Requirements:
     qa = "\n".join(f"- {c.question} -> {c.answer} ({c.source})" for c in clarifications) or "(none)"
@@ -96,6 +133,11 @@ def build_requirements(brief: str, profile: CorpusProfile, clarifications: list[
     except LLMError as exc:
         draft = RequirementsDraft(scope=brief.strip().split("\n")[0][:300], assumptions=[f"requirements LLM failed: {exc}"])
     req = Requirements(**draft.model_dump())
+    try:
+        requested = llm.json("intake/brief_topics", _BriefTopics, max_tokens=400, brief=brief).requested_topics
+    except LLMError:
+        requested = []
+    req = merge_requested_topics(req, requested[:MAX_TOPICS])
     # ---- deterministic normalisation
     if not req.must_answer_topics:
         req.must_answer_topics = _fallback_topics(profile)

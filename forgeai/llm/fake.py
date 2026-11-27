@@ -141,6 +141,13 @@ def _requirements(v: dict[str, Any]) -> dict[str, Any]:
             "required_capabilities": caps, "assumptions": []}
 
 
+@handler("intake/brief_topics")
+def _brief_topics(v: dict[str, Any]) -> dict[str, Any]:
+    brief = str(v["brief"])
+    return {"requested_topics": [ln.strip("-* ").strip() for ln in brief.splitlines()
+                                 if ln.strip().startswith(("-", "*"))]}
+
+
 @handler("intake/groundability")
 def _ground(v: dict[str, Any]) -> dict[str, Any]:
     topic = str(v["topic"])
