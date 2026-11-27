@@ -43,3 +43,20 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 ### Test fix: calculator "never uses eval" test was a string search
 - It matched the docstring "Never uses eval()". It was replaced with an AST walk that checks for calls to `eval`,
   `exec`, `compile` and `__import__`.
+
+### Bug 5: groundability guard was too strict on tables and on computed topics
+- **Symptom (real qwen2.5:7b, fixture corpus):** "supplier information" was marked UNSUPPORTED even though the CSV
+  has a `supplier` column, and "order totals for spare parts" was marked UNSUPPORTED although a calculator over
+  `unit_price` answers it. Telling the LLM about the tools in the prompt did not change its verdict.
+- **Fix:** two deterministic rules run before the LLM verdict. `column_match`: a topic token matches a non-id CSV
+  column. `tool_match`: the topic matches an attached tool's intent pattern and the docs contain the inputs.
+  Tool selection now runs **before** groundability so the guard knows which tools exist.
+- **Follow-up bug:** the first column match was too loose ("spare parts prices" matched the id column `part_no`
+  through "part"). Id columns are now excluded. Tests: `test_groundability_column_match`, `test_groundability_tool_match`.
+- **Assumption A5 (verify):** the qwen2.5:7b groundability verdict is reliable for prose but not for tables. This
+  was seen on the fixture corpus. Check the demo runs' `groundability.json` `decided_by` fields.
+
+### Bug 6: the persona copied the organisation name from the prompt example
+- **Symptom:** the generated persona said "Acme Shipping", which appeared only in the prompt's example.
+- **Fix:** the example now uses `<placeholders>` and says "never invent organisation names". The deterministic
+  check also prepends the template lead when the persona does not start with "You ...".

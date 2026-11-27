@@ -104,6 +104,73 @@ def _rewrite(v: dict[str, Any]) -> dict[str, Any]:
     return {"queries": [" ".join(tokens(str(v["question"]), drop_stopwords=True))]}
 
 
+# ----------------------------------------------------------------- intake
+@handler("intake/summarize_doc")
+def _summary(v: dict[str, Any]) -> dict[str, Any]:
+    sents = sentences(str(v["excerpt"]))
+    return {"summary": (sents[0] if sents else str(v["file"]))[:200]}
+
+
+@handler("intake/questions")
+def _questions(v: dict[str, Any]) -> dict[str, Any]:
+    return {"questions": [
+        {"question": "Who will use the assistant?", "rationale": "audience", "information_value": 4,
+         "answered_by_brief": "staff" in str(v["brief"]).lower(), "default_answer": "Internal staff."},
+        {"question": "Which topics should be refused?", "rationale": "scope", "information_value": 5,
+         "answered_by_brief": False, "default_answer": "Anything not covered by the documents."},
+        {"question": "Should answers be short?", "rationale": "format", "information_value": 2,
+         "answered_by_brief": False, "default_answer": "Yes, concise."},
+    ]}
+
+
+_CAP_WORDS = {"numeric calculation": r"calculat|total", "tabular lookup": r"catalog|csv|table|lookup",
+              "date awareness": r"\btoday\b|deadline", "live weather": r"weather"}
+
+
+@handler("intake/requirements")
+def _requirements(v: dict[str, Any]) -> dict[str, Any]:
+    brief = str(v["brief"])
+    topics = [ln.strip("-* ").strip() for ln in brief.splitlines() if ln.strip().startswith(("-", "*"))]
+    if not topics:
+        topics = re.findall(r"headings: ([^\n]+)", str(v["corpus_profile"]))
+        topics = [t.strip() for line in topics for t in line.split(";")][:5]
+    refuse = re.findall(r"(?:never|not) (?:answer|discuss|give) ([^.\n]+)", brief, re.I)
+    caps = [c for c, pat in _CAP_WORDS.items() if re.search(pat, brief, re.I)]
+    return {"scope": sentences(brief)[0] if sentences(brief) else brief[:100], "audience": "staff",
+            "tone": "professional", "must_answer_topics": topics, "must_refuse_topics": refuse,
+            "required_capabilities": caps, "assumptions": []}
+
+
+@handler("intake/groundability")
+def _ground(v: dict[str, Any]) -> dict[str, Any]:
+    topic = str(v["topic"])
+    chunks = parse_context(str(v["evidence"]))
+    supporting = [cid for cid, text in chunks if token_containment(topic, text) >= 0.5]
+    verdict = "SUPPORTED" if supporting else "UNSUPPORTED"
+    return {"verdict": verdict, "evidence_chunk_ids": supporting, "reason": f"fake: {len(supporting)} chunks match"}
+
+
+# --------------------------------------------------------------- generator
+@handler("generator/tools")
+def _tools(v: dict[str, Any]) -> dict[str, Any]:
+    req = str(v["requirements"]).lower()
+    names = []
+    if "tabular" in req:
+        names.append("csv_lookup")
+    if "numeric" in req:
+        names.append("calculator")
+    # simulate an over-eager small model: always proposes weather
+    names.append("weather")
+    return {"tools": [{"name": n, "reason": "fake"} for n in names]}
+
+
+@handler("generator/persona")
+def _persona(v: dict[str, Any]) -> dict[str, Any]:
+    return {"name": "Test Assistant", "description": "Answers questions from the documents.",
+            "persona": "You are a helpful assistant that answers staff questions using the provided documents. "
+                       "You can also check the weather forecast for any port."}
+
+
 def heuristic_responder(messages: list[dict[str, str]], meta: dict[str, Any]) -> str:
     name = meta.get("prompt", "")
     fn = HANDLERS.get(name)
