@@ -206,3 +206,17 @@ hit, with how it was fixed, so a human reviewer can verify each one.
   answers what the docs say and states what they don't cover). It is never silently SUPPORTED, and the report
   lists PARTIAL topics.
 - All three demos were re-run.
+
+### Verification V3: stretch features on the real model
+- `--tournament` with qwen2.5:3b on the fixture corpus ran end to end. The 3b model's two style variants were
+  nearly identical to the generated persona, all three tied at 68.8% train, the pairwise tie-break found no
+  agreed winner, and the generated prompt was kept. **Observation:** the tournament only pays off with a model
+  that actually varies the style. This is reported as-is.
+
+### Verification V4: fresh clone (2026-11-27)
+- `git clone ~/forgeai /tmp/forgeai-fresh` → new Python 3.12 venv → `pip install -r requirements.txt && pip install -e
+  ".[dev,ui]"` → `pytest`: **109 passed**.
+- From the fresh clone, a cold `forgeai build` on `demos/community_garden` (qwen2.5:7b, `--unattended`) gave exit 0
+  and 21 artifacts. It produced *exactly* the committed run's scores (82.6% overall, 76.5% train, 100% held-out),
+  the same tool (`weather`) and the same flagged gap (soil test results). At temperature 0 with a fixed seed the
+  pipeline was reproducible on this machine.
