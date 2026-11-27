@@ -20,7 +20,7 @@ HR=$(ls -d runs/*hr-policy* | tail -1); SP=$(ls -d runs/*procurement* | tail -1)
 ## 0:30–1:15 · Start an unattended build on the HR demo
 ```bash
 cat demos/hr_policy/brief.txt
-forgeai build --brief demos/hr_policy/brief.txt --docs demos/hr_policy/docs --unattended
+forgeai build --brief demos/hr_policy/brief.txt --docs demos/hr_policy/docs --unattended --fast --model qwen2.5:7b   # ~6 min
 ```
 - Point at the stage banners (profile → interview → … → report).
 - **Say:** "The last sentence of the brief asks for salary bands and bonus percentages. Those are deliberately
@@ -80,16 +80,19 @@ jq '.catch_rate, .llm_only_catch_rate, .known_good_pass_rate' $SP/judge_calibrat
 
 ## 4:30–5:30 · Critic–optimizer loop and the honest report
 ```bash
-jq '.iterations[] | {iteration, failure_counts, target_class, patch: .patch.kind, before: .score_before.train, after: .score_after.train, kept, decision_reason}' $SP/iteration_log.json
+jq '.iterations[] | {iteration, kept, decision_reason, candidates: [.candidates[] | {kind: .patch.kind, train_score, changed: .targeted_answers_changed, explanation}]}' $SP/iteration_log.json
 jq -r '.iterations[0].diff' $SP/iteration_log.json | head -30
 open $SP/report.md   # or show in the editor's markdown preview
 ```
 - **Point at:** the failure classes, which are deterministic from the retrieval trace.
-- **Point at:** a targeted patch with a one-line diff, and the revert when the train score didn't improve.
+- **Point at:** two candidates per iteration and the per-patch evidence ("no observable effect", "fixed 1/3, broke
+  0"). On spares the deterministic csv pre-router was kept (+4.3 train points).
+- **Say:** "Prompt-only rules didn't move a 7B model: 0 of 24 answers changed. So the optimizer now prefers
+  mechanical patches and records why each one was kept or reverted."
 - **Point at:** in the report, the "Read before quoting these numbers" box, train vs held-out, the remaining
   failures with their root causes, and token/latency spend.
 - **Say:** "The loop makes decisions on train only, and the held-out failures are never shown to the critic. On
-  these demos most patches were reverted, and the report says so instead of hiding it."
+  every demo the gains are inside the 95% intervals, and the report says so."
 
 ## 5:30–6:00 · Engineering and generality
 ```bash

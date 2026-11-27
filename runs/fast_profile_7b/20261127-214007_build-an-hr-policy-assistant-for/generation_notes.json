@@ -1,0 +1,4 @@
+{
+  "retrieval_rationale": "corpus kind=prose (tabular share 0%); median section 68 words -> chunk_size 120, overlap 20; widest table 0 cols -> 6 rows/chunk; weights dense 0.6 / bm25 0.4 (BM25 favoured when exact identifiers matter); top_k 5",
+  "persona_notes": []
+}

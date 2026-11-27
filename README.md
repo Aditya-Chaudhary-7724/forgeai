@@ -57,7 +57,7 @@ ollama pull qwen2.5:7b            # optional: qwen2.5:3b for quick dev runs
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e ".[dev,ui]"
 cp .env.example .env              # set FORGEAI_API_KEY for the API
-pytest                            # 109 tests, offline, ~2 s (fake LLM + hash embedder)
+pytest                            # offline, a few seconds (fake LLM + hash embedder)
 
 forgeai build --brief demos/hr_policy/brief.txt --docs demos/hr_policy/docs --unattended
 forgeai chat  --agent runs/<run_id>
@@ -138,36 +138,57 @@ UI: `FORGEAI_API_KEY=... streamlit run ui/app.py`. It calls the API only, never 
 
 ## Demo results (qwen2.5:7b, unattended, judge = qwen2.5:7b)
 
-All three runs are cold (no LLM cache) with `--unattended` and the default `max_iters=3`, `patience=1`. They are
-committed in `runs/`. Each eval set has about 24 cases with roughly a 75/25 train/held-out split, so **one
-held-out case is worth about 14–17 points**.
+These are cold runs (no LLM cache) on the final code with the default settings: 38 requested eval cases,
+`max_iters=3`, `patience=1`, and up to 2 candidate patches per iteration. They are committed in `runs/`.
+Intervals are 95% Wilson. Validation drops some generated cases, so the sets have 33–37 cases with
+**10–12 held out**.
 
-| demo | tools chosen | flagged gaps (by the guard) | overall | train | held-out | answerable / OOS / edge | judge calibration (halluc. caught / wrong-refusal caught / good passed) | optimizer | wall time · tokens |
-|---|---|---|---|---|---|---|---|---|---|
-| `hr_policy` (3 PDFs) | none | salary bands and bonuses; annual bonus percentages | **79.2%** | 72.2% | 100% | 91.7 / 85.7 / 40.0% | 100 / 100 / 75% | 1 patch (over-refusal clause), no gain, reverted | 6.2 min · 94k |
-| `ship_spares` (CSV + 2 PDFs) | csv_lookup, calculator | stock level | **83.3%** | 82.4% | 85.7% | 91.7 / 100 / 50.0% | 100 / 100 / 100% | 1 patch (completeness rule), no gain, reverted | 7.6 min · 145k |
-| `community_garden` (md + txt + csv, an unseen-style domain) | weather | soil test results | **82.6%** | 76.5% | 100% | 91.7 / 85.7 / 50.0% | 100 / 100 / 100% | 1 patch (completeness rule), no gain, reverted | 6.6 min · 102k |
+| demo | tools chosen | flagged gaps | baseline overall | final overall [95% CI] | final train | final held-out [95% CI] | patches kept |
+|---|---|---|---|---|---|---|---|
+| `ship_spares` (CSV + 2 PDFs) | csv_lookup, calculator | stock level | 78.8% | **87.9%** [73–95] (n=33) | 91.3% | 80.0% [49–94] (n=10) | 2: `tool.pre_route`, `refusal.examples` |
+| `hr_policy` (3 PDFs) | none | salary bands and bonuses; annual bonus percentages | 86.5% | **86.5%** [72–94] (n=37) | 80.8% | 100% [74–100] (n=11) | 0 (few-shot candidate had no effect) |
+| `community_garden` (md + txt + csv, an unseen-style domain) | weather | soil test results | 81.1% | **83.8%** [69–92] (n=37) | 84.0% | 83.3% [55–95] (n=12) | 2: `prompt.few_shot`, `refusal.examples` |
 
-**Reading these numbers honestly**
+Judge calibration caught 100% of hallucinated-fact probes and 100% of wrong-refusal probes in all three runs.
 
-- **The optimizer did not improve any final agent.** In each demo the single targeted patch left the train score
-  unchanged, so it was reverted. Early stopping (patience 1) then ended the loop. All three reports show this,
-  and `iteration_log.json` holds every diff. With a 7B model, an extra prompt rule often has no measurable effect.
-  An earlier spares run showed a patch that *lowered* the train score, and it was reverted.
-- **Held-out scores above train are noise, not generalisation.** The held-out splits have 6–7 cases.
-- **Edge cases are the weakest category, at 40–50%.**
-  - Multi-document questions need facts from two documents.
-  - Ambiguous rephrasings sometimes change the question's meaning (a limitation of eval generation).
-  - The agent sometimes refuses instead of calling `csv_lookup`.
-- **HR judge calibration passed 3 of 4 known-good probes.** The LLM judge still makes some false-negative errors.
-  Remaining judge disagreements (2 on HR, 3 on spares) are counted in each report.
-- **Remaining failure root causes:**
-  - HR: 3 WRONG_REFUSAL, 2 PROMPT_DEFECT.
-  - Spares: 4 PROMPT_DEFECT.
-  - Garden: 3 PROMPT_DEFECT, 1 WRONG_REFUSAL.
-- The garden run was the generality test: a different domain and different file types (md, txt, csv), and a brief
-  that justifies the live-weather tool. It initially exposed two false gaps, which were fixed in the pipeline and
-  not in the data ([ai-usage bug 20](docs/ai-usage.md)).
+**What the optimizer did, and why** (per-patch evidence is in each `report.md` and `iteration_log.json`):
+
+- **Before this hardening, every patch was reverted.** The investigation (ai-usage bug 21) showed the patches *were*
+  applied (`tests/test_patch_effect.py`). However, prompt-only rules left a 7B model's answers unchanged: 0 of 24
+  answers changed on HR, and replaying the targeted cases gave byte-identical output.
+- **Mechanical patches now come first, and some of them work:**
+  - On spares, the deterministic csv pre-router fixed a tool question the model used to refuse (+4.3 train
+    points).
+  - Refusal examples fixed an under-refusal (+4.3).
+  - On garden, few-shot examples drawn from passing train answers fixed one case (+4.0), and refusal examples
+    fixed another (+4.0).
+- **Many candidates still did nothing or hurt, and were reverted:**
+  - "no observable effect" (`min_score_up`, and few-shot on HR);
+  - "changed 1/2 answers but none now passes" (bullet format);
+  - "broke 1 previously passing case" (few-shot on spares).
+- **The gains are within the noise.** Every baseline→final difference sits inside the 95% intervals.
+- **`refusal.examples` partly memorises its train question.** Only the held-out split can show generalisation:
+  spares went from 70% to 80% (n=10). On garden, held-out *dropped* from 91.7% to 83.3% (n=12) while train
+  rose, which is consistent with overfitting or noise.
+- **Held-out above train (HR: 100% vs 80.8%) is small-sample noise.**
+
+## Timings and what to run live
+
+These are wall-clock times on an M-series MacBook (16 GB) running Ollama natively, measured with `caffeinate`
+(an earlier spares run took 2.3 h because the Mac idle-slept mid-run).
+
+| command | spares | HR | garden | quality |
+|---|---|---|---|---|
+| full: `forgeai build … --unattended` (7B, 38 cases, ≤3 iterations × 2 candidates) | **63 min** (3 iterations run) | **10 min** (stopped after iteration 1) | **18 min** (3 iterations) | the numbers above |
+| `--fast --model qwen2.5:7b` (7B, 20 cases, 1 iteration) | **6.9 min** | **6.4 min** | **5.4 min** | 85 / 85 / 75%; tools and gaps all correct |
+| `--fast` (3B agent and judge, 20 cases, 1 iteration) | **4.1 min** | **3.6 min** | **3.8 min** | 70 / 80 / 35%; **spares missed its "stock level" gap** and garden added a false gap |
+
+**Recommendation for the live review:** run `forgeai build --brief <brief> --docs <dir> --unattended --fast --model
+qwen2.5:7b`. It takes about 5–7 minutes on a small corpus, and it kept the correct tool and gap decisions on all
+three demos. Plain `--fast` (3B) is quicker but noticeably less reliable. Full runs grow with corpus size and the
+number of kept patches: each kept patch adds an iteration with two candidate evaluations. Before the panel, run
+`ollama pull qwen2.5:7b` and do one warm-up call. Committed fast-profile runs are in `runs/fast_profile/` (3B) and
+`runs/fast_profile_7b/`.
 
 ## Design trade-offs (details in [docs/decisions.md](docs/decisions.md))
 
@@ -192,9 +213,9 @@ held-out case is worth about 14–17 points**.
   difficulty.
 - Key-fact matching is lexical and fuzzy (strict on numbers). Correct paraphrases can be missed; the LLM judge
   and the disagreement counter mitigate this.
-- With about 6 held-out cases, one case moves the held-out score by about 17 points.
-- Optimizer patches are generic. A 7B model often ignores an added rule, which is why many iterations are
-  honestly reverted.
+- With 10–12 held-out cases, one case still moves the held-out score by 8–10 points (see the Wilson intervals).
+- Optimizer patches are generic. A 7B model often ignores an added prompt rule. Mechanical patches (pre-router,
+  few-shot, refusal examples) work sometimes, and the measured gains are within the confidence intervals.
 - Runs are not bit-for-bit reproducible across machines, even with Ollama at temperature 0 and a seed.
 - The weather tool needs internet access, and the containerised Ollama on macOS is CPU-only.
 

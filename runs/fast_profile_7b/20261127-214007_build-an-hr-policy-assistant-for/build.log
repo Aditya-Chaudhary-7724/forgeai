@@ -1,0 +1,24 @@
+[    0.0s] stage: profile
+[    7.8s] profiled 3 docs (prose, 1259 words)
+[    7.8s] stage: interview
+[   33.4s] stage: requirements
+[   50.0s] stage: tools
+[   53.6s] tools accepted=[] rejected=['csv_lookup', 'calculator', 'weather', 'current_date']
+[   53.6s] stage: groundability
+[  105.4s] groundability: 12 supported, 0 partial, flagged gaps=['salary bands and bonuses', 'annual bonus percentages']
+[  105.4s] stage: generate
+[  110.6s] stage: evals
+[  155.2s] eval set: 20 cases, 1 dropped, sha256 ba630de3c927
+[  155.2s] stage: baseline
+[  246.8s] baseline: overall=0.850 by_split={'test': 1.0, 'train': 0.7692}
+[  246.8s] stage: calibration
+[  265.1s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=0.75
+[  265.1s] stage: optimize
+[  265.1s] iteration 1a: PROMPT_DEFECT x2 -> prompt.few_shot: incomplete/uncited answers on 2 case(s): show 3 passing train answers as complete, cited examples
+[  323.1s] iteration 1a: train 0.769 -> 0.769; no observable effect: the agent produced identical answers on all 2 targeted case(s) (a prompt-text patch the model ignored)
+[  323.1s] iteration 1b: HALLUCINATION x1 -> contract.strip_ungrounded: remove answer sentences that are not supported by the retrieved context (deterministic, post-hoc)
+[  382.3s] iteration 1b: train 0.769 -> 0.769; changed 1/1 targeted answer(s) but none of them now passes
+[  382.4s] iteration 1: best candidate prompt.few_shot: train 0.769 -> 0.769 (+0.000); reverted (no gain)
+[  382.4s] final: v1 overall=0.850 by_split={'test': 1.0, 'train': 0.7692} (early stop: 1 iteration(s) without train gain)
+[  382.4s] stage: report
+[  382.4s] done

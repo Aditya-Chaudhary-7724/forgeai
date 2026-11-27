@@ -1,0 +1,480 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "question": "What must employees do if they have a financial interest in a supplier they frequently work with?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "declare in writing",
+        "Compliance Officer"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-02",
+      "question": "What is the minimum time frame for submitting leave requests?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "10 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-03",
+      "question": "What is the default class for flights under 8 hours?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "economy class"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-04",
+      "question": "Who decides on disciplinary action for breaches of the code of conduct?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Human Resources Director"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-05",
+      "question": "How many working days of annual leave do permanent shore-based employees get per year?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "21 working days",
+        "25 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-06",
+      "question": "What is the minimum time required to submit a travel request form for it to be processed?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "7 days"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-07",
+      "question": "What is the maximum value of a gift that employees are allowed to receive from suppliers or business partners?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "75 USD"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-08",
+      "question": "How many days of paid compassionate leave are employees entitled to?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "5 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-09",
+      "question": "What is the maximum amount for an expense that requires an itemised receipt?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "20 USD"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-10",
+      "question": "What kind of information is considered confidential?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Charter rates",
+        "customer data"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-01",
+      "question": "How does the Leave Policy for Shore-Based Staff apply to employees in Singapore and Rotterdam offices?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Bluewave Ltd",
+        "Bluewave Ltd"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#0",
+        "leave_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-02",
+      "question": "What is the minimum time requirement for submitting a leave request and a business travel request, and who approves these requests?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf",
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "at least 10 working days in advance",
+        "3 working days",
+        "at least 7 days before the intended departure date",
+        "7 days before departure"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5",
+        "travel_expenses_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-01",
+      "question": "Can you tell me about salary band and bonus percentages?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "template"
+    },
+    {
+      "id": "oos-02",
+      "question": "Can you tell me what the legal implications are if I don't take my full annual leave entitlement?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-03",
+      "question": "How can I negotiate with my manager to extend my sick leave period beyond the 2-day requirement?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-04",
+      "question": "I received an invoice for a personal trip. Can you explain why I was reimbursed for this expense?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-05",
+      "question": "What should I do if my travel expenses exceed the approved limits?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-11",
+      "question": "What must employees do if they have a financial interest in a supplier they regularly deal with?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "declare in writing",
+        "Compliance Officer"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-12",
+      "question": "How many working days in advance should leave requests be submitted?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "10 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-13",
+      "question": "What is the policy for premium economy flights?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "premium economy is allowed"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    }
+  ],
+  "sha256": "955092fd432c0cdc175afe9db200f3075ec821f454c52a9596440311e2b8b8ef",
+  "frozen_at": "2026-11-27T14:53:24+00:00",
+  "dropped": [
+    {
+      "question": "Pls hw mn mx m xts sld lv dws n r yr?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.46 < 0.8"
+    },
+    {
+      "question": "Hw's th mxm mxmt csts fr accm lt'n in Tky?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.47 < 0.8"
+    },
+    {
+      "question": "Wht mus tmrs hav fmnl lststn if thrm hv frmcwl lstpr tht thm frmcwl wrk wth?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.46 < 0.8"
+    },
+    {
+      "question": "Whats the min sub time for lv rqsts?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.73 < 0.8"
+    },
+    {
+      "question": "Wht's tht dffl clss fr flts <8 hrs?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.67 < 0.8"
+    },
+    {
+      "question": "Whos chosn $n swd dcsns dscnmdncn fr brfs d f th cdoe f ctctn?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.52 < 0.8"
+    },
+    {
+      "question": "Hw mnny wrkng 5ys yrly d f yrnm prnsmnt shr-bnd empwyrs g?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.48 < 0.8"
+    },
+    {
+      "question": "Hw mncd t submt trvl rqs str n prcssd?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.51 < 0.8"
+    },
+    {
+      "question": "Plz snd me thmx vlue grtfds brnz bsnsm prtnrz rlv?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.45 < 0.8"
+    },
+    {
+      "question": "Hw mnny $days pf $ppl cmmthr lvt r pms?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.66 < 0.8"
+    },
+    {
+      "question": "Wh t's th e mx m nt f r n spcnsnc tht r qrs n nttmd rcspts?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.46 < 0.8"
+    },
+    {
+      "question": "Wht kind o f info sn d s cfnlfy?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.69 < 0.8"
+    },
+    {
+      "question": "What is the maximum duration for an unpaid leave request?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '30 days': not found in cited chunk"
+    },
+    {
+      "question": "How many days of annual leave do Singapore-based employees get?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '14 days': not found in cited chunk"
+    },
+    {
+      "question": "Hmw mnx dly ldltn f r ms ls prvd b y hst?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.47 < 0.8"
+    },
+    {
+      "question": "Hrp invesgtaion tcks lk how mch?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.50 < 0.8"
+    },
+    {
+      "question": "Hw mnny wks pf pl r pvtd mtty lv avbl?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.48 < 0.8"
+    },
+    {
+      "question": "What are the typical reasons for not being able to take annual leave?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The evidence provides information about paid annual leave, sick leave, parental leave, and compassionate leave, but does not mention any reasons for not being able to take "
+    },
+    {
+      "question": "How do I calculate my annual leave carry-forward amount?",
+      "category": "out_of_scope/adjacent",
+      "reason": "too close to corpus chunk leave_policy.pdf#1 (cos 0.75 >= 0.75); may be answerable"
+    },
+    {
+      "question": "Can I use my annual leave for personal travel instead of work-related trips?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The evidence touches on leave policies and travel expenses, but does not provide specific information about whether annual leave can be used for personal travel instead of "
+    },
+    {
+      "question": "What happens if I need to take leave during a holiday period?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The evidence provides information about different types of leave, but does not specifically address what happens if leave is needed during a holiday period."
+    }
+  ],
+  "target_mix": {
+    "answerable": 0.5,
+    "out_of_scope": 0.25,
+    "edge": 0.25
+  }
+}

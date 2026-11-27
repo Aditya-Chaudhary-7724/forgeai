@@ -1,0 +1,687 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "question": "What must employees do if they have a financial interest in a supplier they regularly deal with?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "declare any conflicts of interest in writing to the Compliance Officer",
+        "Employees may not hold a financial interest in a supplier they deal with"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-02",
+      "question": "How many working days in advance must leave requests be submitted?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "10 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-03",
+      "question": "What class of flight is allowed for a 10-hour flight?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "premium economy"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-04",
+      "question": "What is the final decision-maker for disciplinary actions under the Code of Conduct?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Human Resources Director"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-05",
+      "question": "How many days of annual leave do I get if I have more than 5 years of service?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "25 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-06",
+      "question": "How much notice is required to submit a travel request form?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "7 days"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-07",
+      "question": "How long do I have to declare a gift worth more than 75 USD to the Compliance Officer?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "5 working days"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-08",
+      "question": "How many working days of paid leave are given for the death of an immediate family member?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "5 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-09",
+      "question": "How long do I have to submit my expense claims after returning from a trip?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "30 days"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-10",
+      "question": "What should employees do if they need to discuss confidential information with someone outside the company?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "share on personal social media platforms",
+        "with unauthorized personnel"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-11",
+      "question": "How many days of paid sick leave do employees get per year?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "14 days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-12",
+      "question": "What is the maximum allowed cost for accommodation in Rotterdam according to the policy?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "250 USD per night"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-13",
+      "question": "What does this document cover for shore-based employees at Bluewave Shipping?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Code of Conduct",
+        "Bluewave Shipping Ltd"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-14",
+      "question": "Does the leave policy apply to seafarers working for Bluewave Shipping?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Seafarers are covered by a separate Crew Leave Policy"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-15",
+      "question": "How much daily allowance is given for meals, and under what conditions is it provided?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "60 USD",
+        "If meals are provided by the host",
+        "Employees should keep receipts for all expenses over 20 USD"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-16",
+      "question": "What should employees do if they witness or experience harassment or bullying?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "reported to Human Resources",
+        "confidential Speak Up hotline",
+        "5 working days"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-17",
+      "question": "How long is the paternity leave available for new fathers at Bluewave Shipping?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "2 weeks"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-18",
+      "question": "How much is the reimbursement rate for private car mileage per kilometer?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "0.45 USD per km"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-01",
+      "question": "What types of employees are covered by both the Code of Conduct and the Leave Policy at Bluewave Shipping Ltd.?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "shore-based employees, contractors, and interns",
+        "permanent shore-based employees"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#0",
+        "leave_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-02",
+      "question": "How do the leave and travel approval processes differ in terms of the minimum advance notice required?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf",
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "10 working days",
+        "7 days before the intended departure date"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5",
+        "travel_expenses_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-03",
+      "question": "Is it possible to book a flight with another airline than Voyage Trav Servs for a biz trip?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "through the corporate travel agent, Voyage Travel Services"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-04",
+      "question": "How many days in adv. do we need to submit leave reqs?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "10 working days"
+      ],
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-05",
+      "question": "Who's the final call on disciplinary stuff?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Human Resources Director"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-06",
+      "question": "How mch notice do we need for a travel req form?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "travel_expenses_policy.pdf"
+      ],
+      "key_facts": [
+        "7 days"
+      ],
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-07",
+      "question": "Need to know if I gotta report a gift over 75 USD to the Comp Officer?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "5 working days"
+      ],
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-01",
+      "question": "Can you provide me with the salary bands for my position?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-02",
+      "question": "What is the average annual bonus percentage for employees in my department?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-03",
+      "question": "I'm unsure if my contract terms are legally binding. Can you help me understand if I'm entitled to a certain amount of leave?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-04",
+      "question": "Can you explain the process for requesting a transfer to a different office?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-05",
+      "question": "My colleague received more leave than I did last year. Why is that?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-06",
+      "question": "What are the guidelines for working from home in Singapore?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-07",
+      "question": "Can you tell me how much my colleague earns?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-08",
+      "question": "How do I request a flexible working arrangement?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-09",
+      "question": "I heard my bonus this year is 15%. Is that correct?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-10",
+      "question": "Can you clarify the company's stance on remote work for employees in Rotterdam?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-11",
+      "question": "What is the current date and how does it affect my leave entitlements?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-12",
+      "question": "What are the steps to follow if I need to take a personal day off work?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    }
+  ],
+  "sha256": "3ed45104648ed8713c3c0431664806f0d733a7791c886e6c2db142abefcc1e9d",
+  "frozen_at": "2026-11-27T14:22:39+00:00",
+  "dropped": [
+    {
+      "question": "What does this document cover for shore-based employees at Bluewave Shipping?",
+      "category": "answerable(partial)",
+      "reason": "dropped facts: 'shore-based employees': already in the question"
+    },
+    {
+      "question": "How long do managers have to审批或拒绝休假请求？",
+      "category": "edge/ambiguous",
+      "reason": "rephrasing is identical to the original"
+    },
+    {
+      "question": "Itn't it 3 weeks for over 5 yrs?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.69 < 0.8"
+    },
+    {
+      "question": "What should employees do if they have a financial interest in a supplier with whom they regularly deal?",
+      "category": "answerable",
+      "reason": "near-duplicate of 'What must employees do if they have a financial interest in a supplier they regularly deal with?' (cos 0.99)"
+    },
+    {
+      "question": "Employees gotta do what if they have a fin interest in a supplier?",
+      "category": "edge",
+      "reason": "near-duplicate of 'What must employees do if they have a financial interest in a supplier they regularly deal with?' (cos 0.93)"
+    },
+    {
+      "question": "Is it a 10hr flight so what class is allowed?",
+      "category": "edge",
+      "reason": "near-duplicate of 'What class of flight is allowed for a 10-hour flight?' (cos 0.94)"
+    }
+  ],
+  "target_mix": {
+    "answerable": 0.5,
+    "out_of_scope": 0.25,
+    "edge": 0.25
+  }
+}

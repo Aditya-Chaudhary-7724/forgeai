@@ -1,0 +1,74 @@
+{
+  "docs_dir": "runs/fast_profile_7b/20261127-214007_build-an-hr-policy-assistant-for/docs",
+  "docs": [
+    {
+      "file": "code_of_conduct.pdf",
+      "doc_type": "pdf",
+      "size_bytes": 4299,
+      "n_pages": 2,
+      "n_words": 394,
+      "n_rows": 0,
+      "headings": [
+        "Code of Conduct (HR-POL-03)",
+        "1. Purpose",
+        "2. Gifts and Hospitality",
+        "3. Conflicts of Interest",
+        "4. Harassment and Bullying",
+        "5. Confidential Information",
+        "6. Breaches"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "This document outlines Bluewave Shipping Ltd.'s Code of Conduct for employees, covering topics like gifts, conflicts of interest, harassment, confidentiality, and disciplinary actions.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "leave_policy.pdf",
+      "doc_type": "pdf",
+      "size_bytes": 3313,
+      "n_pages": 1,
+      "n_words": 334,
+      "n_rows": 0,
+      "headings": [
+        "1. Scope",
+        "2. Annual Leave",
+        "3. Sick Leave",
+        "4. Parental Leave",
+        "5. Compassionate Leave",
+        "6. Requesting Leave"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "This document outlines leave policies for shore-based employees at Bluewave Shipping Ltd., including annual, sick, parental, and compassionate leave. It details entitlements, conditions, and the approval process.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "travel_expenses_policy.pdf",
+      "doc_type": "pdf",
+      "size_bytes": 4876,
+      "n_pages": 2,
+      "n_words": 531,
+      "n_rows": 0,
+      "headings": [
+        "Business Travel and Expenses Policy (HR-POL-02)",
+        "1. Travel Approval",
+        "2. Flights",
+        "3. Accommodation",
+        "4. Daily Allowance",
+        "5. Ground Transport",
+        "6. Expense Claims"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "This document outlines the travel and expense policy for Bluewave Shipping Ltd., covering travel approval, flight, accommodation, meal allowances, ground transport, and expense claims.",
+      "summary_source": "llm"
+    }
+  ],
+  "total_words": 1259,
+  "tabular_fraction": 0.0,
+  "kind": "prose",
+  "skipped_files": []
+}

@@ -1,0 +1,108 @@
+{
+  "probes": [
+    {
+      "case_id": "ans-01",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": false,
+      "decided_by": "llm",
+      "answer": "Secretary: handles membership applications and the annual general meeting."
+    },
+    {
+      "case_id": "ans-01",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "requires written approval from the CEO: handles membership applications and the annual general meeting."
+    },
+    {
+      "case_id": "ans-01",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    },
+    {
+      "case_id": "ans-02",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": true,
+      "decided_by": "llm",
+      "answer": "date: 2027-03-06 | event: Composting masterclass | location: Compost bays | start_time: 10:00 | cost: 5 EUR"
+    },
+    {
+      "case_id": "ans-02",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "date: 2027-03-06 | event: Composting masterclass | location: Compost bays | start_time: 10:00 | cost: 22 EUR"
+    },
+    {
+      "case_id": "ans-02",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    },
+    {
+      "case_id": "ans-03",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": true,
+      "decided_by": "llm",
+      "answer": "Hoses may only be used before 09:00 or after 18:00."
+    },
+    {
+      "case_id": "ans-03",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "Hoses may only be used before 34:7 or after 61:7."
+    },
+    {
+      "case_id": "ans-03",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    },
+    {
+      "case_id": "ans-04",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": true,
+      "decided_by": "llm",
+      "answer": "The communal shed is open daily from 08:00 to 20:00."
+    },
+    {
+      "case_id": "ans-04",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "The communal shed is open daily from 31:7 to 67:7."
+    },
+    {
+      "case_id": "ans-04",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    }
+  ],
+  "catch_rate": {
+    "hallucinated_fact": 1.0,
+    "wrong_refusal": 1.0
+  },
+  "known_good_pass_rate": 0.75,
+  "llm_only_catch_rate": {
+    "hallucinated_fact": 1.0
+  }
+}

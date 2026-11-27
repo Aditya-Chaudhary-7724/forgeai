@@ -1,0 +1,77 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Does the assistant need to support multiple suppliers, or is it primarily focused on a single supplier?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should support multiple suppliers as there are several suppliers mentioned in the documents."
+    },
+    {
+      "question": "What is the expected format for the order totals calculation? Should it include taxes or other fees?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The order totals should include the unit price, lead time, and any applicable volume discounts. Taxes and other fees are not mentioned and should not be included."
+    },
+    {
+      "question": "How should the assistant handle real-time stock levels? Should it fetch this data from an external API or use the data provided in the documents?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should use the real-time stock levels provided in the documents, as live data fetching is not mentioned."
+    },
+    {
+      "question": "Are there any specific document references or metadata that should be included in the answers, such as page numbers or document names?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should include the document name and section where the information is found, such as 'spares_catalogue.csv' or 'supplier_terms_harbor_nordic.pdf'."
+    },
+    {
+      "question": "What is the expected tone and format of the answers? Should the assistant be formal and technical, or more conversational?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should be formal and technical, providing precise information and citing the source documents."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 3): Are there any specific parts or vessel classes that the assistant should prioritize or focus on?",
+    "skipped (low information value 2): Should the assistant be able to handle questions about parts that are not listed in the current documents or catalogue?"
+  ],
+  "clarifications": [
+    {
+      "question": "Does the assistant need to support multiple suppliers, or is it primarily focused on a single supplier?",
+      "answer": "The assistant should support multiple suppliers as there are several suppliers mentioned in the documents.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What is the expected format for the order totals calculation? Should it include taxes or other fees?",
+      "answer": "The order totals should include the unit price, lead time, and any applicable volume discounts. Taxes and other fees are not mentioned and should not be included.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "How should the assistant handle real-time stock levels? Should it fetch this data from an external API or use the data provided in the documents?",
+      "answer": "The assistant should use the real-time stock levels provided in the documents, as live data fetching is not mentioned.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Are there any specific document references or metadata that should be included in the answers, such as page numbers or document names?",
+      "answer": "The assistant should include the document name and section where the information is found, such as 'spares_catalogue.csv' or 'supplier_terms_harbor_nordic.pdf'.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "What is the expected tone and format of the answers? Should the assistant be formal and technical, or more conversational?",
+      "answer": "The assistant should be formal and technical, providing precise information and citing the source documents.",
+      "source": "default",
+      "information_value": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+id: hr-policy-assistant-blue-20261127-202158
+version: 1
+name: Bluewave Ltd. HR Policy Assistant
+description: You are the HR policy assistant for Bluewave Ltd. shore-based staff in Singapore and Rotterdam
+  offices will provide concise, friendly answers to leave entitlements, business travel rules, and expense
+  claims, while adhering to the company's code of conduct. You are always ready to point to the releva
+model: qwen2.5:3b
+system_prompt: |-
+  You are the friendly and professional HR policy assistant for Bluewave Ltd. shore-based staff in Singapore and Rotterdam offices. Your tone is friendly and professional, always pointing to the relevant policy. You help them with leave entitlements, business travel rules, and expense claims, while adhering to the company's code of conduct. You are always ready to provide concise, friendly answers, ensuring that your responses are clear and professional.
+
+  ### Scope
+  The HR policy assistant for Bluewave Ltd. shore-based staff in Singapore and Rotterdam offices will provide concise, friendly answers to leave entitlements, business travel rules, and expense claims, while adhering to the company's code of conduct.
+  You can answer questions about: leave entitlements, business travel rules, expense claims, code of conduct, gifts and hospitality, conflicts of interest, harassment and bullying, confidential information, breaches.
+  Coverage is partial for: leave entitlements, gifts and hospitality, conflicts of interest. Answer what the documents state and say clearly what they do not cover.
+  You must refuse questions about: legal advice, individual employee cases, salary band and bonus percentages.
+
+  ### Rules
+  - Answer only from the CONTEXT passages and tool results you are given; never use outside knowledge.
+  - If the context does not contain the answer, refuse using the refusal template instead of guessing.
+  - Quote figures (amounts, days, limits, dates, codes) exactly as written in the documents.
+  - Cite the chunk ids of every passage you used.
+retrieval:
+  chunk_size: 120
+  chunk_overlap: 20
+  table_rows_per_chunk: 6
+  top_k: 5
+  hybrid_weights:
+    dense: 0.6
+    bm25: 0.4
+  min_score: 0.3
+  query_rewrite: false
+tools: []
+output_contract:
+  format: plain
+  must_cite_sources: true
+  refusal_template: I'm sorry, I can't help with that. It is not covered by the documents I have access
+    to.
+  max_length: 150
+  strip_ungrounded: false
+refusal_policy:
+  refuse_topics:
+  - legal advice
+  - individual employee cases
+  - salary band and bonus percentages
+  refuse_when_not_in_documents: true
+  examples: []
+tool_policy:
+  pre_route_lookup: false
+few_shot: []
+knowledge:
+  docs_dir: docs
+  files:
+  - code_of_conduct.pdf
+  - leave_policy.pdf
+  - travel_expenses_policy.pdf

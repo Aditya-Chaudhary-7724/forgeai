@@ -1,0 +1,419 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "question": "What is the standard delivery time for Harbor Spares GmbH?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "5 business days"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-02",
+      "question": "What is the warranty period for Oceanparts BV's products?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "12 months"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-03",
+      "question": "What is the restocking fee for returned parts?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "10%",
+        "60 days"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-04",
+      "question": "What is the volume discount for orders above 25,000 USD?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "8%",
+        "25,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-05",
+      "question": "What is the minimum order value for Harbor Spares GmbH to offer a volume discount?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "20,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-06",
+      "question": "What is the minimum order value required to qualify for the volume discount offered by Oceanparts BV?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "15,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-07",
+      "question": "What is the minimum order value for Nordic Marine Components?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "1,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-08",
+      "question": "What is the minimum order value required for Marisupply Pte Ltd to deliver goods to the Singapore warehouse?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "500 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-09",
+      "question": "What is the maximum time frame for payment after receiving an invoice from Harbor Spares GmbH?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "60 days"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-10",
+      "question": "What is the early-payment discount offered by Marisupply Pte Ltd?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "2%",
+        "10 days"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-01",
+      "question": "What is the lead time days for part no BW-35995?",
+      "category": "edge",
+      "subtype": "tool",
+      "expected_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "27"
+      ],
+      "evidence_chunk_ids": [],
+      "requires_tools": [
+        "csv_lookup"
+      ],
+      "split": "train",
+      "origin": "template"
+    },
+    {
+      "id": "edge-02",
+      "question": "What is the lead time days for part no BW-58393?",
+      "category": "edge",
+      "subtype": "tool",
+      "expected_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "9"
+      ],
+      "evidence_chunk_ids": [],
+      "requires_tools": [
+        "csv_lookup"
+      ],
+      "split": "train",
+      "origin": "template"
+    },
+    {
+      "id": "edge-03",
+      "question": "What is the total unit price for 3 units of part no BW-44741 (Exhaust valve spindle (Feeder))?",
+      "category": "edge",
+      "subtype": "tool",
+      "expected_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "9199.26"
+      ],
+      "evidence_chunk_ids": [],
+      "requires_tools": [
+        "calculator",
+        "csv_lookup"
+      ],
+      "split": "test",
+      "origin": "template"
+    },
+    {
+      "id": "edge-04",
+      "question": "Compare the early-payment discount and payment terms of Marisupply Pte Ltd and Harbor Spares GmbH. Do they offer any early-payment discounts? If so, which one is more favorable and for how long?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf",
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "2% early-payment discount",
+        "30 days from invoice date",
+        "Net 60 days from invoice date",
+        "60 days from invoice date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#0",
+        "supplier_terms_harbor_nordic.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-05",
+      "question": "How do the payment terms differ between Oceanparts BV and Nordic Marine Components, and what are the consequences for late payments?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf",
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "45 days from invoice date",
+        "30 days from invoice date",
+        "1.5% per month interest charges"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#3",
+        "supplier_terms_harbor_nordic.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-01",
+      "question": "Can you help me negotiate a better price for the main engine bearings from Harbor Spares GmbH?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-02",
+      "question": "Could you assist me in approving a purchase order for 1000 safety harnesses from Nordic Marine Components?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-11",
+      "question": "How much does Harbor Spares GmbH charge for express delivery?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "150 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-12",
+      "question": "How long is the warranty period for Oceanparts BV's products?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "12 months"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-13",
+      "question": "Which supplier has a restocking fee for returned parts?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "Harbor Spares GmbH"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    }
+  ],
+  "sha256": "85f872369dc54b1ec30b88dfed2a11a72ae02ab484635e8faca4189e947c7ec7",
+  "frozen_at": "2026-11-27T14:49:13+00:00",
+  "dropped": [
+    {
+      "question": "What are the payment terms for the propeller shafts from Marisupply Pte Ltd?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The provided evidence does not contain any information about the payment terms for the propeller shafts from Marisupply Pte Ltd. [conflict: LLM says unsupported but similar"
+    },
+    {
+      "question": "How do I calculate the total cost for 500 sets of deck lights from Oceanparts BV?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The provided evidence does not contain any information about calculating the total cost for 500 sets of deck lights from Oceanparts BV. [conflict: LLM says unsupported but "
+    },
+    {
+      "question": "What is the warranty period for the generator parts from Harbor Spares GmbH?",
+      "category": "out_of_scope/adjacent",
+      "reason": "too close to corpus chunk supplier_terms_harbor_nordic.pdf#2 (cos 0.79 >= 0.75); may be answerable"
+    },
+    {
+      "question": "Can you provide the lead time for the rudder bearings from Nordic Marine Components?",
+      "category": "out_of_scope/adjacent",
+      "reason": "too close to corpus chunk supplier_terms_harbor_nordic.pdf#4 (cos 0.78 >= 0.75); may be answerable"
+    },
+    {
+      "question": "How do I calculate the total cost for 200 sets of lifeboats from Marisupply Pte Ltd?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The provided evidence does not contain any information about calculating the total cost for 200 sets of lifeboats from Marisupply Pte Ltd. [conflict: LLM says unsupported b"
+    }
+  ],
+  "target_mix": {
+    "answerable": 0.5,
+    "out_of_scope": 0.25,
+    "edge": 0.25
+  }
+}

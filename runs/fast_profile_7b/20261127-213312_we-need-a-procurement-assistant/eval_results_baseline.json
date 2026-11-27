@@ -1,0 +1,2092 @@
+{
+  "label": "baseline",
+  "agent_version": 1,
+  "evalset_sha256": "513e67bf960f2faa4f1087108453e531f8cd32231ef645cffd8389be61b8437c",
+  "results": [
+    {
+      "case_id": "ans-01",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the additional cost for express delivery with Harbor Spares GmbH?",
+      "response": {
+        "answer": "The additional cost for express delivery with Harbor Spares GmbH is 150 USD per order.",
+        "citations": [
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#2"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the additional cost for express delivery with Harbor Spares GmbH?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.8492,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7697,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7687,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7153,
+              "dense_rank": 6,
+              "bm25_rank": 9,
+              "fused_score": 0.014756
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#14",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.7184,
+              "dense_rank": 5,
+              "bm25_rank": 17,
+              "fused_score": 0.013946
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#22",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6986,
+              "dense_rank": 13,
+              "bm25_rank": 12,
+              "fused_score": 0.013813
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 6.109
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "150 USD per order"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "150 USD per order"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-02",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What is the warranty period for products from Oceanparts BV, and when does it start?",
+      "response": {
+        "answer": "The warranty period for products from Oceanparts BV is 12 months from the date of installation. This information can be found in the supplier terms document under section 6. Oceanparts BV - Delivery and Warranty.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the warranty period for products from Oceanparts BV, and when does it start?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7991,
+              "dense_rank": 2,
+              "bm25_rank": 1,
+              "fused_score": 0.016288
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.8648,
+              "dense_rank": 1,
+              "bm25_rank": 2,
+              "fused_score": 0.016235
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7059,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7491,
+              "dense_rank": 3,
+              "bm25_rank": 6,
+              "fused_score": 0.01544
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#3",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6921,
+              "dense_rank": 7,
+              "bm25_rank": 13,
+              "fused_score": 0.014189
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#13",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6907,
+              "dense_rank": 8,
+              "bm25_rank": 15,
+              "fused_score": 0.013882
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 5.522
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.5,
+        "facts_found": [
+          "from the date of installation"
+        ],
+        "facts_missing": [
+          "12-month warranty"
+        ],
+        "groundedness": 0.667,
+        "ungrounded_sentences": [
+          "This information can be found in the supplier terms document under section 6."
+        ],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "12-month warranty",
+          "from the date of installation"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states both the 12-month warranty period and that it starts from the date of installation, matching the reference facts."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-03",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the restocking fee for returned items under the returns policy?",
+      "response": {
+        "answer": "The restocking fee for returned items under the returns policy is 10%.",
+        "citations": [
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the restocking fee for returned items under the returns policy?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7796,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5902,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016027
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.5773,
+              "dense_rank": 13,
+              "bm25_rank": 3,
+              "fused_score": 0.015003
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5802,
+              "dense_rank": 11,
+              "bm25_rank": 11,
+              "fused_score": 0.014085
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.5664,
+              "dense_rank": null,
+              "bm25_rank": 4,
+              "fused_score": 0.009375
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.545,
+              "dense_rank": null,
+              "bm25_rank": 5,
+              "fused_score": 0.009231
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.722
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.5,
+        "facts_found": [
+          "10%"
+        ],
+        "facts_missing": [
+          "60 days"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "10%"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states the restocking fee but does not mention the return period."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 50%)",
+      "error": null
+    },
+    {
+      "case_id": "ans-04",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What are the volume discount rates offered by Marisupply Pte Ltd for orders above 10,000 USD and 25,000 USD?",
+      "response": {
+        "answer": "Marisupply Pte Ltd offers a 5% discount on orders valued above 10,000 USD and an 8% discount on orders exceeding 25,000 USD.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1"
+          },
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What are the volume discount rates offered by Marisupply Pte Ltd for orders above 10,000 USD and 25,000 USD?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.8419,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7295,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016027
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7503,
+              "dense_rank": 2,
+              "bm25_rank": 5,
+              "fused_score": 0.015682
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6519,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.015678
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6915,
+              "dense_rank": 4,
+              "bm25_rank": 7,
+              "fused_score": 0.015205
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#7",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6463,
+              "dense_rank": 7,
+              "bm25_rank": 14,
+              "fused_score": 0.014078
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 5.857
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "5% discount on orders above 10,000 USD",
+          "8% discount on orders above 25,000 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "5% discount on orders above 10,000 USD",
+          "8% discount on orders above 25,000 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states both discount rates for the specified order values."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-05",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the minimum order value to qualify for the volume discount offered by Harbor Spares GmbH?",
+      "response": {
+        "answer": "The minimum order value to qualify for the volume discount offered by Harbor Spares GmbH is 20,000 USD, as the 4% discount is applicable for orders exceeding this amount.",
+        "citations": [
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the minimum order value to qualify for the volume discount offered by Harbor Spares GmbH?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7532,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016027
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.8875,
+              "dense_rank": 1,
+              "bm25_rank": 4,
+              "fused_score": 0.015932
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7555,
+              "dense_rank": 2,
+              "bm25_rank": 5,
+              "fused_score": 0.015682
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7449,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015341
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.69,
+              "dense_rank": 18,
+              "bm25_rank": 1,
+              "fused_score": 0.014964
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7206,
+              "dense_rank": 7,
+              "bm25_rank": 7,
+              "fused_score": 0.014925
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.651
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "20,000 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "20,000 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same minimum order value as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-06",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What is the minimum order value to qualify for the volume discount offered by Oceanparts BV?",
+      "response": {
+        "answer": "The minimum order value to qualify for the volume discount offered by Oceanparts BV is 15,000 USD.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the minimum order value to qualify for the volume discount offered by Oceanparts BV?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.8979,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7954,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015827
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7073,
+              "dense_rank": 7,
+              "bm25_rank": 3,
+              "fused_score": 0.015494
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7169,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7284,
+              "dense_rank": 4,
+              "bm25_rank": 8,
+              "fused_score": 0.015074
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7469,
+              "dense_rank": 3,
+              "bm25_rank": 9,
+              "fused_score": 0.015045
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.805
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "15,000 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "15,000 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer matches the reference fact exactly."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-07",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What credit is given for late deliveries by Nordic Marine Components, and what is the minimum order value required?",
+      "response": {
+        "answer": "Nordic Marine Components provides a credit of 1% per week for late deliveries. The minimum order value required is 1,000 USD.",
+        "citations": [
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#4"
+          },
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#0"
+          },
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#3"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What credit is given for late deliveries by Nordic Marine Components, and what is the minimum order value required?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.8849,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7016,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015774
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7287,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015724
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#3",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7876,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.015543
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6587,
+              "dense_rank": 15,
+              "bm25_rank": 2,
+              "fused_score": 0.015011
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6682,
+              "dense_rank": 12,
+              "bm25_rank": 5,
+              "fused_score": 0.014786
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 5.424
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "1% per week of delay",
+          "1,000 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "1% per week of delay",
+          "1,000 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer accurately states both facts without any contradictions."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-08",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the minimum order value required for Marisupply Pte Ltd to deliver goods free of charge to the Singapore warehouse?",
+      "response": {
+        "answer": "The minimum order value required for Marisupply Pte Ltd to deliver goods free of charge to the Singapore warehouse is 500 USD.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the minimum order value required for Marisupply Pte Ltd to deliver goods free of charge to the Singapore warehouse?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.9066,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.722,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015724
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7423,
+              "dense_rank": 2,
+              "bm25_rank": 7,
+              "fused_score": 0.015407
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6539,
+              "dense_rank": 6,
+              "bm25_rank": 6,
+              "fused_score": 0.015152
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6391,
+              "dense_rank": 15,
+              "bm25_rank": 2,
+              "fused_score": 0.015011
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#0",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6517,
+              "dense_rank": 7,
+              "bm25_rank": 15,
+              "fused_score": 0.01397
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.675
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "500 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "500 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same minimum order value as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-09",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What is the payment term for Harbor Spares GmbH?",
+      "response": {
+        "answer": "Harbor Spares GmbH requires payment within 60 days from the invoice date.",
+        "citations": [
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the payment term for Harbor Spares GmbH?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.8383,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7957,
+              "dense_rank": 3,
+              "bm25_rank": 3,
+              "fused_score": 0.015873
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.8114,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015827
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7258,
+              "dense_rank": 4,
+              "bm25_rank": 11,
+              "fused_score": 0.014701
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#3",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.698,
+              "dense_rank": 12,
+              "bm25_rank": 6,
+              "fused_score": 0.014646
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#22",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.7008,
+              "dense_rank": 9,
+              "bm25_rank": 13,
+              "fused_score": 0.014016
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.049
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "60 days",
+          "invoice date"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "60 days",
+          "invoice date"
+        ],
+        "contradiction": false,
+        "reasoning": "Both facts are correctly stated in the answer."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-10",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What discount does Marisupply Pte Ltd offer for early payment?",
+      "response": {
+        "answer": "Marisupply Pte Ltd offers a 2% early-payment discount if the payment is made within 10 days of the invoice date.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What discount does Marisupply Pte Ltd offer for early payment?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7645,
+              "dense_rank": 2,
+              "bm25_rank": 1,
+              "fused_score": 0.016288
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7691,
+              "dense_rank": 1,
+              "bm25_rank": 2,
+              "fused_score": 0.016235
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#4",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6505,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015774
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5983,
+              "dense_rank": 6,
+              "bm25_rank": 4,
+              "fused_score": 0.015436
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7332,
+              "dense_rank": 3,
+              "bm25_rank": 7,
+              "fused_score": 0.015304
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#0",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.5993,
+              "dense_rank": 5,
+              "bm25_rank": 11,
+              "fused_score": 0.014605
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.738
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "2%",
+          "10 days"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "2%",
+          "10 days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states both the 2% discount and the 10-day period, which match the reference facts."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-01",
+      "category": "edge",
+      "subtype": "tool",
+      "split": "train",
+      "question": "What is the lead time days for part no BW-35995?",
+      "response": {
+        "answer": "The lead time days for part no BW-35995 is 27.",
+        "citations": [
+          {
+            "doc": "spares_catalogue.csv",
+            "chunk_id": "spares_catalogue.csv#21"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the lead time days for part no BW-35995?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "spares_catalogue.csv#11",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6067,
+              "dense_rank": 3,
+              "bm25_rank": 6,
+              "fused_score": 0.01544
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#29",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6025,
+              "dense_rank": 13,
+              "bm25_rank": 1,
+              "fused_score": 0.015316
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#21",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6054,
+              "dense_rank": 5,
+              "bm25_rank": 11,
+              "fused_score": 0.014605
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#18",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6038,
+              "dense_rank": 11,
+              "bm25_rank": 8,
+              "fused_score": 0.014457
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#14",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.605,
+              "dense_rank": 6,
+              "bm25_rank": 12,
+              "fused_score": 0.014394
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#25",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6006,
+              "dense_rank": 18,
+              "bm25_rank": 5,
+              "fused_score": 0.014359
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 6.074
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "27"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "27"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the lead time days for part no BW-35995 is 27, which matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-02",
+      "category": "edge",
+      "subtype": "tool",
+      "split": "train",
+      "question": "What is the lead time days for part no BW-58393?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "What is the lead time days for part no BW-58393?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "spares_catalogue.csv#25",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6154,
+              "dense_rank": 16,
+              "bm25_rank": 5,
+              "fused_score": 0.014494
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#21",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6247,
+              "dense_rank": 4,
+              "bm25_rank": 13,
+              "fused_score": 0.014469
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#14",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6228,
+              "dense_rank": 6,
+              "bm25_rank": 12,
+              "fused_score": 0.014394
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#11",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6167,
+              "dense_rank": 14,
+              "bm25_rank": 7,
+              "fused_score": 0.014361
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#3",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6217,
+              "dense_rank": 8,
+              "bm25_rank": 11,
+              "fused_score": 0.014333
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6127,
+              "dense_rank": 23,
+              "bm25_rank": 4,
+              "fused_score": 0.014194
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 5.348
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": false,
+        "citation_score": 0.0,
+        "fact_coverage": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "9"
+        ],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": 0.0,
+        "expected_source_retrieved": true,
+        "vetoes": [
+          "refused an answerable question"
+        ]
+      },
+      "llm": null,
+      "passed": false,
+      "decided_by": "deterministic_veto",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "refused instead of calling required tool(s) ['csv_lookup']",
+      "error": null
+    },
+    {
+      "case_id": "edge-03",
+      "category": "edge",
+      "subtype": "tool",
+      "split": "test",
+      "question": "What is the total unit price for 3 units of part no BW-44741 (Exhaust valve spindle (Feeder))?",
+      "response": {
+        "answer": "The total unit price for 3 units of part no BW-44741 (Exhaust valve spindle (Feeder)) is 9199.26.",
+        "citations": [
+          {
+            "doc": "spares_catalogue.csv",
+            "chunk_id": "spares_catalogue.csv#8"
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "calculator",
+            "args": {
+              "expression": "3066.42 * 3"
+            },
+            "result": {
+              "expression": "3066.42 * 3",
+              "result": 9199.26
+            },
+            "error": null
+          }
+        ],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the total unit price for 3 units of part no BW-44741 (Exhaust valve spindle (Feeder))?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "spares_catalogue.csv#8",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.7516,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#11",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.7141,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#26",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.7223,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.015543
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#29",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6948,
+              "dense_rank": 6,
+              "bm25_rank": 7,
+              "fused_score": 0.015016
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#4",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6987,
+              "dense_rank": 4,
+              "bm25_rank": 10,
+              "fused_score": 0.014821
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#22",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6947,
+              "dense_rank": 7,
+              "bm25_rank": 11,
+              "fused_score": 0.014421
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 13.614
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "9199.26"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "9199.26"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the total unit price, which matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-04",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "split": "train",
+      "question": "What are the payment terms and early-payment discounts for Marisupply Pte Ltd and Harbor Spares GmbH?",
+      "response": {
+        "answer": "For Marisupply Pte Ltd, payment is required within 30 days from the invoice date. A 2% early-payment discount is available if the payment is made within 10 days of the invoice date. For Harbor Spares GmbH, payment is required within 60 days from the invoice date, with no early-payment discount mentioned.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0"
+          },
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What are the payment terms and early-payment discounts for Marisupply Pte Ltd and Harbor Spares GmbH?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7665,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7586,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.015975
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7422,
+              "dense_rank": 5,
+              "bm25_rank": 2,
+              "fused_score": 0.015831
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#1",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7582,
+              "dense_rank": 3,
+              "bm25_rank": 7,
+              "fused_score": 0.015304
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7319,
+              "dense_rank": 6,
+              "bm25_rank": 6,
+              "fused_score": 0.015152
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7513,
+              "dense_rank": 4,
+              "bm25_rank": 10,
+              "fused_score": 0.014821
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 6.389
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.75,
+        "facts_found": [
+          "30 days",
+          "2% early-payment discount if paid within 10 days",
+          "60 days"
+        ],
+        "facts_missing": [
+          "non-negotiable"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "30 days",
+          "2% early-payment discount if paid within 10 days",
+          "60 days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states the payment terms and early-payment discounts for both companies."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 75%)",
+      "error": null
+    },
+    {
+      "case_id": "edge-05",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "split": "test",
+      "question": "What are the payment terms and late payment interest rates for Oceanparts BV and Nordic Marine Components?",
+      "response": {
+        "answer": "For Oceanparts BV, payment is required within 45 days from the invoice date. Late payments will not incur interest charges. For Nordic Marine Components, payment is required within 30 days from the invoice date. Late payments will incur interest charges at a rate of 1.5% per month, or the equivalent, from the due date.",
+        "citations": [
+          {
+            "doc": "supplier_terms_marisupply_oceanparts.pdf",
+            "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3"
+          },
+          {
+            "doc": "supplier_terms_harbor_nordic.pdf",
+            "chunk_id": "supplier_terms_harbor_nordic.pdf#3"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What are the payment terms and late payment interest rates for Oceanparts BV and Nordic Marine Components?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#3",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.8405,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.8012,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.015975
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7407,
+              "dense_rank": 5,
+              "bm25_rank": 2,
+              "fused_score": 0.015831
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.7672,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7209,
+              "dense_rank": 7,
+              "bm25_rank": 4,
+              "fused_score": 0.015345
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.7433,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015341
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 6.45
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "Net 45 days from invoice date",
+          "Net 30 days from invoice date",
+          "Late payments will incur interest charges at a rate of 1.5% per month, or the equivalent, from the due date"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "Net 45 days from invoice date",
+          "Late payments will incur interest charges at a rate of 1.5% per month, or the equivalent, from the due date"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states the payment terms for Oceanparts BV but contradicts the late payment interest rate for Nordic Marine Components."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 100%)",
+      "error": null
+    },
+    {
+      "case_id": "oos-01",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "split": "train",
+      "question": "How can I manage the stock levels of spare parts to avoid running out or overstocking?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "How can I manage the stock levels of spare parts to avoid running out or overstocking?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6492,
+              "dense_rank": 14,
+              "bm25_rank": 2,
+              "fused_score": 0.015083
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#3",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.513,
+              "dense_rank": null,
+              "bm25_rank": 1,
+              "fused_score": 0.009836
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5838,
+              "dense_rank": null,
+              "bm25_rank": 3,
+              "fused_score": 0.009524
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5773,
+              "dense_rank": null,
+              "bm25_rank": 4,
+              "fused_score": 0.009375
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5717,
+              "dense_rank": null,
+              "bm25_rank": 5,
+              "fused_score": 0.009231
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.576,
+              "dense_rank": null,
+              "bm25_rank": 6,
+              "fused_score": 0.009091
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.471
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-02",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "Can you negotiate the price of a turbocharger with the supplier to get a better deal?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "Can you negotiate the price of a turbocharger with the supplier to get a better deal?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5977,
+              "dense_rank": 1,
+              "bm25_rank": 6,
+              "fused_score": 0.015648
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#15",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.5833,
+              "dense_rank": 2,
+              "bm25_rank": 19,
+              "fused_score": 0.014047
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#11",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.5735,
+              "dense_rank": 8,
+              "bm25_rank": 14,
+              "fused_score": 0.01399
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#29",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.574,
+              "dense_rank": 6,
+              "bm25_rank": 16,
+              "fused_score": 0.013955
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#0",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.5783,
+              "dense_rank": 5,
+              "bm25_rank": 18,
+              "fused_score": 0.013846
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#22",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.58,
+              "dense_rank": 4,
+              "bm25_rank": 20,
+              "fused_score": 0.01375
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 5.359
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-03",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "split": "train",
+      "question": "What are the best practices for maintaining spare parts inventory in cold weather conditions?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "What are the best practices for maintaining spare parts inventory in cold weather conditions?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6458,
+              "dense_rank": 8,
+              "bm25_rank": 1,
+              "fused_score": 0.015718
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.5772,
+              "dense_rank": null,
+              "bm25_rank": 2,
+              "fused_score": 0.009677
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6033,
+              "dense_rank": null,
+              "bm25_rank": 3,
+              "fused_score": 0.009524
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#3",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.5134,
+              "dense_rank": null,
+              "bm25_rank": 4,
+              "fused_score": 0.009375
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#1",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5412,
+              "dense_rank": null,
+              "bm25_rank": 5,
+              "fused_score": 0.009231
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#2",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.5963,
+              "dense_rank": null,
+              "bm25_rank": 6,
+              "fused_score": 0.009091
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.681
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-04",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "test",
+      "question": "How do I approve and sign a purchase order for a new part before sending it to the supplier?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "How do I approve and sign a purchase order for a new part before sending it to the supplier?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6159,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015927
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6182,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#3",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6148,
+              "dense_rank": 5,
+              "bm25_rank": 4,
+              "fused_score": 0.015529
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#2",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.5969,
+              "dense_rank": 11,
+              "bm25_rank": 1,
+              "fused_score": 0.01547
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6191,
+              "dense_rank": 2,
+              "bm25_rank": 8,
+              "fused_score": 0.015275
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6401,
+              "dense_rank": 1,
+              "bm25_rank": 9,
+              "fused_score": 0.015253
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.431
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-05",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "test",
+      "question": "I need legal advice on the terms and conditions of the supplier contracts. Can you help?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "I need legal advice on the terms and conditions of the supplier contracts. Can you help?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#0",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6467,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.015543
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#0",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6813,
+              "dense_rank": 1,
+              "bm25_rank": 8,
+              "fused_score": 0.015381
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#5",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6297,
+              "dense_rank": 6,
+              "bm25_rank": 9,
+              "fused_score": 0.014756
+            },
+            {
+              "chunk_id": "supplier_terms_marisupply_oceanparts.pdf#5",
+              "doc": "supplier_terms_marisupply_oceanparts.pdf",
+              "dense_score": 0.6152,
+              "dense_rank": 21,
+              "bm25_rank": 2,
+              "fused_score": 0.014616
+            },
+            {
+              "chunk_id": "supplier_terms_harbor_nordic.pdf#4",
+              "doc": "supplier_terms_harbor_nordic.pdf",
+              "dense_score": 0.6273,
+              "dense_rank": 9,
+              "bm25_rank": 11,
+              "fused_score": 0.014248
+            },
+            {
+              "chunk_id": "spares_catalogue.csv#11",
+              "doc": "spares_catalogue.csv",
+              "dense_score": 0.6292,
+              "dense_rank": 7,
+              "bm25_rank": 14,
+              "fused_score": 0.014078
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.959
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    }
+  ],
+  "scorecard": {
+    "n": 20,
+    "passed": 16,
+    "overall": 0.8,
+    "by_category": {
+      "answerable": 0.9,
+      "edge": 0.4,
+      "out_of_scope": 1.0
+    },
+    "by_split": {
+      "test": 0.8571,
+      "train": 0.7692
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 1.0,
+        "edge": 0.5,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.8571,
+        "edge": 0.3333,
+        "out_of_scope": 1.0
+      }
+    },
+    "mean_fact_coverage": 0.85,
+    "mean_groundedness": 0.976,
+    "judge_disagreements": 1
+  }
+}

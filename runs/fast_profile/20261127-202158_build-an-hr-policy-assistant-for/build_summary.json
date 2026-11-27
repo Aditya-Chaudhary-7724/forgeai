@@ -1,0 +1,79 @@
+{
+  "run_id": "20261127-202158_build-an-hr-policy-assistant-for",
+  "agent_id": "hr-policy-assistant-blue-20261127-202158",
+  "model": "qwen2.5:3b",
+  "judge_model": "qwen2.5:3b",
+  "baseline": {
+    "n": 20,
+    "passed": 16,
+    "overall": 0.8,
+    "by_category": {
+      "answerable": 0.8462,
+      "edge": 0.5,
+      "out_of_scope": 0.8
+    },
+    "by_split": {
+      "test": 0.7143,
+      "train": 0.8462
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 0.75,
+        "edge": 0.0,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.8889,
+        "edge": 1.0,
+        "out_of_scope": 0.6667
+      }
+    },
+    "mean_fact_coverage": 0.95,
+    "mean_groundedness": 1.0,
+    "judge_disagreements": 5
+  },
+  "final": {
+    "n": 20,
+    "passed": 16,
+    "overall": 0.8,
+    "by_category": {
+      "answerable": 0.8462,
+      "edge": 0.5,
+      "out_of_scope": 0.8
+    },
+    "by_split": {
+      "test": 0.7143,
+      "train": 0.8462
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 0.75,
+        "edge": 0.0,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.8889,
+        "edge": 1.0,
+        "out_of_scope": 0.6667
+      }
+    },
+    "mean_fact_coverage": 0.95,
+    "mean_groundedness": 1.0,
+    "judge_disagreements": 5
+  },
+  "final_version": 1,
+  "flagged_gaps": [
+    "salary band and bonus percentages"
+  ],
+  "tools": [],
+  "stop_reason": "early stop: 1 iteration(s) without train gain",
+  "wall_time_s": 213.5,
+  "tokens": 100353,
+  "budget": {
+    "tokens": null,
+    "seconds": null,
+    "min_gain": 0.0,
+    "patience": 1,
+    "max_iters": 1
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Do the documents provide specific salary bands and annual bonus percentages for each job grade, or are these details to be derived from other sources?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The documents do not provide specific salary bands and annual bonus percentages for each job grade. These details are likely to be found in a separate compensation policy or HR database."
+    },
+    {
+      "question": "Are the leave entitlements and business travel rules detailed enough in the provided documents, or will the assistant need to refer to other sources for more specific information?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The leave entitlements and business travel rules are detailed enough in the provided documents, but the assistant may need to refer to other sources for more specific information."
+    },
+    {
+      "question": "Is the assistant expected to handle questions about salary bands and annual bonus percentages in a general or specific manner? For example, should it provide a range or a specific number?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should provide a general range for salary bands and annual bonus percentages, as specific numbers may change over time and are not detailed in the provided documents."
+    },
+    {
+      "question": "Are there any specific policies or rules that the assistant must not answer questions about, such as legal advice or individual cases?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must not give legal advice or comment on any individual employee's case, as stated in the brief."
+    },
+    {
+      "question": "Should the assistant be able to handle questions about the current date or live data, such as the current fiscal year or the next leave period start date?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should not handle questions about the current date or live data, as the provided documents do not contain this information."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 4): Is the tone of the assistant's responses to be formal and professional, or can it be more casual and friendly as suggested in the brief?",
+    "skipped (low information value 3): Should the assistant provide direct links to the relevant policy documents or just mention the policy name in its responses?"
+  ],
+  "clarifications": [
+    {
+      "question": "Do the documents provide specific salary bands and annual bonus percentages for each job grade, or are these details to be derived from other sources?",
+      "answer": "The documents do not provide specific salary bands and annual bonus percentages for each job grade. These details are likely to be found in a separate compensation policy or HR database.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Are the leave entitlements and business travel rules detailed enough in the provided documents, or will the assistant need to refer to other sources for more specific information?",
+      "answer": "The leave entitlements and business travel rules are detailed enough in the provided documents, but the assistant may need to refer to other sources for more specific information.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Is the assistant expected to handle questions about salary bands and annual bonus percentages in a general or specific manner? For example, should it provide a range or a specific number?",
+      "answer": "The assistant should provide a general range for salary bands and annual bonus percentages, as specific numbers may change over time and are not detailed in the provided documents.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Are there any specific policies or rules that the assistant must not answer questions about, such as legal advice or individual cases?",
+      "answer": "The assistant must not give legal advice or comment on any individual employee's case, as stated in the brief.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Should the assistant be able to handle questions about the current date or live data, such as the current fiscal year or the next leave period start date?",
+      "answer": "The assistant should not handle questions about the current date or live data, as the provided documents do not contain this information.",
+      "source": "default",
+      "information_value": 4
+    }
+  ]
+}

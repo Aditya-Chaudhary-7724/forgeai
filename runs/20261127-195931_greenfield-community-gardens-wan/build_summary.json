@@ -1,0 +1,81 @@
+{
+  "run_id": "20261127-195931_greenfield-community-gardens-wan",
+  "agent_id": "assistant-provides-infor-20261127-195931",
+  "model": "qwen2.5:7b",
+  "judge_model": "qwen2.5:7b",
+  "baseline": {
+    "n": 37,
+    "passed": 30,
+    "overall": 0.8108,
+    "by_category": {
+      "answerable": 0.8421,
+      "edge": 0.6667,
+      "out_of_scope": 0.8333
+    },
+    "by_split": {
+      "test": 0.9167,
+      "train": 0.76
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 0.8333,
+        "edge": 1.0,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.8462,
+        "edge": 0.5,
+        "out_of_scope": 0.75
+      }
+    },
+    "mean_fact_coverage": 0.913,
+    "mean_groundedness": 0.98,
+    "judge_disagreements": 1
+  },
+  "final": {
+    "n": 37,
+    "passed": 31,
+    "overall": 0.8378,
+    "by_category": {
+      "answerable": 0.8421,
+      "edge": 0.5,
+      "out_of_scope": 1.0
+    },
+    "by_split": {
+      "test": 0.8333,
+      "train": 0.84
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 0.8333,
+        "edge": 0.5,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.8462,
+        "edge": 0.5,
+        "out_of_scope": 1.0
+      }
+    },
+    "mean_fact_coverage": 0.913,
+    "mean_groundedness": 1.0,
+    "judge_disagreements": 1
+  },
+  "final_version": 3,
+  "flagged_gaps": [
+    "soil test results"
+  ],
+  "tools": [
+    "weather"
+  ],
+  "stop_reason": "early stop: 1 iteration(s) without train gain",
+  "wall_time_s": 1098.2,
+  "tokens": 361194,
+  "budget": {
+    "tokens": null,
+    "seconds": null,
+    "min_gain": 0.0,
+    "patience": 1,
+    "max_iters": 3
+  }
+}

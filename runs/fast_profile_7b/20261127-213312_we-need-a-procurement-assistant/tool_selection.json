@@ -1,0 +1,37 @@
+{
+  "llm_proposed": [
+    "csv_lookup",
+    "calculator",
+    "current_date"
+  ],
+  "decisions": [
+    {
+      "tool": "csv_lookup",
+      "accepted": true,
+      "proposed_by_llm": true,
+      "reason": "CSV present (spares_catalogue.csv) and tabular lookup needed"
+    },
+    {
+      "tool": "calculator",
+      "accepted": true,
+      "proposed_by_llm": true,
+      "reason": "capability 'numeric_calculation' required and brief evidences it ('calculat')"
+    },
+    {
+      "tool": "weather",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "capability 'live_weather' claimed by the LLM but no supporting evidence in the brief"
+    },
+    {
+      "tool": "current_date",
+      "accepted": false,
+      "proposed_by_llm": true,
+      "reason": "capability 'date_awareness' claimed by the LLM but no supporting evidence in the brief"
+    }
+  ],
+  "accepted": [
+    "csv_lookup",
+    "calculator"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Who are the primary users of the Q&A assistant?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The primary users of the Q&A assistant are the members of Greenfield Community Gardens."
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding plot allocation?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must answer questions about plot allocation, including who can apply for a plot, how plots are allocated, and any changes in allocation."
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding plot sizes and fees?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must answer questions about the sizes of plots and the associated fees, including any discounts available."
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding watering rules?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must answer questions about the watering rules, including the specific hours when watering is allowed and any restrictions."
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding plot upkeep and inspections?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must answer questions about the upkeep requirements for plots and the frequency of inspections."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 5): What specific questions must the assistant answer regarding the shed and tools?",
+    "skipped (low information value 5): What specific questions must the assistant answer regarding prohibited items on site?",
+    "skipped (low information value 5): What specific questions must the assistant answer regarding upcoming events?",
+    "skipped (low information value 5): What specific questions must the assistant answer regarding the current weather at the gardens in Leeds?",
+    "skipped (low information value 5): What specific questions must the assistant answer regarding the latest soil test results for individual plots?"
+  ],
+  "clarifications": [
+    {
+      "question": "Who are the primary users of the Q&A assistant?",
+      "answer": "The primary users of the Q&A assistant are the members of Greenfield Community Gardens.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding plot allocation?",
+      "answer": "The assistant must answer questions about plot allocation, including who can apply for a plot, how plots are allocated, and any changes in allocation.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding plot sizes and fees?",
+      "answer": "The assistant must answer questions about the sizes of plots and the associated fees, including any discounts available.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding watering rules?",
+      "answer": "The assistant must answer questions about the watering rules, including the specific hours when watering is allowed and any restrictions.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What specific questions must the assistant answer regarding plot upkeep and inspections?",
+      "answer": "The assistant must answer questions about the upkeep requirements for plots and the frequency of inspections.",
+      "source": "default",
+      "information_value": 5
+    }
+  ]
+}

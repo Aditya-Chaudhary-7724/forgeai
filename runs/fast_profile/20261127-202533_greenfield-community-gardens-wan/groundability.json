@@ -1,0 +1,151 @@
+{
+  "thresholds": {
+    "low": 0.45,
+    "high": 0.6
+  },
+  "items": [
+    {
+      "topic": "membership",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6551,
+      "evidence_chunk_ids": [
+        "member_handbook.md#0",
+        "member_handbook.md#1",
+        "member_handbook.md#3",
+        "member_handbook.md#4"
+      ],
+      "reason": "The evidence chunks provide information about the membership period, plot allocation, fees, plot upkeep, and shed and tool usage, all of which support the topic of membership.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "plot_allocation",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6824,
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0",
+        "member_handbook.md#0",
+        "member_handbook.md#2"
+      ],
+      "reason": "The evidence touches on plot allocation, membership, and watering rules, but does not provide specific details about the process or criteria for plot allocation.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "plot_sizes_and_fees",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.8176,
+      "evidence_chunk_ids": [
+        "member_handbook.md#1",
+        "member_handbook.md#2",
+        "member_handbook.md#3"
+      ],
+      "reason": "The evidence provides details about plot sizes, fees, watering rules, and plot upkeep, but does not provide information about the actual plot sizes and fees for specific members or the total number of plots available.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "watering_rules",
+      "verdict": "PARTIAL",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.7405,
+      "evidence_chunk_ids": [],
+      "reason": "The provided evidence chunks do not contain any information directly related to watering rules or watering practices. [conflict: LLM says unsupported but similarity 0.74 is high]",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "plot_upkeep",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.7672,
+      "evidence_chunk_ids": [
+        "member_handbook.md#3",
+        "member_handbook.md#1",
+        "member_handbook.md#0",
+        "member_handbook.md#2"
+      ],
+      "reason": "The evidence provides details about plot sizes, fees, membership duration, and watering rules, but does not directly support the plot upkeep aspect.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "shed_and_tools",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7093,
+      "evidence_chunk_ids": [
+        "member_handbook.md#4",
+        "member_handbook.md#2",
+        "events_2026_27.csv#0"
+      ],
+      "reason": "The provided evidence chunks contain concrete facts about the communal shed, watering rules, events, and fees, which all support questions about the shed_and_tools topic.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "forbidden_items",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.5444,
+      "evidence_chunk_ids": [
+        "member_handbook.md#4",
+        "events_2026_27.csv#0"
+      ],
+      "reason": "The evidence provides information about events, watering rules, and plot sizes and fees, but does not directly address the topic of forbidden items.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "upcoming_events",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.7036,
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "reason": "topic matches table column events_2026_27.csv:event",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "contact_committee",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.701,
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0",
+        "member_handbook.md#1",
+        "member_handbook.md#3",
+        "events_2026_27.csv#0"
+      ],
+      "reason": "The evidence touches on various aspects of the contact committee and the Greenfield Community Gardens, including roles, membership, fees, and upcoming events. However, it does not provide concrete information about the contact committee's daily operations or specific responsibilities.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "current_weather",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.568,
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0",
+        "member_handbook.md#2"
+      ],
+      "reason": "answerable with the attached 'weather' tool over document values",
+      "decided_by": "tool_match"
+    },
+    {
+      "topic": "soil_test_results",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.5541,
+      "evidence_chunk_ids": [],
+      "reason": "The provided evidence does not contain any information related to soil test results or any aspect of soil testing.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "prohibited items",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.571,
+      "evidence_chunk_ids": [],
+      "reason": "The provided evidence does not contain any information related to prohibited items or activities.",
+      "decided_by": "llm"
+    }
+  ]
+}

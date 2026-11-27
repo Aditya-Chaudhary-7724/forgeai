@@ -1,0 +1,24 @@
+[    0.0s] stage: profile
+[    2.8s] profiled 3 docs (mixed, 377 words)
+[    2.8s] stage: interview
+[   14.9s] stage: requirements
+[   20.8s] stage: tools
+[   21.8s] tools accepted=['weather'] rejected=['csv_lookup', 'calculator', 'current_date']
+[   21.8s] stage: groundability
+[   47.2s] groundability: 4 supported, 6 partial, flagged gaps=['soil_test_results', 'prohibited items']
+[   47.2s] stage: generate
+[   51.1s] stage: evals
+[   80.4s] eval set: 20 cases, 21 dropped, sha256 1af69112c39b
+[   80.4s] stage: baseline
+[  134.1s] baseline: overall=0.350 by_split={'test': 0.5, 'train': 0.2857}
+[  134.1s] stage: calibration
+[  143.5s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=0.75
+[  143.5s] stage: optimize
+[  143.5s] iteration 1a: PROMPT_DEFECT x6 -> prompt.few_shot: incomplete/uncited answers on 6 case(s): show 2 passing train answers as complete, cited examples
+[  177.6s] iteration 1a: train 0.286 -> 0.357; fixed 1/6 targeted (+0 other), broke 0 previously passing train case(s)
+[  177.6s] iteration 1b: WRONG_REFUSAL x4 -> retrieval.min_score_up: under-refusal on 3 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)
+[  210.8s] iteration 1b: train 0.286 -> 0.286; changed 1/4 targeted answer(s) but none of them now passes
+[  227.9s] iteration 1: kept prompt.few_shot: train 0.286 -> 0.357 (+0.071); held-out 0.5 -> 0.3333
+[  227.9s] final: v2 overall=0.350 by_split={'test': 0.3333, 'train': 0.3571} (reached max_iters=1)
+[  227.9s] stage: report
+[  227.9s] done

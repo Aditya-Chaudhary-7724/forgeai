@@ -120,6 +120,14 @@ Rules are appended under `### Rules`, so the diff is a single line.
 The limitation is that refusal examples *are* train questions. That is legitimate training data, and the
 held-out split checks whether the patch generalises.
 
+**16b. Your optimizer reverted everything at first. What did you change?**
+I first proved the patches reached the runner (`tests/test_patch_effect.py`). Then I showed that prompt rules
+were inert on the 7B model: 0 of 24 HR answers changed. The fix was mechanical patches first: the
+deterministic csv pre-router, post-hoc stripping of ungrounded sentences, min_score for under-refusal, few-shot
+examples from passing train answers, and the retrieval knobs. There are also 2 candidates per iteration, and
+every candidate records how many answers changed, what it fixed and what it broke. Result: 2 patches kept on
+spares and 2 on garden, none on HR. All gains are inside the 95% Wilson intervals.
+
 **16. Why stop after one iteration with no gain?**
 The brief says "early stop on no gain", so `patience` defaults to 1. It is configurable (`--patience`), and
 `--min-gain` is a threshold for budget-style stopping. A reverted patch is still logged with its diff and its

@@ -1,0 +1,137 @@
+{
+  "thresholds": {
+    "low": 0.45,
+    "high": 0.6
+  },
+  "items": [
+    {
+      "topic": "leave entitlements",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6754,
+      "evidence_chunk_ids": [
+        "leave_policy.pdf#0",
+        "leave_policy.pdf#4",
+        "leave_policy.pdf#3",
+        "leave_policy.pdf#1",
+        "leave_policy.pdf#5"
+      ],
+      "reason": "The evidence provides information about different types of leave entitlements, including compassionate leave, parental leave, annual leave, and requesting leave procedures. However, it does not provide specific details about leave entitlements for all shore-based employees, such as the exact number of days of leave or specific conditions for each type of leave.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "business travel rules",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7226,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#0",
+        "travel_expenses_policy.pdf#1",
+        "travel_expenses_policy.pdf#4",
+        "travel_expenses_policy.pdf#5"
+      ],
+      "reason": "The provided evidence chunks cover various aspects of the business travel policy, including travel approval, ground transport reimbursement, flight booking, expense claims, and gifts and hospitality. This information directly supports questions about the business travel policy.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "expense claims",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.8111,
+      "evidence_chunk_ids": [
+        "travel_expenses_policy.pdf#5",
+        "travel_expenses_policy.pdf#3",
+        "travel_expenses_policy.pdf#4"
+      ],
+      "reason": "The evidence chunks provide detailed information about expense claims, including submission deadlines, required receipts, and reimbursement rates for various expenses such as meals, ground transport, and accommodation.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "code of conduct",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7802,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#0",
+        "code_of_conduct.pdf#4",
+        "code_of_conduct.pdf#3"
+      ],
+      "reason": "The provided evidence chunks support the topic of the Code of Conduct by detailing its application, confidentiality requirements, and policies against harassment and conflicts of interest.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "salary band and bonus percentages",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.5406,
+      "evidence_chunk_ids": [],
+      "reason": "The provided evidence chunks do not contain any information related to salary bands or bonus percentages.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "gifts and hospitality",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6504,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#1",
+        "code_of_conduct.pdf#0"
+      ],
+      "reason": "The evidence touches on the topic of gifts and hospitality, but does not provide specific details about the policies or practices related to gifts and hospitality.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "conflicts of interest",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.7683,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#2",
+        "code_of_conduct.pdf#1",
+        "code_of_conduct.pdf#5",
+        "code_of_conduct.pdf#4",
+        "code_of_conduct.pdf#0"
+      ],
+      "reason": "The evidence touches on various aspects of the Code of Conduct, including conflicts of interest, gifts and hospitality, breaches, and confidentiality, but does not provide specific details about conflicts of interest.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "harassment and bullying",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7495,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#3",
+        "code_of_conduct.pdf#5"
+      ],
+      "reason": "The evidence chunks provide information about Bluewave's zero-tolerance policy for harassment and bullying, as well as the disciplinary actions for breaches of the code of conduct, which directly support the topic of harassment and bullying.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "confidential information",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7223,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#4",
+        "code_of_conduct.pdf#2",
+        "code_of_conduct.pdf#5"
+      ],
+      "reason": "The provided evidence chunks support the topic of confidentiality by detailing specific rules and actions related to handling confidential information, conflicts of interest, and breaches of the code of conduct.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "breaches",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6366,
+      "evidence_chunk_ids": [
+        "code_of_conduct.pdf#5",
+        "code_of_conduct.pdf#2",
+        "code_of_conduct.pdf#3"
+      ],
+      "reason": "The provided evidence chunks support the topic of breaches by detailing the consequences of breaches, conflicts of interest, harassment and bullying, and the expense claims policy, all of which are related to the Code of Conduct and can answer questions about breaches.",
+      "decided_by": "llm"
+    }
+  ]
+}

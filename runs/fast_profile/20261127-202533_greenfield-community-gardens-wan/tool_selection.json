@@ -1,0 +1,34 @@
+{
+  "llm_proposed": [
+    "weather"
+  ],
+  "decisions": [
+    {
+      "tool": "csv_lookup",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "small CSV with no tabular-lookup requirement; RAG over rows suffices"
+    },
+    {
+      "tool": "calculator",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "capability 'numeric_calculation' not required"
+    },
+    {
+      "tool": "weather",
+      "accepted": true,
+      "proposed_by_llm": true,
+      "reason": "capability 'live_weather' required and brief evidences it ('weather')"
+    },
+    {
+      "tool": "current_date",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "capability 'date_awareness' not required"
+    }
+  ],
+  "accepted": [
+    "weather"
+  ]
+}

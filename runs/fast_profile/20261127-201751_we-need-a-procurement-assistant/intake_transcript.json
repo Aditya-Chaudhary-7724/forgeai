@@ -1,0 +1,77 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Who are the primary users of the procurement assistant?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The primary users of the procurement assistant are the technical superintendents and buyers who manage spare parts for our bulk carriers and container ships."
+    },
+    {
+      "question": "What must the assistant answer?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must answer questions about parts in the spares catalogue, including part number, description, vessel class, unit price, lead time, and supplier. It must also provide payment terms, volume discounts, delivery conditions, and warranty details for each supplier. Additionally, it should calculate order totals for a given quantity, including any volume discount, and provide real-time stock levels of each part at the supplier's warehouse."
+    },
+    {
+      "question": "What must the assistant refuse to answer?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must not negotiate prices or approve purchase orders. It should not engage in any form of negotiation or decision-making regarding purchase orders."
+    },
+    {
+      "question": "What is the tone and format of the assistant's answers?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The tone of the assistant's answers should be precise and informative, providing clear and detailed information about the parts, suppliers, and conditions. The answers should be formatted in a structured manner, including references to the relevant document or catalogue entry for each piece of information."
+    },
+    {
+      "question": "Does the assistant need to perform calculations?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "Yes, the assistant must calculate order totals for a given quantity, including any volume discount that applies. It should also provide real-time stock levels of each part at the supplier's warehouse."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 5): Does the assistant need to look up data in real-time?",
+    "skipped (low information value 5): Does the assistant need to use today's date?"
+  ],
+  "clarifications": [
+    {
+      "question": "Who are the primary users of the procurement assistant?",
+      "answer": "The primary users of the procurement assistant are the technical superintendents and buyers who manage spare parts for our bulk carriers and container ships.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What must the assistant answer?",
+      "answer": "The assistant must answer questions about parts in the spares catalogue, including part number, description, vessel class, unit price, lead time, and supplier. It must also provide payment terms, volume discounts, delivery conditions, and warranty details for each supplier. Additionally, it should calculate order totals for a given quantity, including any volume discount, and provide real-time stock levels of each part at the supplier's warehouse.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What must the assistant refuse to answer?",
+      "answer": "The assistant must not negotiate prices or approve purchase orders. It should not engage in any form of negotiation or decision-making regarding purchase orders.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What is the tone and format of the assistant's answers?",
+      "answer": "The tone of the assistant's answers should be precise and informative, providing clear and detailed information about the parts, suppliers, and conditions. The answers should be formatted in a structured manner, including references to the relevant document or catalogue entry for each piece of information.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Does the assistant need to perform calculations?",
+      "answer": "Yes, the assistant must calculate order totals for a given quantity, including any volume discount that applies. It should also provide real-time stock levels of each part at the supplier's warehouse.",
+      "source": "default",
+      "information_value": 5
+    }
+  ]
+}

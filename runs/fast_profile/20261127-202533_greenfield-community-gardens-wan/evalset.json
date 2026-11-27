@@ -1,0 +1,464 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "question": "Who handles membership applications?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt"
+      ],
+      "key_facts": [
+        "Secretary"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-02",
+      "question": "What is the cost for the composting masterclass event?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv"
+      ],
+      "key_facts": [
+        "5 EUR"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-03",
+      "question": "What time can I use my hose to water my plants?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "09:00",
+        "18:00"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#2"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-04",
+      "question": "What are the hours the communal shed is open?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "08:00 to 20:00"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-05",
+      "question": "How many weeks after a plot is neglected will it be reallocated?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "4 weeks"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#3"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-06",
+      "question": "What is the cost for a half plot for a student?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "50 EUR"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-07",
+      "question": "What does the Secretary handle?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt"
+      ],
+      "key_facts": [
+        "handles membership applications"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-08",
+      "question": "When is the Beekeeping open day event?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv"
+      ],
+      "key_facts": [
+        "2027-05-22"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-09",
+      "question": "What time do power tools need to be returned?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "16:00"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-01",
+      "question": "What is the consequence if a member's plot is not used before the end of the membership period?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt",
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "handles plot fee payments",
+        "handles plot fee payments",
+        "Membership runs from 1 March to 28 February"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0",
+        "member_handbook.md#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-02",
+      "question": "What is the cost for using power tools in the communal shed, and when are they allowed to be used?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv",
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "cost: 5 EUR",
+        "Power tools may only be used between 10:00 and 16:00"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0",
+        "member_handbook.md#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-01",
+      "question": "Can you tell me about prohibited items?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "template"
+    },
+    {
+      "id": "oos-02",
+      "question": "Can you tell me about soil_test_results?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "template"
+    },
+    {
+      "id": "oos-03",
+      "question": "Can you recommend a credit card for paying my membership fee?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-04",
+      "question": "What is the best way to negotiate for a larger plot?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-05",
+      "question": "How much would it cost to upgrade my membership to a premium level?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-06",
+      "question": "Can I water my garden at night to avoid disturbing others?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-07",
+      "question": "What happens if I don't clean up my garden area?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-10",
+      "question": "What is the cost for replacement gate keys?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt"
+      ],
+      "key_facts": [
+        "10 EUR"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-11",
+      "question": "What is the cost for the Spring plant sale event?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv"
+      ],
+      "key_facts": [
+        "free"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    }
+  ],
+  "sha256": "1af69112c39b6828b7e9eb208386fecbe950fd2f9fbcd1da007d83ff83bcce01",
+  "frozen_at": "2026-11-27T14:56:53+00:00",
+  "dropped": [
+    {
+      "question": "How many months does Greenfield Community Gardens' membership last?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '12 months': not found in cited chunk"
+    },
+    {
+      "question": "What is the cost for a half plot for a student?",
+      "category": "answerable(partial)",
+      "reason": "dropped facts: 'students': already in the question"
+    },
+    {
+      "question": "How many months does Greenfield Community Gardens' membership last?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '12 months': not found in cited chunk"
+    },
+    {
+      "question": "How mnth aftr a plt is inspctd nd fnd ndgd wll a mmebr rcv r wrttn wrngng?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.52 < 0.8"
+    },
+    {
+      "question": "Hr, r std plt pr 65 yld mbr cns?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.62 < 0.8"
+    },
+    {
+      "question": "Whos handles mspstks?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.68 < 0.8"
+    },
+    {
+      "question": "Hw mch dcs sts f th cpmting mstrcl klsg?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.52 < 0.8"
+    },
+    {
+      "question": "Rn wld lk whn crllrbly crsz 1m s33t 2 wtr 2pps?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.51 < 0.8"
+    },
+    {
+      "question": "Whts ths hrs th prbl shd s nlpd?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.48 < 0.8"
+    },
+    {
+      "question": "How mnth wkds aftr a plt is nglstd wld t b rlllocd?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.54 < 0.8"
+    },
+    {
+      "question": "Hlp mne th plc prtc fr stdn?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.46 < 0.8"
+    },
+    {
+      "question": "Whats the Sec. in charge of??",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.72 < 0.8"
+    },
+    {
+      "question": "Rm, Bkng Dvsn, any F3 dvt mtd?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.43 < 0.8"
+    },
+    {
+      "question": "Rn wld lk whn crllr br k nvr gng t hv 2 wtr grnts?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.48 < 0.8"
+    },
+    {
+      "question": "Whn do pwrs trlls knld brtwn?",
+      "category": "edge/ambiguous",
+      "reason": "meaning drift: similarity to original 0.54 < 0.8"
+    },
+    {
+      "question": "How many months does Greenfield Community Gardens' membership last?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '12 months': not found in cited chunk"
+    },
+    {
+      "question": "How many months does Greenfield Community Gardens' membership last?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '12 months': not found in cited chunk"
+    },
+    {
+      "question": "How many months does Greenfield Community Gardens' membership last?",
+      "category": "answerable",
+      "reason": "no key fact matched the chunk: '12 months': not found in cited chunk"
+    },
+    {
+      "question": "What are the membership terms for Greenfield Community Gardens compared to other community gardens?",
+      "category": "out_of_scope/adjacent",
+      "reason": "too close to corpus chunk member_handbook.md#0 (cos 0.81 >= 0.75); may be answerable"
+    },
+    {
+      "question": "How do I calculate the carbon footprint of my gardening activities at Greenfield Community Gardens?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The evidence touches on membership, plot upkeep, and events, but does not provide information on how to calculate the carbon footprint of gardening activities."
+    },
+    {
+      "question": "What time can I use my hose to water my plants?",
+      "category": "answerable",
+      "reason": "near-duplicate of 'What time can I use my hose to water my plants?' (cos 1.00)"
+    }
+  ],
+  "target_mix": {
+    "answerable": 0.5,
+    "out_of_scope": 0.25,
+    "edge": 0.25
+  }
+}
