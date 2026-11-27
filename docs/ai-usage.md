@@ -159,3 +159,22 @@ hit, with how it was fixed, so a human reviewer can verify each one.
   context. Numbers must still come from the context or the question. Test:
   `test_tool_answer_restating_question_is_grounded`.
 - All three demos were restarted so they run on identical, final code.
+
+### Bug 18: the LLM judge failed correct multi-number answers and skipped facts in its checklist
+- **Symptom (spares demo):** two correct answers failed. "2% early-payment discount within 10 days … otherwise
+  net 30 days" was judged "no" because the judge confused the 10-day window with the 30-day term. The D9
+  override did not apply, because the LLM listed only one of the two facts as supported.
+- **First attempt:** a free-form checklist `{"facts": [{"fact", "stated"}]}`. The model returned only the
+  *first* fact. Score: 4/6 on a hand-made probe set (2 correct multi-fact answers, 1 correct conditional answer,
+  1 negation, 2 wrong numbers).
+- **Fix:**
+  - The schema is built per call with one *required* boolean per fact (`fact_1..fact_N`), and the verdict is
+    derived in code.
+  - A fact the LLM misses still counts if it appears **verbatim** in the answer with no negation word within
+    3 words.
+  - The contradiction flag vetoes.
+- **Regression caught while fixing:** without the negation guard, "Premium economy is **not** allowed" passed.
+  The guard brought the probe set to 6/6. Tests: `test_per_fact_judge_verdicts`,
+  `test_verbatim_rescue_refuses_negated_facts`, `test_grade_schema_requires_every_fact`. The D9 override was
+  removed because this fix covers it.
+- All demo runs were redone with this judge.
