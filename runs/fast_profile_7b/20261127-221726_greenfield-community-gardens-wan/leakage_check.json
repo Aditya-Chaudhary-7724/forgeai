@@ -1,0 +1,8 @@
+{
+  "threshold": 0.85,
+  "n_examples": 0,
+  "n_cases": 20,
+  "max_cosine": 0.0,
+  "leaks": [],
+  "ok": true
+}

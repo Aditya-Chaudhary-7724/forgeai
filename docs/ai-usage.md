@@ -309,3 +309,10 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Fix:** decision D11. Tests are in `tests/test_leakage.py`: exact and paraphrase detection on train and held-out
   cases, adversarial "LLMs" that echo eval questions back, and an end-to-end check that the final definition
   passes.
+
+### Phase 9 results (`--fast --model qwen2.5:7b`, cold, caffeinate, leak-free)
+- **Garden:** 75.0%, unchanged. The fresh few-shot candidate changed 1/2 targeted answers and fixed none, so it
+  was reverted. 0 prompt examples, 0 leaks. Took 5.4 min.
+- **Spares:** 75.0% → 80.0%. `tool.pre_route` was kept (+0.077 train); the min_score candidate had no effect.
+  0 leaks. Took 8.8 min. This is **lower** than the earlier leak-era 7B fast run (85%): one case, within noise.
+- Full builds were not re-run, as instructed. The README marks the contaminated full finals (spares, garden).
