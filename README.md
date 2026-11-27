@@ -57,7 +57,7 @@ ollama pull qwen2.5:7b            # optional: qwen2.5:3b for quick dev runs
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e ".[dev,ui]"
 cp .env.example .env              # set FORGEAI_API_KEY for the API
-pytest                            # offline, ~3 s (fake LLM + hash embedder)
+pytest                            # 109 tests, offline, ~2 s (fake LLM + hash embedder)
 
 forgeai build --brief demos/hr_policy/brief.txt --docs demos/hr_policy/docs --unattended
 forgeai chat  --agent runs/<run_id>
@@ -86,6 +86,18 @@ The image is `python:3.12-slim`, runs as a non-root user, uses CPU-only torch, h
 | `forgeai build --brief b.txt --docs dir/ [--unattended] [--model M] [--judge-model M] [--max-iters 3] [--n-evals 24] [--patience 1] [--min-gain 0] [--token-budget N] [--time-budget S]` | full factory run → `runs/<timestamp>_<slug>/` |
 | `forgeai chat --agent <yaml or run dir> [-q "question"] [--trace]` | chat with **any** definition; `--trace` prints the retrieval ranks |
 | `forgeai eval --agent <path> --evalset <path> [--split test] [--fail-under 0.7] [--out f.json]` | regression mode (verifies the eval set hash; `--fail-under` acts as a CI gate) |
+| `forgeai report --run runs/<run_id>` | re-render `report.md` from the run's artifacts (deterministic, no LLM) |
+
+### Stretch features
+- **Human checkpoint** (`--review`, on by default; skipped with `--unattended`): approve `requirements.json`, or
+  edit it in `$EDITOR`. Edits are re-validated by Pydantic and logged in `requirements_review.json` and the
+  report.
+- **Budget** (`--token-budget`, `--time-budget`, `--min-gain`, `--patience`): the optimizer stops when the budget
+  is spent or an iteration's train gain is not above `--min-gain`. The budget and stop reason appear in the report.
+- **Prompt tournament** (`--tournament`): the generated persona competes with two LLM-written style variants on
+  the train split. Ties are broken by the pairwise judge, which runs both orders and must agree. The winner
+  becomes v1, and the comparison goes into `tournament.json` and the report.
+- **Streamlit UI** (`ui/app.py`): build, status and report, chat and regression eval, all through the HTTP API.
 
 ## API
 
