@@ -125,8 +125,17 @@ I first proved the patches reached the runner (`tests/test_patch_effect.py`). Th
 were inert on the 7B model: 0 of 24 HR answers changed. The fix was mechanical patches first: the
 deterministic csv pre-router, post-hoc stripping of ungrounded sentences, min_score for under-refusal, few-shot
 examples from passing train answers, and the retrieval knobs. There are also 2 candidates per iteration, and
-every candidate records how many answers changed, what it fixed and what it broke. Result: 2 patches kept on
-spares and 2 on garden, none on HR. All gains are inside the 95% Wilson intervals.
+every candidate records how many answers changed, what it fixed and what it broke. A later review found that
+refusal and few-shot examples were copying train questions into the prompt (leakage). Examples are now written
+fresh and checked against every eval question at cosine 0.85. On the leak-free runs only the pre-router
+produced a gain (spares 75% → 80%), and every gain is inside the 95% Wilson intervals.
+
+**16c. How do you know your prompt examples aren't the test answers?**
+`optimizer/examples.py::leakage_check` embeds every refusal and few-shot example question and compares it with
+every train and held-out eval question. Exact matches and anything at cosine ≥ 0.85 are dropped, leaky
+candidates are rejected before evaluation, and the build fails if the final definition leaks. The result is
+written to `leakage_check.json` and the report. Tests in `tests/test_leakage.py` use adversarial "LLMs" that
+return eval questions verbatim.
 
 **16. Why stop after one iteration with no gain?**
 The brief says "early stop on no gain", so `patience` defaults to 1. It is configurable (`--patience`), and

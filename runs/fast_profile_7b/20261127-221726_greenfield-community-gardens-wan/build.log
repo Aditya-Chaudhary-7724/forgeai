@@ -1,0 +1,23 @@
+[    0.0s] stage: profile
+[    8.6s] profiled 3 docs (mixed, 377 words)
+[    8.6s] stage: interview
+[   29.5s] stage: requirements
+[   44.5s] stage: tools
+[   47.8s] tools accepted=['weather'] rejected=['csv_lookup', 'calculator', 'current_date']
+[   47.8s] stage: groundability
+[   83.1s] groundability: 8 supported, 4 partial, flagged gaps=['soil test results']
+[   83.1s] stage: generate
+[   88.0s] stage: evals
+[  137.6s] eval set: 20 cases, 4 dropped, sha256 06d15696c7a2
+[  137.6s] stage: baseline
+[  238.5s] baseline: overall=0.750 by_split={'test': 0.5714, 'train': 0.8462}
+[  238.5s] stage: calibration
+[  254.4s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=1.0
+[  254.4s] stage: optimize
+[  258.4s] iteration 1a: PROMPT_DEFECT x2 -> prompt.few_shot: incomplete/uncited answers on 2 case(s): show 2 fresh, document-grounded Q/A examples (eval look-alikes excluded)
+[  324.0s] iteration 1a: train 0.846 -> 0.846; changed 1/2 targeted answer(s) but none of them now passes
+[  324.0s] iteration 1: best candidate prompt.few_shot: train 0.846 -> 0.846 (+0.000); reverted (no gain)
+[  324.0s] leakage check: 0 leak(s) among 0 prompt example(s), max cosine 0.0
+[  324.0s] final: v1 overall=0.750 by_split={'test': 0.5714, 'train': 0.8462} (early stop: 1 iteration(s) without train gain)
+[  324.0s] stage: report
+[  324.0s] done

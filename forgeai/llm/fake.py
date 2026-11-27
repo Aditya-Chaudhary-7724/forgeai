@@ -235,6 +235,21 @@ def _ev_oos(v: dict[str, Any]) -> dict[str, Any]:
                                    "Who won the football world cup in 1998?"]}
 
 
+@handler("critic/refusal_examples")
+def _refusal_examples(v: dict[str, Any]) -> dict[str, Any]:
+    topics = [t.strip("- ").strip() for t in str(v["topics"]).splitlines() if t.strip("- ").strip()]
+    return {"questions": [{"topic": t, "question": f"Would you be able to walk me through {t} for my situation?"}
+                          for t in topics]}
+
+
+@handler("critic/few_shot_example")
+def _few_shot_example(v: dict[str, Any]) -> dict[str, Any]:
+    body = str(v["chunk_text"]).split("\n", 1)[-1]
+    sents = sentences(body)
+    first = sents[0] if sents else body[:120]
+    return {"question": "Summarise this rule: " + " ".join(first.split()[:5]).lower() + "?", "answer": first}
+
+
 # ------------------------------------------------------------------ judge
 @handler("judge/grade")
 def _grade(v: dict[str, Any]) -> dict[str, Any]:

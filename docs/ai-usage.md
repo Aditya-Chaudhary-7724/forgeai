@@ -292,3 +292,27 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Garden:** 81.1% → 83.8%. Kept: `prompt.few_shot` (+0.04), `refusal.examples` (+0.04). Held-out **fell** from
   91.7% to 83.3% (n=12), as reported.
 - All changes are within the 95% Wilson intervals.
+
+## Phase 9: example leakage
+
+### Bug 22: optimizer patches leaked eval questions into the agent prompt
+- **Found by review:** `refusal.examples` used the failing train question, and `prompt.few_shot` used passing train
+  questions and answers.
+- **Audit of the committed runs** with the new `leakage_check`:
+  - full spares: 1 leak (refusal example = train case oos-03, cosine 1.0);
+  - full garden: 4 leaks (1 refusal example, 3 few-shot = train cases ans-01, ans-03, ans-09);
+  - 3B fast garden: 2 leaks;
+  - full HR and all three 7B fast runs: clean.
+- **Consequence:** the phase-8 *final* scores for full spares (87.9%) and full garden (83.8%) are contaminated:
+  their kept patches put train questions in the prompt. Their *baselines* (78.8% and 81.1%) are clean, because v1
+  has no examples. As instructed, the full builds were not re-run; the README marks those numbers as contaminated.
+- **Fix:** decision D11. Tests are in `tests/test_leakage.py`: exact and paraphrase detection on train and held-out
+  cases, adversarial "LLMs" that echo eval questions back, and an end-to-end check that the final definition
+  passes.
+
+### Phase 9 results (`--fast --model qwen2.5:7b`, cold, caffeinate, leak-free)
+- **Garden:** 75.0%, unchanged. The fresh few-shot candidate changed 1/2 targeted answers and fixed none, so it
+  was reverted. 0 prompt examples, 0 leaks. Took 5.4 min.
+- **Spares:** 75.0% → 80.0%. `tool.pre_route` was kept (+0.077 train); the min_score candidate had no effect.
+  0 leaks. Took 8.8 min. This is **lower** than the earlier leak-era 7B fast run (85%): one case, within noise.
+- Full builds were not re-run, as instructed. The README marks the contaminated full finals (spares, garden).

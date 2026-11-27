@@ -3,9 +3,10 @@
 Mechanical patches (config or deterministic runtime behaviour) come first; prompt text is the last resort.
 RETRIEVAL_MISS -> min_score / BM25 weight / top_k / multi-query rewriting / smaller chunks
 HALLUCINATION  -> post-hoc ungrounded-sentence stripping, shorter answers, stricter min_score, grounding rule
-WRONG_REFUSAL  -> tool pre-router (refused tool questions), higher min_score + refusal examples (under-refusal),
-                  few-shot passing answers or answer-when-in-context clause (over-refusal)
-PROMPT_DEFECT  -> tool pre-router, few-shot passing train answers, bullet format, then a specific rule
+WRONG_REFUSAL  -> tool pre-router (refused tool questions), higher min_score + FRESH refusal examples written from
+                  the refusal topics (under-refusal), fresh doc-grounded few-shot or a clause (over-refusal)
+PROMPT_DEFECT  -> tool pre-router, fresh doc-grounded few-shot, bullet format, then a specific rule
+Prompt examples are never eval questions or near-paraphrases (cosine >= 0.85): see optimizer/examples.py.
 Prompt rules come from the LLM critic (prompts/critic/patch.md) when valid, else from
 prompts/critic/fallback_rules.md. Rules that leak eval answers are rejected.
 """
@@ -14,6 +15,8 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from dataclasses import dataclass
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -96,22 +99,13 @@ def _tried(history: list[str], kind: str) -> bool:
 Failing = list[tuple[EvalCase, CaseResult]]
 
 
-def _few_shot(passing: Failing, k: int = 3) -> list[FewShotExample]:
-    """Short, cited, passing TRAIN answers (style/completeness exemplars), from different docs where possible."""
-    out: list[FewShotExample] = []
-    seen_docs: set[str] = set()
-    pool = [(c, r) for c, r in passing if c.category in ("answerable", "edge") and r.response.citations
-            and not r.response.tool_calls and 5 <= len(r.response.answer.split()) <= 60]
-    pool.sort(key=lambda cr: (cr[0].expected_sources[0] in seen_docs if cr[0].expected_sources else True, cr[0].id))
-    for c, r in pool:
-        doc = c.expected_sources[0] if c.expected_sources else ""
-        if doc in seen_docs and len(pool) > k:
-            continue
-        out.append(FewShotExample(question=c.question, answer=r.response.answer))
-        seen_docs.add(doc)
-        if len(out) >= k:
-            break
-    return out
+@dataclass
+class PatchContext:
+    """What example-writing patches may see: ALL eval cases (only to EXCLUDE look-alikes), the index (documents
+    to write fresh examples from), and the scope sentence. No eval question is ever copied into a prompt."""
+    cases: list[EvalCase]
+    index: Any
+    scope: str = ""
 
 
 def _is_tool_case(c: EvalCase, r: CaseResult) -> bool:
@@ -150,14 +144,20 @@ def _apply_retrieval(d: AgentDefinition, changes: dict) -> AgentDefinition:
 
 
 def propose_patch(failure_class: str, failing: Failing, defn: AgentDefinition, history: list[str],
-                  llm: LLMClient | None, passing: Failing | None = None) -> tuple[Patch, AgentDefinition] | None:
+                  llm: LLMClient | None, ctx: PatchContext | None = None) -> tuple[Patch, AgentDefinition] | None:
     """One targeted patch for one failure class. Mechanical patches (config / deterministic runtime behaviour)
     are preferred over prompt text, because a 7B model often ignores an extra instruction (docs/ai-usage.md
     bug 21). Returns None when every option for the class has been tried."""
     r = defn.retrieval
     d = defn.model_copy(deep=True)
     oc = defn.output_contract
-    passing = passing or []
+
+    def fresh_shots() -> tuple[list[FewShotExample], list[str]]:
+        if ctx is None:
+            return [], ["no patch context"]
+        from forgeai.optimizer.examples import few_shot_examples
+
+        return few_shot_examples(ctx.cases, ctx.index, llm)
     has_csv_tool = "csv_lookup" in defn.tools
 
     def P(kind: str, desc: str, changes: dict, new: AgentDefinition) -> tuple[Patch, AgentDefinition]:
@@ -202,21 +202,26 @@ def propose_patch(failure_class: str, failing: Failing, defn: AgentDefinition, h
                 return P("retrieval.min_score_up", f"under-refusal on {len(under)} case(s): raise min_score so weakly "
                          "related context is dropped (no context -> deterministic refusal)",
                          {"min_score": d.retrieval.min_score}, d)
-            if not _tried(history, "refusal.examples"):
+            if not _tried(history, "refusal.examples") and ctx is not None:
+                from forgeai.optimizer.examples import refusal_examples
+
+                new, _log = refusal_examples(d, ctx.scope, ctx.cases, ctx.index, llm)
                 existing = {e.question for e in d.refusal_policy.examples}
-                new = [RefusalExample(question=c.question, response=oc.refusal_template)
-                       for c, _ in under if c.question not in existing][:4]
-                d.refusal_policy.examples += new
-                rule = fallback_rule("scope_refusal")
-                return P("refusal.examples", f"under-refusal on {len(under)} case(s): add {len(new)} refusal "
-                         "example(s) and a scope clause", {"add_examples": [e.question for e in new],
-                                                           "add_rule": rule}, add_rule(d, rule))
+                new = [e for e in new if e.question not in existing]
+                if new:
+                    d.refusal_policy.examples += new
+                    rule = fallback_rule("scope_refusal")
+                    return P("refusal.examples", f"under-refusal on {len(under)} case(s): add {len(new)} FRESH refusal "
+                             "example(s) written from the refusal topics (eval look-alikes excluded) and a scope clause",
+                             {"add_examples": [e.question for e in new], "add_rule": rule}, add_rule(d, rule))
         if over:
-            shots = _few_shot(passing)
-            if shots and not d.few_shot and not _tried(history, "prompt.few_shot"):
-                d.few_shot = shots
-                return P("prompt.few_shot", f"over-refusal on {len(over)} case(s): show {len(shots)} passing train "
-                         "answers as examples of answering from context", {"few_shot": [x.question for x in shots]}, d)
+            if not d.few_shot and not _tried(history, "prompt.few_shot"):
+                shots, _log = fresh_shots()
+                if shots:
+                    d.few_shot = shots
+                    return P("prompt.few_shot", f"over-refusal on {len(over)} case(s): show {len(shots)} fresh, "
+                             "document-grounded Q/A examples of answering from context",
+                             {"few_shot": [x.question for x in shots]}, d)
             if not _tried(history, "prompt.answer_when_in_context"):
                 rule, src = critic_rule(failure_class, "the assistant refused although the retrieved context "
                                         "contained the answer", over, defn, llm, "answer_when_in_context")
@@ -230,11 +235,13 @@ def propose_patch(failure_class: str, failing: Failing, defn: AgentDefinition, h
             d.tool_policy.pre_route_lookup = True
             return P("tool.pre_route", f"{len(tool_cases)} case(s) did not call the needed tool; deterministically "
                      "fetch the named CSV row first", {"pre_route_lookup": True}, d)
-        shots = _few_shot(passing)
-        if shots and not d.few_shot and not _tried(history, "prompt.few_shot"):
-            d.few_shot = shots
-            return P("prompt.few_shot", f"incomplete/uncited answers on {len(failing)} case(s): show {len(shots)} "
-                     "passing train answers as complete, cited examples", {"few_shot": [x.question for x in shots]}, d)
+        if not d.few_shot and not _tried(history, "prompt.few_shot"):
+            shots, _log = fresh_shots()
+            if shots:
+                d.few_shot = shots
+                return P("prompt.few_shot", f"incomplete/uncited answers on {len(failing)} case(s): show {len(shots)} "
+                         "fresh, document-grounded Q/A examples (eval look-alikes excluded)",
+                         {"few_shot": [x.question for x in shots]}, d)
         if not _tried(history, "contract.format") and oc.format == "plain":
             d.output_contract.format = "bullets"
             return P("contract.format", "bullet format makes multi-fact answers more complete",

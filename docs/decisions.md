@@ -82,3 +82,21 @@ Each entry lists the options considered, the choice made and the trade-off.
   Few-shot exemplars are train answers, so they could overfit train, which is exactly what the held-out split
   measures. Two candidates double the evaluation cost per iteration. To compensate, candidates are scored on
   train only.
+
+## D11: Prompt examples are written fresh and checked for leakage
+- **Problem:** in phase 8, `refusal.examples` copied the failing *train* question into the prompt, and
+  `prompt.few_shot` copied passing *train* questions and answers. That is evaluating on data the prompt contains,
+  so any gain on those cases is memorisation.
+- **Choice:**
+  - Refusal examples are written by the LLM from the definition's refusal topics, in fresh wording
+    (`prompts/critic/refusal_examples.md`).
+  - Few-shot examples are fresh Q/A pairs written from document chunks (`prompts/critic/few_shot_example.md`).
+    Chunks that no eval case uses as evidence are preferred, and each answer must be fully grounded in its chunk.
+  - Every candidate example is dropped if its question is an exact match or has cosine ≥ 0.85 to *any* eval
+    question, train or held-out (`optimizer/examples.py`).
+  - Any patch whose definition still fails `leakage_check` is rejected before evaluation.
+  - The final definition is checked again, `leakage_check.json` is written, and the build fails if it leaks.
+- **Trade-off:** fresh examples are less targeted than the failing case itself, so these patches will help
+  less, and that is the honest measurement. Cosine 0.85 on bge-small catches paraphrases while leaving
+  same-topic but different questions alone. The threshold is a judgement call, and both the threshold and the
+  maximum observed cosine are printed in every report.
