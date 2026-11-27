@@ -3,7 +3,7 @@
 The LLM *proposes* tools; this filter *decides*. A tool is attached only if
 (a) its capability tag is among the requirements' canonical capabilities AND
 (b) independent evidence for it exists in the human-authored text (brief +
-clarification answers) or in the documents themselves. The LLM's own
+answers a human actually typed; NOT the LLM's unattended defaults) or in the documents themselves. The LLM's own
 capability list is not enough on its own, because small models over-claim.
 """
 
@@ -25,9 +25,10 @@ INTENT_PATTERNS: dict[str, str] = {
 
 
 def _evidence_text(req: Requirements, brief: str) -> str:
+    # Only human-authored text counts. Unattended default answers are written by the LLM itself, so
+    # counting them would let the model's over-claiming back in (docs/ai-usage.md bug 16).
     answers = " ".join(c.answer for c in req.clarifications if c.source == "user")
-    defaults = " ".join(c.answer for c in req.clarifications if c.source == "default")
-    return f"{brief}\n{answers}\n{defaults}".lower()
+    return f"{brief}\n{answers}".lower()
 
 
 def decide_tools(req: Requirements, brief: str, profile: CorpusProfile, llm_proposed: list[str]) -> ToolSelection:

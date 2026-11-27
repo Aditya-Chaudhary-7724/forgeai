@@ -143,3 +143,11 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Fix:** cached calls now carry their original latency as `cached_latency_s` (shown separately), and the report
   warns when calls were served from the cache. **The final demo runs were executed cold (`FORGEAI_LLM_CACHE=0`)**,
   so their wall time and latency are real. `forgeai report --run <dir>` re-renders a report from artifacts.
+
+### Bug 16: the LLM's own unattended defaults counted as "evidence" for tools (spares demo)
+- **Symptom:** the procurement agent got `current_date`. The evidence was the unattended default answer "Yes, the
+  assistant should be able to provide answers based on the current date or live data". The LLM wrote that answer
+  to a question it had generated itself.
+- **Fix:** only the brief and answers a *human* typed count as evidence (`tool_filter._evidence_text`). The old
+  test asserted the opposite and was rewritten (`test_llm_default_answers_are_not_evidence_but_human_answers_are`).
+  The spares demo was re-run.
