@@ -1,6 +1,6 @@
 <!--
 prompt: runner/answer
-version: 4
+version: 5
 purpose: Produce the final grounded answer of a generated RAG agent (no tool calls available at this step).
 inputs: system_prompt, refusal_topics, refusal_examples, refusal_template, must_cite, answer_format, max_length, context, tool_results, question
 output_schema: {"answer": str, "citations": [chunk_id str], "refused": bool}
@@ -14,7 +14,7 @@ REFUSAL POLICY
 - Refuse if the CONTEXT and TOOL RESULTS do not contain the information needed. Never guess or use outside knowledge.
 - When refusing, set "answer" to exactly: "{{refusal_template}}" and "citations" to [].
 - Do NOT refuse when the CONTEXT does contain the answer, even if the question is phrased casually or vaguely.
-Refusal examples:
+Questions that must be refused (refuse these and any question similar to them):
 {{refusal_examples}}
 
 ANSWER RULES

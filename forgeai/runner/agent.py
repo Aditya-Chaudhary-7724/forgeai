@@ -63,8 +63,21 @@ def save_definition(defn: AgentDefinition, path: Path) -> None:
     path.write_text(definition_yaml(defn), encoding="utf-8")
 
 
+class _Dumper(yaml.SafeDumper):
+    pass
+
+
+def _str_repr(dumper: yaml.SafeDumper, value: str) -> yaml.Node:
+    # multi-line strings (the system prompt) as readable literal blocks so diffs are line-by-line
+    style = "|" if "\n" in value else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+_Dumper.add_representer(str, _str_repr)
+
+
 def definition_yaml(defn: AgentDefinition) -> str:
-    return yaml.safe_dump(defn.model_dump(mode="json"), sort_keys=False, allow_unicode=True, width=100)
+    return yaml.dump(defn.model_dump(mode="json"), Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=100)
 
 
 def _chunk_key(cfg: RetrievalConfig) -> tuple[int, int, int]:
@@ -134,8 +147,7 @@ class AgentRuntime:
         d = self.definition
         oc = d.output_contract
         topics = "; ".join(d.refusal_policy.refuse_topics) or "(none listed)"
-        examples = "\n".join(f'  Q: "{e.question}" -> {{"answer": "{oc.refusal_template}", "citations": [], "refused": true}}'
-                             for e in d.refusal_policy.examples[:6]) or "  (none)"
+        examples = "\n".join(f'  - "{e.question}"' for e in d.refusal_policy.examples[:8]) or "  (none)"
         fmt = {"plain": "plain prose", "markdown": "concise markdown", "bullets": "short bullet points"}[oc.format]
         return {"system_prompt": d.system_prompt, "refusal_topics": topics, "refusal_examples": examples,
                 "refusal_template": oc.refusal_template, "must_cite": "yes" if oc.must_cite_sources else "no",
