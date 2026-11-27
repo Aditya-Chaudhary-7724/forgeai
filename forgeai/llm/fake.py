@@ -234,11 +234,10 @@ def _ev_oos(v: dict[str, Any]) -> dict[str, Any]:
 def _grade(v: dict[str, Any]) -> dict[str, Any]:
     from forgeai.textutil import fuzzy_contains
 
-    facts = [f.strip("- ").strip() for f in str(v["key_facts"]).splitlines() if f.strip("- ").strip()]
+    facts = [ln.split(":", 1)[1].strip() for ln in str(v["key_facts"]).splitlines() if ln.startswith("fact_")]
     answer = str(v["answer"])
-    ok = [f for f in facts if fuzzy_contains(f, answer, 0.8)]
-    verdict = "yes" if facts and len(ok) == len(facts) else ("unsure" if ok else "no")
-    return {"verdict": verdict, "facts_supported": ok, "contradiction": False, "reasoning": "fake grader"}
+    out: dict[str, Any] = {f"fact_{i + 1}": fuzzy_contains(f, answer, 0.8) for i, f in enumerate(facts)}
+    return {**out, "contradiction": False, "unsure": False, "reasoning": "fake grader"}
 
 
 @handler("judge/pairwise")

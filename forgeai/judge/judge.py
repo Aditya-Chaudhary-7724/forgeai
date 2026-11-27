@@ -3,10 +3,9 @@
 Combination rule (deterministic checks can veto the LLM, never the reverse):
   vetoes present         -> FAIL  (decided_by=deterministic_veto)
   expected refusal       -> PASS  (refusal is fully decidable deterministically)
-  LLM "no"               -> FAIL  (decided_by=llm), EXCEPT the self-inconsistent "no": every key fact found
-                            deterministically AND listed by the LLM itself as supported, no contradiction
-                            flagged, groundedness >= 0.8 -> PASS (decided_by=deterministic_override, counted
-                            as a judge disagreement). Calibration showed qwen2.5 doing this on correct answers.
+  LLM "no"               -> FAIL  (decided_by=llm). The LLM verdict itself is derived from a per-fact checklist
+                            (see llm_grade): a fact counts if the LLM marks it stated or it appears verbatim in
+                            the answer; any contradiction -> "no".
   LLM "yes"              -> PASS  (decided_by=llm)
   LLM "unsure"/failure   -> PASS iff fact_coverage >= 0.67 and groundedness >= 0.67 (deterministic_fallback)
 """
@@ -15,21 +14,21 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, create_model
 
 from forgeai.judge.deterministic import resolve_fact, run_checks
 from forgeai.llm import LLMClient, LLMError
 from forgeai.rag.embedder import Embedder
+from forgeai.textutil import normalize
 from forgeai.schemas import AgentResponse, CaseResult, DeterministicChecks, EvalCase, LLMJudgement
 
 JUDGE_ANSWER_WORDS = 120  # verbosity-bias defence: the judge never sees more than this
 
 
-class _GradeOut(BaseModel):
-    verdict: Literal["yes", "no", "unsure"]
-    facts_supported: list[str]
-    contradiction: bool
-    reasoning: str
+def _grade_model(n: int) -> type[BaseModel]:
+    """One REQUIRED boolean per fact: constrained decoding can't silently skip a fact (bug 18)."""
+    fields: dict = {f"fact_{i + 1}": (bool, ...) for i in range(n)}
+    return create_model("GradeOut", **fields, contradiction=(bool, ...), unsure=(bool, ...), reasoning=(str, ...))
 
 
 class _PairOut(BaseModel):
@@ -42,14 +41,52 @@ def truncate_words(text: str, n: int = JUDGE_ANSWER_WORDS) -> str:
     return " ".join(w[:n]) + (" [truncated]" if len(w) > n else "")
 
 
+_NEGATIONS = {"not", "no", "never", "cannot", "cant", "isnt", "arent", "wont", "dont", "doesnt", "without", "except",
+              "neither", "nor", "excluding", "prohibited", "forbidden"}
+
+
+def verbatim_unnegated(fact: str, answer: str, window: int = 3) -> bool:
+    """Fact text occurs verbatim in the answer and no negation word sits within `window` words of it."""
+    f = normalize(fact).replace("'", "").split()
+    a = normalize(answer).replace("'", "").split()
+    if not f:
+        return False
+    for i in range(len(a) - len(f) + 1):
+        if a[i:i + len(f)] == f:
+            around = a[max(0, i - window):i] + a[i + len(f):i + len(f) + window]
+            if not (set(around) & _NEGATIONS):
+                return True
+    return False
+
+
 def llm_grade(case: EvalCase, answer: str, judge_llm: LLMClient) -> LLMJudgement | None:
+    """Per-fact checklist. Verdict is derived in code: yes = every fact stated and no contradiction.
+
+    A fact the LLM marks "not stated" still counts when its normalised text occurs VERBATIM in the answer
+    (qwen2.5:7b confuses several numbers in one answer) and is not negated nearby; contradiction vetoes.
+    """
+    facts = [resolve_fact(f) for f in case.key_facts]
+    if not facts:
+        return None
     try:
-        out = judge_llm.json("judge/grade", _GradeOut, max_tokens=300, question=case.question,
-                             key_facts="\n".join(f"- {resolve_fact(f)}" for f in case.key_facts) or "(none)",
+        out = judge_llm.json("judge/grade", _grade_model(len(facts)), max_tokens=300, question=case.question,
+                             key_facts="\n".join(f"fact_{i + 1}: {f}" for i, f in enumerate(facts)),
                              answer=truncate_words(answer))
     except LLMError:
         return None
-    return LLMJudgement(**out.model_dump())
+    data = out.model_dump()
+    llm_stated = [bool(data[f"fact_{i + 1}"]) for i in range(len(facts))]
+    rescued = [f for f, s in zip(facts, llm_stated) if not s and verbatim_unnegated(f, answer)]
+    supported = [f for f, s in zip(facts, llm_stated) if s] + rescued
+    if data["unsure"]:
+        verdict = "unsure"
+    elif data["contradiction"] or len(supported) < len(facts):
+        verdict = "no"
+    else:
+        verdict = "yes"
+    reasoning = data["reasoning"] + (f" [verbatim-match rescued: {rescued}]" if rescued else "")
+    return LLMJudgement(verdict=verdict, facts_supported=supported, contradiction=data["contradiction"],  # type: ignore[arg-type]
+                        reasoning=reasoning)
 
 
 def combine(case: EvalCase, checks: DeterministicChecks, llm: LLMJudgement | None) -> tuple[bool, str]:
@@ -58,11 +95,6 @@ def combine(case: EvalCase, checks: DeterministicChecks, llm: LLMJudgement | Non
     if case.expected_refusal:
         return True, "deterministic"
     if llm is not None and llm.verdict == "no":
-        cov = checks.fact_coverage if checks.fact_coverage is not None else 0.0
-        grd = checks.groundedness if checks.groundedness is not None else 0.0
-        self_supported = bool(case.key_facts) and len(llm.facts_supported) >= len(case.key_facts)
-        if cov == 1.0 and grd >= 0.8 and self_supported and not llm.contradiction:
-            return True, "deterministic_override"
         return False, "llm"
     if llm is not None and llm.verdict == "yes":
         return True, "llm"
@@ -88,7 +120,7 @@ def disagreement(r: CaseResult) -> bool:
     if r.llm is None or r.checks.fact_coverage is None:
         return False
     return (r.llm.verdict == "yes" and r.checks.fact_coverage < 0.5) or (
-        r.llm.verdict == "no" and r.checks.fact_coverage == 1.0) or r.decided_by == "deterministic_override"
+        r.llm.verdict == "no" and r.checks.fact_coverage == 1.0) or "verbatim-match rescued" in r.llm.reasoning
 
 
 def pairwise(case: EvalCase, answer_a: str, answer_b: str, judge_llm: LLMClient) -> Literal["a", "b", "tie"]:
