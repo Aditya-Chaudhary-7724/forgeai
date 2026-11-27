@@ -171,6 +171,79 @@ def _persona(v: dict[str, Any]) -> dict[str, Any]:
                        "You can also check the weather forecast for any port."}
 
 
+# ------------------------------------------------------------------ evals
+def _fact_and_question(text: str, skip: int = 0) -> tuple[str, str] | None:
+    body = text.split("\n", 1)[-1]
+    for sent in sentences(body)[skip:]:
+        words = sent.rstrip(".").split()
+        if len(words) < 6:
+            continue
+        idx = next((i for i, w in enumerate(words) if any(ch.isdigit() for ch in w)), None)
+        if idx is not None:
+            fact_words = words[idx: idx + 2]
+        else:
+            fact_words = words[-3:]
+        fact = " ".join(fact_words).strip(",;")
+        rest = [w for w in words if w not in fact_words and w.lower() not in ("the", "a", "an")][:6]
+        return fact, "What does the policy say about " + " ".join(rest).lower() + "?"
+    return None
+
+
+@handler("evals/answerable")
+def _ev_answerable(v: dict[str, Any]) -> dict[str, Any]:
+    skip = len([ln for ln in str(v.get("avoid", "")).splitlines() if ln.startswith("- ")])
+    fq = _fact_and_question(str(v["chunk_text"]), skip)
+    if fq is None:
+        return {"question": "?", "key_facts": []}
+    return {"question": fq[1], "key_facts": [fq[0]]}
+
+
+@handler("evals/multi_doc")
+def _ev_multi(v: dict[str, Any]) -> dict[str, Any]:
+    a, b = _fact_and_question(str(v["chunk_a"])), _fact_and_question(str(v["chunk_b"]))
+    if not a or not b:
+        return {"question": "?", "key_facts_a": [], "key_facts_b": []}
+    return {"question": a[1].rstrip("?") + " and " + b[1].replace("What does the policy say about ", ""),
+            "key_facts_a": [a[0]], "key_facts_b": [b[0]]}
+
+
+@handler("evals/ambiguous")
+def _ev_ambiguous(v: dict[str, Any]) -> dict[str, Any]:
+    return {"question": "quick q - " + str(v["question"]).lower().rstrip("?") + " ??"}
+
+
+@handler("evals/out_of_scope")
+def _ev_oos(v: dict[str, Any]) -> dict[str, Any]:
+    topics = [t.strip("- ").strip() for t in str(v["refuse_topics"]).splitlines() if t.strip("- ").strip()
+              and t.strip() != "(none)"]
+    return {"refuse_questions": [{"topic": t, "question": f"Can you explain the {t} rules to me?"} for t in topics],
+            "adjacent_questions": ["What will the stock market do next quarter?",
+                                   "Can you recommend a good restaurant in Paris?",
+                                   "Who won the football world cup in 1998?"]}
+
+
+# ------------------------------------------------------------------ judge
+@handler("judge/grade")
+def _grade(v: dict[str, Any]) -> dict[str, Any]:
+    from forgeai.textutil import fuzzy_contains
+
+    facts = [f.strip("- ").strip() for f in str(v["key_facts"]).splitlines() if f.strip("- ").strip()]
+    answer = str(v["answer"])
+    ok = [f for f in facts if fuzzy_contains(f, answer, 0.8)]
+    verdict = "yes" if facts and len(ok) == len(facts) else ("unsure" if ok else "no")
+    return {"verdict": verdict, "facts_supported": ok, "contradiction": False, "reasoning": "fake grader"}
+
+
+@handler("judge/pairwise")
+def _pair(v: dict[str, Any]) -> dict[str, Any]:
+    from forgeai.textutil import fuzzy_contains
+
+    facts = [f.strip("- ").strip() for f in str(v["key_facts"]).splitlines() if f.strip("- ").strip()]
+    a = sum(fuzzy_contains(f, str(v["answer_1"])) for f in facts)
+    b = sum(fuzzy_contains(f, str(v["answer_2"])) for f in facts)
+    return {"winner": "1" if a > b else "2" if b > a else "tie", "reasoning": "fake"}
+
+
 def heuristic_responder(messages: list[dict[str, str]], meta: dict[str, Any]) -> str:
     name = meta.get("prompt", "")
     fn = HANDLERS.get(name)

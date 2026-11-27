@@ -18,8 +18,9 @@ INTENT_PATTERNS: dict[str, str] = {
     "calculator": r"calculat|\btotals?\b|\bsum\b|multipl|how much|\bcosts?\b|\bprices?\b|pricing|\bquotes?\b|"
                   r"quotation|percent|discount|budget|estimat|\bspend",
     "weather": r"weather|forecast|temperature|\bwind\b|\bstorm|\brain\b|sea state",
-    "current_date": r"\btoday\b|current date|\bdeadlines?\b|days (until|left|remaining)|\bexpir|due date|"
-                    r"\bthis (week|month|year)\b|date[- ]aware|what day",
+    # "deadline" alone is NOT evidence: policy deadlines ("within 30 days") need no clock
+    "current_date": r"\btoday\b|current date|today'?s date|days (until|left|remaining)|how long until|"
+                    r"\bthis (week|month|year)\b|date[- ]aware|what day|relative to (now|today)",
 }
 
 

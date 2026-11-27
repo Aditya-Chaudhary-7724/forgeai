@@ -20,6 +20,7 @@ _SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])|\n+")
 def normalize(text: str) -> str:
     t = text.lower()
     t = _NUM_COMMA_RE.sub("", t)  # 1,200 -> 1200
+    t = re.sub(r"(\d+\.\d*?[1-9])0+\b", r"\1", t)  # 1261.50 -> 1261.5
     t = re.sub(r"(\d)\.0+\b", r"\1", t)  # 12.00 -> 12
     t = re.sub(r"[$€£₹]", " ", t)
     t = re.sub(r"[^a-z0-9.\-/% ]+", " ", t)
@@ -39,13 +40,23 @@ def sentences(text: str) -> list[str]:
     return [p for p in parts if len(p) > 2]
 
 
+def stem(t: str) -> str:
+    """Tiny suffix stripper (declaring/declare, gifts/gift). Numbers are left untouched."""
+    if any(ch.isdigit() for ch in t) or len(t) <= 4:
+        return t
+    for suf in ("ings", "ing", "ied", "ies", "ed", "es", "s", "e"):
+        if t.endswith(suf) and len(t) - len(suf) >= 3:
+            return t[: -len(suf)]
+    return t
+
+
 def token_containment(needle: str, haystack: str) -> float:
-    """Fraction of the needle's content tokens present in the haystack."""
+    """Fraction of the needle's content tokens present (after light stemming) in the haystack."""
     n = tokens(needle, drop_stopwords=True) or tokens(needle)
     if not n:
         return 0.0
-    h = set(tokens(haystack))
-    return sum(1 for t in n if t in h) / len(n)
+    h = {stem(t) for t in tokens(haystack)}
+    return sum(1 for t in n if stem(t) in h) / len(n)
 
 
 def best_window_ratio(needle: str, haystack: str) -> float:

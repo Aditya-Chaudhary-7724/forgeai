@@ -60,3 +60,35 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Symptom:** the generated persona said "Acme Shipping", which appeared only in the prompt's example.
 - **Fix:** the example now uses `<placeholders>` and says "never invent organisation names". The deterministic
   check also prepends the template lead when the persona does not start with "You ...".
+
+### Bug 7: "adjacent" out-of-scope eval cases were actually answerable (mislabelled evals)
+- **Symptom (real run, fixture corpus):** 3 of 4 "adjacent" out-of-scope questions, e.g. "How do I apply for
+  annual leave and what are the deadlines?", were answered correctly by the agent but scored as failures.
+- **Cause:** the LLM was asked for questions "not answered by the documents" and did not respect that. The
+  0.8 cosine filter was too permissive.
+- **Fix:** the cosine filter is lowered to 0.75, and a second gate runs the groundability check on every adjacent
+  question. Anything not UNSUPPORTED is dropped and logged in `evalset.dropped`. A labelling bug would otherwise
+  show up as a fake agent failure, and the optimizer would then "fix" correct behaviour.
+
+### Bug 8: groundedness false negative from inflections
+- "The threshold value for declaring gifts…" vs "must declare any gift…" had lexical containment 0.5 and failed.
+- **Fix:** light suffix stemming in `token_containment`. Numbers are never stemmed.
+
+### Bug 9: decimal normalisation
+- `1261.50` (agent) vs `1261.5` (computed key fact) did not match, and the number check called the answer
+  ungrounded. **Fix:** `normalize` strips trailing decimal zeros. Test: `test_decimal_and_stem_normalisation`.
+
+### Bug 10: the required-tool veto was unfair when retrieval already had the row
+- The agent answered a CSV lookup correctly from the retrieved table chunk without calling `csv_lookup` and was
+  vetoed. **Decision:** the veto now applies only when the answer is not fully correct and grounded. Mental
+  arithmetic is still caught, because the computed number is absent from the context (strict number check).
+
+### Bug 11: `current_date` attached because of "expense claim deadlines"
+- The offline e2e build attached `current_date` because "deadline" was a date-intent keyword. A policy deadline
+  ("within 30 days") needs no clock. **Fix:** "deadline", "expiry" and "due date" were removed from the date intent
+  pattern. Test: `test_policy_deadlines_do_not_imply_date_tool`.
+
+### Observation O1: first real eval run (fixture corpus, qwen2.5:7b)
+- Judge calibration: hallucinated-fact catch rate 1.0, wrong-refusal 1.0, known-good pass rate 1.0. The LLM-only
+  hallucination catch rate was also 1.0 on these easy probes.
+- 24 cases were generated in 38 s and evaluated in 121 s on an M-series Mac with 16 GB.
