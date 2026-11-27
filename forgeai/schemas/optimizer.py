@@ -16,9 +16,20 @@ class Patch(BaseModel):
 
 class ScoreSnapshot(BaseModel):
     train: float
-    test: float
+    test: float | None = None  # None = not evaluated (candidates are scored on train only)
     overall: float
     by_category: dict[str, float] = Field(default_factory=dict)
+
+
+class CandidateRecord(BaseModel):
+    patch: Patch
+    train_score: float
+    targeted_case_ids: list[str]
+    targeted_answers_changed: int
+    fixed_case_ids: list[str]
+    broke_case_ids: list[str]
+    explanation: str
+    chosen: bool = False
 
 
 class IterationRecord(BaseModel):
@@ -33,6 +44,7 @@ class IterationRecord(BaseModel):
     score_after: ScoreSnapshot | None
     kept: bool
     decision_reason: str
+    candidates: list[CandidateRecord] = Field(default_factory=list)
 
 
 class IterationLog(BaseModel):

@@ -70,3 +70,15 @@ Each entry lists the options considered, the choice made and the trade-off.
   - Letting full deterministic coverage override any LLM "no": a negated answer ("premium economy is *not*
     allowed") contains the fact string.
   - One LLM call per fact: 2-3× the judge cost.
+
+## D10: Mechanical patches before prompt patches; 2 candidates per iteration
+- **Evidence:** bug 21. A 7B model's answers were invariant to added rules (0/24 changed on HR).
+- **Choice:** first change things the model cannot ignore: retrieval config, the deterministic csv pre-router,
+  post-hoc removal of ungrounded sentences, min_score (which makes refusals deterministic when no context
+  survives), and few-shot exemplars from passing *train* answers. Each iteration evaluates up to 2 candidates for
+  different failure classes on train only, keeps the best only if it beats the current train score, and then
+  evaluates held-out for reporting.
+- **Trade-off:** the pre-router and stripping are less "intelligent" but auditable, and they work on small models.
+  Few-shot exemplars are train answers, so they could overfit train, which is exactly what the held-out split
+  measures. Two candidates double the evaluation cost per iteration. To compensate, candidates are scored on
+  train only.

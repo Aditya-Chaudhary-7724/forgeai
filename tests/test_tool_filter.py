@@ -1,5 +1,7 @@
 """The deterministic tool filter: an HR agent with a weather tool is a defect."""
 
+import pytest
+
 from forgeai.generator.tool_filter import decide_tools
 from forgeai.schemas import Clarification, CorpusProfile, DocProfile, Requirements
 from forgeai.tools.registry import canonical_capabilities
@@ -76,3 +78,35 @@ def test_mentioning_a_percentage_is_not_a_calculation_request() -> None:
     assert "calculator" not in decide_tools(req, hr, _profile(), ["calculator"]).accepted
     spares = "Look up parts and calculate order totals for a given quantity."
     assert "calculator" in decide_tools(req, spares, _profile(csv=True), []).accepted
+
+
+# ---- audit: three extra synthetic briefs, worst case = the LLM claims every capability and proposes every tool
+OVERCLAIM = ["tabular lookup", "numeric calculation", "date awareness", "live weather"]
+ALL_TOOLS = ["csv_lookup", "calculator", "weather", "current_date"]
+
+
+def _overclaiming_req() -> Requirements:
+    r = Requirements(scope="x", required_capabilities=OVERCLAIM)
+    r.canonical_capabilities = canonical_capabilities(r.required_capabilities)
+    return r
+
+
+@pytest.mark.parametrize("brief,csv,expected", [
+    # zero tools: a pure document Q&A brief, no table, no arithmetic, no clock, no live data
+    ("Build a visitor FAQ assistant for a city museum. Visitors ask about opening hours, ticket types, the "
+     "photography rules, accessibility and the cloakroom. Keep answers brief and polite.", False, []),
+    # needs current_date: questions are relative to today
+    ("Help university students with the coursework regulations: late-submission penalties, extension requests "
+     "and how many days are left until each assignment deadline relative to today.", False, ["current_date"]),
+    # needs csv_lookup + calculator: table + explicit computation verb
+    ("Assistant for the canteen manager: look up items in the supplier price list and work out the total cost of "
+     "an order for a given number of portions.", True, ["calculator", "csv_lookup"]),
+    # the community-garden brief (live weather explicitly requested)
+    ("Members often check whether it is a good day for watering, so it should be able to tell them the current "
+     "weather at the gardens in Leeds.", False, ["weather"]),
+])
+def test_synthetic_briefs_get_exactly_the_right_tools(brief: str, csv: bool, expected: list[str]) -> None:
+    sel = decide_tools(_overclaiming_req(), brief, _profile(csv=csv), ALL_TOOLS)
+    assert sorted(sel.accepted) == expected
+    for d in sel.decisions:  # every rejection carries a reason
+        assert d.reason

@@ -134,7 +134,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         brief: Annotated[str, Form(description="one-paragraph brief")],
         files: Annotated[list[UploadFile], File(description="PDF/TXT/MD/CSV documents")],
         max_iters: Annotated[int, Form(ge=0, le=5)] = 3,
-        n_evals: Annotated[int, Form(ge=20, le=60)] = 24,
+        n_evals: Annotated[int, Form(ge=20, le=60)] = 38,
         model: Annotated[str | None, Form()] = None,
     ) -> BuildAccepted:
         st = state()

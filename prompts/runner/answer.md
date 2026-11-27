@@ -1,8 +1,8 @@
 <!--
 prompt: runner/answer
-version: 5
+version: 6
 purpose: Produce the final grounded answer of a generated RAG agent (no tool calls available at this step).
-inputs: system_prompt, refusal_topics, refusal_examples, refusal_template, must_cite, answer_format, max_length, context, tool_results, question
+inputs: system_prompt, refusal_topics, refusal_examples, few_shot, refusal_template, must_cite, answer_format, max_length, context, tool_results, question
 output_schema: {"answer": str, "citations": [chunk_id str], "refused": bool}
 notes: Used by forgeai/runner/agent.py for agents without tools and as the forced final step after tool use.
 -->
@@ -16,6 +16,9 @@ REFUSAL POLICY
 - Do NOT refuse when the CONTEXT does contain the answer, even if the question is phrased casually or vaguely.
 Questions that must be refused (refuse these and any question similar to them):
 {{refusal_examples}}
+
+EXAMPLES OF GOOD ANSWERS (style and completeness only; facts must come from the current CONTEXT):
+{{few_shot}}
 
 ANSWER RULES
 - Use only facts stated in the CONTEXT or TOOL RESULTS. Copy numbers, names, durations and amounts exactly.

@@ -53,7 +53,7 @@ class BuildConfig:
     unattended: bool = True
     asker: Asker | None = None
     max_iters: int = 3
-    n_evals: int = 24
+    n_evals: int = 38
     patience: int = 1
     min_gain: float = 0.0
     run_id: str | None = None

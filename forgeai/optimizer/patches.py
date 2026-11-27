@@ -1,9 +1,11 @@
 """Targeted patches, one failure class at a time. Never a full regeneration.
 
-RETRIEVAL_MISS -> top_k / hybrid weights / min_score / chunk size / query rewriting
-HALLUCINATION  -> grounding / citation constraints (prompt rule), stricter min_score, shorter answers
-WRONG_REFUSAL  -> refusal examples + scope clause (under-refusal) or answer-when-in-context clause (over-refusal)
-PROMPT_DEFECT  -> one specific instruction (tool use, citation, completeness) or output-contract tweak
+Mechanical patches (config or deterministic runtime behaviour) come first; prompt text is the last resort.
+RETRIEVAL_MISS -> min_score / BM25 weight / top_k / multi-query rewriting / smaller chunks
+HALLUCINATION  -> post-hoc ungrounded-sentence stripping, shorter answers, stricter min_score, grounding rule
+WRONG_REFUSAL  -> tool pre-router (refused tool questions), higher min_score + refusal examples (under-refusal),
+                  few-shot passing answers or answer-when-in-context clause (over-refusal)
+PROMPT_DEFECT  -> tool pre-router, few-shot passing train answers, bullet format, then a specific rule
 Prompt rules come from the LLM critic (prompts/critic/patch.md) when valid, else from
 prompts/critic/fallback_rules.md. Rules that leak eval answers are rejected.
 """
@@ -17,7 +19,8 @@ from pydantic import BaseModel
 
 from forgeai.llm import LLMClient, LLMError
 from forgeai.prompts import load_prompt
-from forgeai.schemas import AgentDefinition, CaseResult, EvalCase, Patch, RefusalExample
+from forgeai.schemas import (AgentDefinition, CaseResult, EvalCase, FewShotExample, HybridWeights, Patch, RefusalExample,
+                             RetrievalConfig)
 from forgeai.textutil import fuzzy_contains, token_containment
 
 MAX_RULE_WORDS = 45
@@ -90,117 +93,164 @@ def _tried(history: list[str], kind: str) -> bool:
     return kind in history
 
 
-def propose_patch(failure_class: str, failing: list[tuple[EvalCase, CaseResult]], defn: AgentDefinition,
-                  history: list[str], llm: LLMClient | None) -> tuple[Patch, AgentDefinition] | None:
-    """Return (patch, patched definition) or None if every option for this class has been tried."""
+Failing = list[tuple[EvalCase, CaseResult]]
+
+
+def _few_shot(passing: Failing, k: int = 3) -> list[FewShotExample]:
+    """Short, cited, passing TRAIN answers (style/completeness exemplars), from different docs where possible."""
+    out: list[FewShotExample] = []
+    seen_docs: set[str] = set()
+    pool = [(c, r) for c, r in passing if c.category in ("answerable", "edge") and r.response.citations
+            and not r.response.tool_calls and 5 <= len(r.response.answer.split()) <= 60]
+    pool.sort(key=lambda cr: (cr[0].expected_sources[0] in seen_docs if cr[0].expected_sources else True, cr[0].id))
+    for c, r in pool:
+        doc = c.expected_sources[0] if c.expected_sources else ""
+        if doc in seen_docs and len(pool) > k:
+            continue
+        out.append(FewShotExample(question=c.question, answer=r.response.answer))
+        seen_docs.add(doc)
+        if len(out) >= k:
+            break
+    return out
+
+
+def _is_tool_case(c: EvalCase, r: CaseResult) -> bool:
+    return bool(c.requires_tools) or "tool" in r.failure_reason or bool(_IDENT_RE.search(c.question))
+
+
+def _retrieval_options(failing: Failing, r: RetrievalConfig) -> list[tuple[str, str, dict]]:
+    dropped_hits = sum(1 for c, res in failing if res.response.trace and any(
+        x.split("#")[0] in c.expected_sources for x in res.response.trace.dropped_below_min_score))
+    has_ident = sum(1 for c, _ in failing if _IDENT_RE.search(c.question))
+    opts: list[tuple[str, str, dict]] = []
+    if dropped_hits and r.min_score > 0.15:
+        opts.append(("retrieval.min_score", f"{dropped_hits} failing case(s) had expected-source chunks dropped by "
+                     f"min_score {r.min_score}", {"min_score": round(r.min_score - 0.1, 2)}))
+    if has_ident and r.hybrid_weights.bm25 < 0.75:
+        opts.append(("retrieval.hybrid_weights", f"{has_ident} failing question(s) contain exact identifiers; shift "
+                     "fusion weight to BM25", {"hybrid_weights": {"dense": round(max(0.2, r.hybrid_weights.dense - 0.2), 2),
+                                                                  "bm25": round(min(0.8, r.hybrid_weights.bm25 + 0.2), 2)}}))
+    if r.top_k < 10:
+        opts.append(("retrieval.top_k", f"expected evidence ranked just outside the context window; top_k {r.top_k}->"
+                     f"{min(10, r.top_k + 3)}", {"top_k": min(10, r.top_k + 3)}))
+    if not r.query_rewrite:
+        opts.append(("retrieval.query_rewrite", "user phrasing does not match document vocabulary; enable LLM "
+                     "multi-query rewriting (fused with the original query)", {"query_rewrite": True}))
+    if r.chunk_size > 120:
+        new = max(100, int(r.chunk_size * 0.7))
+        opts.append(("retrieval.chunk_size", f"facts diluted in large chunks; chunk_size {r.chunk_size}->{new}",
+                     {"chunk_size": new, "chunk_overlap": max(15, new // 6)}))
+    return opts
+
+
+def _apply_retrieval(d: AgentDefinition, changes: dict) -> AgentDefinition:
+    upd = {k: (HybridWeights(**v) if k == "hybrid_weights" else v) for k, v in changes.items()}
+    d.retrieval = d.retrieval.model_copy(update=upd)
+    return d
+
+
+def propose_patch(failure_class: str, failing: Failing, defn: AgentDefinition, history: list[str],
+                  llm: LLMClient | None, passing: Failing | None = None) -> tuple[Patch, AgentDefinition] | None:
+    """One targeted patch for one failure class. Mechanical patches (config / deterministic runtime behaviour)
+    are preferred over prompt text, because a 7B model often ignores an extra instruction (docs/ai-usage.md
+    bug 21). Returns None when every option for the class has been tried."""
     r = defn.retrieval
     d = defn.model_copy(deep=True)
-    ids = [c.id for c, _ in failing]
+    oc = defn.output_contract
+    passing = passing or []
+    has_csv_tool = "csv_lookup" in defn.tools
+
+    def P(kind: str, desc: str, changes: dict, new: AgentDefinition) -> tuple[Patch, AgentDefinition]:
+        return Patch(target=failure_class, kind=kind, description=desc, changes=changes), new
 
     if failure_class == "RETRIEVAL_MISS":
-        dropped_hits = sum(1 for c, res in failing if res.response.trace and any(
-            x.split("#")[0] in c.expected_sources for x in res.response.trace.dropped_below_min_score))
-        has_ident = sum(1 for c, _ in failing if _IDENT_RE.search(c.question))
-        options = []
-        if dropped_hits and r.min_score > 0.15:
-            options.append(("retrieval.min_score", f"{dropped_hits} failing case(s) had expected-source chunks "
-                            f"dropped by min_score {r.min_score}", {"min_score": round(r.min_score - 0.1, 2)}))
-        if has_ident and r.hybrid_weights.bm25 < 0.75:
-            options.append(("retrieval.hybrid_weights", f"{has_ident} failing question(s) contain exact identifiers; "
-                            "shift fusion weight to BM25", {"hybrid_weights": {
-                                "dense": round(max(0.2, r.hybrid_weights.dense - 0.2), 2),
-                                "bm25": round(min(0.8, r.hybrid_weights.bm25 + 0.2), 2)}}))
-        if r.top_k < 10:
-            options.append(("retrieval.top_k", "expected evidence ranked just outside the context window; "
-                            f"raise top_k {r.top_k}->{min(10, r.top_k + 3)}", {"top_k": min(10, r.top_k + 3)}))
-        if not r.query_rewrite:
-            options.append(("retrieval.query_rewrite", "user phrasing does not match document vocabulary; "
-                            "enable LLM query rewriting", {"query_rewrite": True}))
-        if r.chunk_size > 120:
-            new = max(100, int(r.chunk_size * 0.7))
-            options.append(("retrieval.chunk_size", f"relevant facts diluted in large chunks; chunk_size "
-                            f"{r.chunk_size}->{new}", {"chunk_size": new, "chunk_overlap": max(15, new // 6)}))
-        for kind, why, changes in options:
-            if _tried(history, kind):
-                continue
-            d.retrieval = d.retrieval.model_copy(update={k: (type(getattr(r, k))(**v) if isinstance(v, dict) else v)
-                                                         for k, v in changes.items()})
-            return Patch(target=failure_class, kind=kind, description=why, changes=changes), d
+        for kind, why, changes in _retrieval_options(failing, r):
+            if not _tried(history, kind):
+                return P(kind, why, changes, _apply_retrieval(d, changes))
         return None
 
     if failure_class == "HALLUCINATION":
+        if not _tried(history, "contract.strip_ungrounded") and not oc.strip_ungrounded:
+            d.output_contract.strip_ungrounded = True
+            return P("contract.strip_ungrounded", "remove answer sentences that are not supported by the retrieved "
+                     "context (deterministic, post-hoc)", {"strip_ungrounded": True}, d)
+        if not _tried(history, "contract.max_length") and oc.max_length > 90:
+            d.output_contract.max_length = 90
+            return P("contract.max_length", "shorter answers leave less room for unsupported elaboration",
+                     {"max_length": 90}, d)
+        if not _tried(history, "retrieval.min_score_up") and r.min_score < 0.5:
+            d.retrieval.min_score = round(r.min_score + 0.05, 2)
+            return P("retrieval.min_score_up", "drop weakly related chunks that invite unsupported claims",
+                     {"min_score": d.retrieval.min_score}, d)
         if not _tried(history, "prompt.grounding_rule"):
             rule, src = critic_rule(failure_class, "answers contain claims that are not in the retrieved context",
                                     failing, defn, llm, "grounding")
-            return Patch(target=failure_class, kind="prompt.grounding_rule", description=f"add grounding rule ({src})",
-                         changes={"add_rule": rule}), add_rule(d, rule)
-        if not _tried(history, "retrieval.min_score_up") and r.min_score < 0.5:
-            d.retrieval.min_score = round(r.min_score + 0.05, 2)
-            return Patch(target=failure_class, kind="retrieval.min_score_up",
-                         description="drop weakly related chunks that invite unsupported claims",
-                         changes={"min_score": d.retrieval.min_score}), d
-        if not _tried(history, "contract.max_length") and defn.output_contract.max_length > 90:
-            d.output_contract.max_length = 90
-            return Patch(target=failure_class, kind="contract.max_length",
-                         description="shorter answers leave less room for unsupported elaboration",
-                         changes={"max_length": 90}), d
+            return P("prompt.grounding_rule", f"add grounding rule ({src})", {"add_rule": rule}, add_rule(d, rule))
         return None
 
     if failure_class == "WRONG_REFUSAL":
         under = [(c, res) for c, res in failing if c.expected_refusal]
         over = [(c, res) for c, res in failing if not c.expected_refusal]
-        if len(under) >= len(over) and under and not _tried(history, "refusal.examples"):
-            existing = {e.question for e in d.refusal_policy.examples}
-            new = [RefusalExample(question=c.question, response=defn.output_contract.refusal_template)
-                   for c, _ in under if c.question not in existing][:4]
-            d.refusal_policy.examples += new
-            rule = fallback_rule("scope_refusal")
-            d = add_rule(d, rule)
-            return Patch(target=failure_class, kind="refusal.examples",
-                         description=f"under-refusal on {len(under)} case(s): add {len(new)} refusal example(s) and a "
-                                     "scope clause", changes={"add_examples": [e.question for e in new],
-                                                              "add_rule": rule}), d
-        if over and not _tried(history, "prompt.answer_when_in_context"):
-            rule, src = critic_rule(failure_class, "the assistant refused although the retrieved context contained "
-                                    "the answer", over, defn, llm, "answer_when_in_context")
-            d = add_rule(d, rule)
-            changes: dict = {"add_rule": rule}
-            if r.min_score > 0.2:
-                d.retrieval.min_score = round(r.min_score - 0.05, 2)
-                changes["min_score"] = d.retrieval.min_score
-            return Patch(target=failure_class, kind="prompt.answer_when_in_context",
-                         description=f"over-refusal on {len(over)} case(s) ({src})", changes=changes), d
-        if under and not _tried(history, "refusal.topics"):
-            rule = fallback_rule("strict_scope")
-            return Patch(target=failure_class, kind="refusal.topics", description="tighten scope wording",
-                         changes={"add_rule": rule}), add_rule(d, rule)
+        tool_over = [(c, res) for c, res in over if _is_tool_case(c, res)]
+        if tool_over and has_csv_tool and not defn.tool_policy.pre_route_lookup and not _tried(history, "tool.pre_route"):
+            d.tool_policy.pre_route_lookup = True
+            return P("tool.pre_route", f"{len(tool_over)} answerable tool question(s) refused; deterministically fetch "
+                     "the named CSV row before the LLM step", {"pre_route_lookup": True}, d)
+        if len(under) >= len(over) and under:
+            if not _tried(history, "retrieval.min_score_up") and r.min_score < 0.5:
+                d.retrieval.min_score = round(r.min_score + 0.1, 2)
+                return P("retrieval.min_score_up", f"under-refusal on {len(under)} case(s): raise min_score so weakly "
+                         "related context is dropped (no context -> deterministic refusal)",
+                         {"min_score": d.retrieval.min_score}, d)
+            if not _tried(history, "refusal.examples"):
+                existing = {e.question for e in d.refusal_policy.examples}
+                new = [RefusalExample(question=c.question, response=oc.refusal_template)
+                       for c, _ in under if c.question not in existing][:4]
+                d.refusal_policy.examples += new
+                rule = fallback_rule("scope_refusal")
+                return P("refusal.examples", f"under-refusal on {len(under)} case(s): add {len(new)} refusal "
+                         "example(s) and a scope clause", {"add_examples": [e.question for e in new],
+                                                           "add_rule": rule}, add_rule(d, rule))
+        if over:
+            shots = _few_shot(passing)
+            if shots and not d.few_shot and not _tried(history, "prompt.few_shot"):
+                d.few_shot = shots
+                return P("prompt.few_shot", f"over-refusal on {len(over)} case(s): show {len(shots)} passing train "
+                         "answers as examples of answering from context", {"few_shot": [x.question for x in shots]}, d)
+            if not _tried(history, "prompt.answer_when_in_context"):
+                rule, src = critic_rule(failure_class, "the assistant refused although the retrieved context "
+                                        "contained the answer", over, defn, llm, "answer_when_in_context")
+                return P("prompt.answer_when_in_context", f"over-refusal on {len(over)} case(s) ({src})",
+                         {"add_rule": rule}, add_rule(d, rule))
         return None
 
     if failure_class == "PROMPT_DEFECT":
-        reasons = Counter()
-        for c, res in failing:
-            if "tool" in res.failure_reason:
-                reasons["tool"] += 1
-            elif "citation" in res.failure_reason:
-                reasons["citation"] += 1
-            else:
-                reasons["completeness"] += 1
-        for sub, _ in reasons.most_common():
+        tool_cases = [(c, res) for c, res in failing if "tool" in res.failure_reason]
+        if tool_cases and has_csv_tool and not defn.tool_policy.pre_route_lookup and not _tried(history, "tool.pre_route"):
+            d.tool_policy.pre_route_lookup = True
+            return P("tool.pre_route", f"{len(tool_cases)} case(s) did not call the needed tool; deterministically "
+                     "fetch the named CSV row first", {"pre_route_lookup": True}, d)
+        shots = _few_shot(passing)
+        if shots and not d.few_shot and not _tried(history, "prompt.few_shot"):
+            d.few_shot = shots
+            return P("prompt.few_shot", f"incomplete/uncited answers on {len(failing)} case(s): show {len(shots)} "
+                     "passing train answers as complete, cited examples", {"few_shot": [x.question for x in shots]}, d)
+        if not _tried(history, "contract.format") and oc.format == "plain":
+            d.output_contract.format = "bullets"
+            return P("contract.format", "bullet format makes multi-fact answers more complete",
+                     {"format": "bullets"}, d)
+        reasons = Counter("tool" if "tool" in res.failure_reason else "citation" if "citation" in res.failure_reason
+                          else "completeness" for _, res in failing)
+        for sub, n in reasons.most_common():
             kind = f"prompt.{sub}_rule"
             if _tried(history, kind):
                 continue
             key = {"tool": "tool_use", "citation": "citation", "completeness": "completeness"}[sub]
-            subset = [(c, res) for c, res in failing if sub in res.failure_reason or sub == "completeness"]
-            if sub == "tool":  # deterministic, tool-specific text beats a vague LLM rule here
+            if sub == "tool":
                 rule, src = fallback_rule(key), "fallback (tool rule is deterministic)"
             else:
-                rule, src = critic_rule(failure_class, f"right context but {sub} problem in the answer",
-                                        subset or failing, defn, llm, key)
-            return Patch(target=failure_class, kind=kind, description=f"{sub} defect on {reasons[sub]} case(s) ({src})",
-                         changes={"add_rule": rule}), add_rule(d, rule)
-        if not _tried(history, "contract.format") and defn.output_contract.format == "plain":
-            d.output_contract.format = "bullets"
-            return Patch(target=failure_class, kind="contract.format",
-                         description="bullet format makes multi-fact answers more complete", changes={"format": "bullets"}), d
+                rule, src = critic_rule(failure_class, f"right context but {sub} problem in the answer", failing, defn,
+                                        llm, key)
+            return P(kind, f"{sub} defect on {n} case(s) ({src})", {"add_rule": rule}, add_rule(d, rule))
         return None
     return None

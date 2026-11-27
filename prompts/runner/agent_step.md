@@ -1,8 +1,8 @@
 <!--
 prompt: runner/agent_step
-version: 5
+version: 6
 purpose: One step of the hand-rolled tool-calling loop. The model either calls ONE tool or gives the final answer.
-inputs: system_prompt, refusal_topics, refusal_examples, refusal_template, must_cite, answer_format, max_length, tools, context, tool_results, question, steps_left
+inputs: system_prompt, refusal_topics, refusal_examples, few_shot, refusal_template, must_cite, answer_format, max_length, tools, context, tool_results, question, steps_left
 output_schema: {"action": "call_tool"|"answer", "tool": str|null, "args": object, "answer": str, "citations": [str], "refused": bool}
 notes: Simple JSON protocol chosen over native function calling because it works on small local models.
 -->
@@ -24,6 +24,9 @@ HOW TO RESPOND - reply with ONE JSON object, either:
   {"action": "call_tool", "tool": "<tool name>", "args": {...}, "answer": "", "citations": [], "refused": false}
 or
   {"action": "answer", "tool": null, "args": {}, "answer": "...", "citations": ["<chunk id>"], "refused": false}
+
+EXAMPLES OF GOOD ANSWERS (style and completeness only; facts must come from the current CONTEXT):
+{{few_shot}}
 
 ANSWER RULES
 - Call a tool when the question needs a table lookup, arithmetic, today's date or live data that is not already in TOOL RESULTS. Never do arithmetic in your head when a calculator tool is listed.
