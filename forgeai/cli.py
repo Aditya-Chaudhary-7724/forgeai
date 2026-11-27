@@ -80,6 +80,88 @@ def chat(
         ask(q)
 
 
+@app.command()
+def build(
+    brief: Path = typer.Option(..., "--brief", "-b", exists=True, dir_okay=False, help="brief text file"),
+    docs: Path = typer.Option(..., "--docs", "-d", exists=True, file_okay=False, help="folder of PDF/TXT/MD/CSV"),
+    unattended: bool = typer.Option(False, "--unattended", help="auto-answer clarifying questions with defaults"),
+    model: Optional[str] = typer.Option(None, "--model", help="generator/agent model (default FORGEAI_MODEL)"),
+    judge_model: Optional[str] = typer.Option(None, "--judge-model", help="judge model (default FORGEAI_JUDGE_MODEL)"),
+    max_iters: int = typer.Option(3, "--max-iters", min=0, max=10),
+    n_evals: int = typer.Option(24, "--n-evals", min=20, max=80),
+    patience: int = typer.Option(1, "--patience", min=1, help="stop after N iterations without train gain"),
+    min_gain: float = typer.Option(0.0, "--min-gain", help="an iteration must beat this train gain to be kept"),
+    token_budget: Optional[int] = typer.Option(None, "--token-budget", help="stop optimising beyond N tokens"),
+    time_budget: Optional[float] = typer.Option(None, "--time-budget", help="stop optimising after N seconds"),
+    run_id: Optional[str] = typer.Option(None, "--run-id"),
+) -> None:
+    """Build, evaluate and optimise an agent from a brief + documents -> runs/<run_id>/."""
+    from forgeai.pipeline import BuildConfig, BuildHooks, run_build
+    from forgeai.schemas import ClarifyingQuestion
+
+    settings = _settings(model, judge_model)
+
+    def ask(q: ClarifyingQuestion) -> str:
+        console.print(Panel(f"{q.question}\n[dim]why: {q.rationale} · information value {q.information_value}/5[/]",
+                            title="clarifying question", border_style="cyan"))
+        return console.input(f"[bold]answer[/] [dim](enter = '{q.default_answer}')[/]: ")
+
+    hooks = BuildHooks(stage=lambda st: console.rule(f"[bold]{st}"), log=lambda m: console.print(f"[dim]{m}[/]"))
+    cfg = BuildConfig(brief=brief.read_text(encoding="utf-8"), docs_dir=docs, unattended=unattended, asker=ask,
+                      max_iters=max_iters, n_evals=n_evals, patience=patience, min_gain=min_gain,
+                      run_id=run_id, settings=settings, token_budget=token_budget, time_budget_s=time_budget)
+    res = run_build(cfg, hooks)
+    t = Table("", "overall", "train", "test", *sorted(res.final["by_category"]), title=f"run {res.run_id}")
+    for label, sc in (("baseline", res.baseline), ("final", res.final)):
+        t.add_row(label, f"{sc['overall']:.1%}", f"{sc['by_split'].get('train', 0):.1%}",
+                  f"{sc['by_split'].get('test', 0):.1%}", *[f"{sc['by_category'][c]:.1%}" for c in sorted(sc['by_category'])])
+    console.print(t)
+    console.print(f"tools: {res.tools or 'none'} · flagged gaps: {res.flagged_gaps or 'none'}")
+    console.print(f"artifacts: [bold]{res.run_dir}[/] (see report.md)")
+
+
+@app.command("eval")
+def eval_cmd(
+    agent: Path = typer.Option(..., "--agent", "-a", help="agent_definition.yaml or its run folder"),
+    evalset: Path = typer.Option(..., "--evalset", "-e", exists=True, dir_okay=False),
+    model: Optional[str] = typer.Option(None, "--model"),
+    judge_model: Optional[str] = typer.Option(None, "--judge-model"),
+    split: Optional[str] = typer.Option(None, "--split", help="train | test (default: all)"),
+    out: Optional[Path] = typer.Option(None, "--out", help="write the EvalRun JSON here"),
+    min_score: Optional[float] = typer.Option(None, "--fail-under", help="exit 1 if overall < this (CI gate)"),
+) -> None:
+    """Regression mode: run a frozen eval set against an agent definition."""
+    from forgeai.evals.generator import verify_hash
+    from forgeai.evals.harness import evaluate
+    from forgeai.llm import build_client
+    from forgeai.optimizer.loop import make_classifier
+    from forgeai.runner import AgentRuntime
+    from forgeai.schemas import EvalSet
+
+    settings = _settings(model, judge_model)
+    es = EvalSet.model_validate_json(evalset.read_text(encoding="utf-8"))
+    if not verify_hash(es):
+        console.print("[red]eval set hash mismatch: the frozen eval set was modified[/]")
+        raise typer.Exit(2)
+    rt = AgentRuntime.from_path(_resolve_agent_path(agent), settings=settings)
+    if model:
+        rt.llm = rt.llm.with_model(model)
+    judge = build_client(settings, model=settings.judge_model, usage=rt.llm.usage)
+    cases = [c for c in es.cases if split is None or c.split == split]
+    run = evaluate(rt, cases, judge_llm=judge, label="regression", evalset_sha=es.sha256,
+                   classifier=make_classifier(rt.llm),
+                   progress=lambda i, n, r: console.print(
+                       f"[{'green' if r.passed else 'red'}]{'PASS' if r.passed else 'FAIL'}[/] {i}/{n} {r.case_id} "
+                       f"[dim]{r.failure_class or ''} {r.question[:70]}[/]"))
+    sc = run.scorecard
+    console.print(Panel(f"overall {sc.overall:.1%} ({sc.passed}/{sc.n}) · by split {sc.by_split} · "
+                        f"by category {sc.by_category}", title=f"regression: {rt.definition.name} v{rt.definition.version}"))
+    if out:
+        out.write_text(run.model_dump_json(indent=2), encoding="utf-8")
+    if min_score is not None and sc.overall < min_score:
+        raise typer.Exit(1)
+
+
 def main() -> None:
     app()
 
