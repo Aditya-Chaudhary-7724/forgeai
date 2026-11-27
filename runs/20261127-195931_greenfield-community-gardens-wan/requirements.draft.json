@@ -1,0 +1,80 @@
+{
+  "scope": "The assistant provides information and answers questions for Greenfield Community Gardens members regarding membership, plot allocation, fees, watering rules, plot upkeep, shed and tools, prohibited items, upcoming events, and committee member contacts.",
+  "audience": "Greenfield Community Gardens members",
+  "tone": "professional and concise",
+  "must_answer_topics": [
+    "membership questions",
+    "plot allocation",
+    "plot sizes and fees",
+    "watering rules",
+    "plot upkeep and inspections",
+    "shed and tools",
+    "prohibited activities",
+    "upcoming events",
+    "committee member contacts",
+    "weather updates",
+    "soil test results",
+    "membership requirements",
+    "prohibited items"
+  ],
+  "must_refuse_topics": [
+    "legal advice",
+    "medical advice",
+    "financial advice beyond plot refunds",
+    "historical weather data"
+  ],
+  "required_capabilities": [
+    "live weather"
+  ],
+  "assumptions": [
+    "The assistant will rely on pre-stored information for weather updates.",
+    "The assistant will provide specific soil test results for individual plots.",
+    "The assistant will include general guidelines for contacting committee members.",
+    "The assistant will provide answers in plain text.",
+    "brief explicitly requests 'weather updates'; removed from refusals ['real-time weather updates'] so the groundability guard decides",
+    "brief explicitly requests 'soil test results'; removed from refusals ['specific soil test results for non-specific plots'] so the groundability guard decides",
+    "Unattended default for 'Does the assistant need to provide real-time weather updates or can it rely on pre-stored information?': The assistant should rely on pre-stored information as it does not mention real-time weather updates.",
+    "Unattended default for 'Should the assistant be able to answer questions about soil test results for specific plots, or is it sufficient to provide general information?': The assistant should be able to answer questions about soil test results for specific plots, as this is mentioned in the brief.",
+    "Unattended default for 'Are there any specific rules or guidelines for contacting committee members, and should the assistant include this information?': The assistant should include general guidelines for contacting committee members, as mentioned in the committee_contacts.txt document.",
+    "Unattended default for 'Is there a need for the assistant to provide historical weather data or only current weather conditions?': The assistant should provide current weather conditions, as it does not mention historical data.",
+    "Unattended default for 'Are there any specific formatting requirements for the answers, such as HTML, plain text, or a specific template?': The assistant should provide answers in plain text, as no specific format is mentioned."
+  ],
+  "agent_name": "assistant-provides-information-answers",
+  "canonical_capabilities": [
+    "live_weather"
+  ],
+  "clarifications": [
+    {
+      "question": "Does the assistant need to provide real-time weather updates or can it rely on pre-stored information?",
+      "answer": "The assistant should rely on pre-stored information as it does not mention real-time weather updates.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Should the assistant be able to answer questions about soil test results for specific plots, or is it sufficient to provide general information?",
+      "answer": "The assistant should be able to answer questions about soil test results for specific plots, as this is mentioned in the brief.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Are there any specific rules or guidelines for contacting committee members, and should the assistant include this information?",
+      "answer": "The assistant should include general guidelines for contacting committee members, as mentioned in the committee_contacts.txt document.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Is there a need for the assistant to provide historical weather data or only current weather conditions?",
+      "answer": "The assistant should provide current weather conditions, as it does not mention historical data.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Are there any specific formatting requirements for the answers, such as HTML, plain text, or a specific template?",
+      "answer": "The assistant should provide answers in plain text, as no specific format is mentioned.",
+      "source": "default",
+      "information_value": 3
+    }
+  ],
+  "flagged_gaps": [],
+  "partial_topics": []
+}

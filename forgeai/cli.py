@@ -15,6 +15,7 @@ from forgeai.config import get_settings
 
 app = typer.Typer(add_completion=False, help="ForgeAI: brief + documents -> tested, self-improving RAG agent.")
 console = Console()
+FAST_PROFILE = {"model": "qwen2.5:3b", "n_evals": 20, "max_iters": 1}
 
 
 @app.callback()
@@ -88,13 +89,15 @@ def build(
     model: Optional[str] = typer.Option(None, "--model", help="generator/agent model (default FORGEAI_MODEL)"),
     judge_model: Optional[str] = typer.Option(None, "--judge-model", help="judge model (default FORGEAI_JUDGE_MODEL)"),
     max_iters: int = typer.Option(3, "--max-iters", min=0, max=10),
-    n_evals: int = typer.Option(24, "--n-evals", min=20, max=80),
+    n_evals: int = typer.Option(38, "--n-evals", min=20, max=80),
     patience: int = typer.Option(1, "--patience", min=1, help="stop after N iterations without train gain"),
     min_gain: float = typer.Option(0.0, "--min-gain", help="an iteration must beat this train gain to be kept"),
     token_budget: Optional[int] = typer.Option(None, "--token-budget", help="stop optimising beyond N tokens"),
     time_budget: Optional[float] = typer.Option(None, "--time-budget", help="stop optimising after N seconds"),
     run_id: Optional[str] = typer.Option(None, "--run-id"),
     tournament: bool = typer.Option(False, "--tournament", help="stretch: pick the best of 3 candidate prompts"),
+    fast: bool = typer.Option(False, "--fast", help="live-demo profile: qwen2.5:3b (agent+judge), 20 evals, 1 "
+                                                    "iteration; explicit --model/--n-evals/--max-iters still win"),
     review: bool = typer.Option(True, "--review/--no-review",
                                 help="human checkpoint: approve/edit requirements.json (skipped when --unattended)"),
 ) -> None:
@@ -102,6 +105,14 @@ def build(
     from forgeai.pipeline import BuildConfig, BuildHooks, run_build
     from forgeai.schemas import ClarifyingQuestion
 
+    if fast:  # explicit flags override the profile
+        model = model or FAST_PROFILE["model"]
+        judge_model = judge_model or FAST_PROFILE["model"]
+        if n_evals == 38:
+            n_evals = FAST_PROFILE["n_evals"]
+        if max_iters == 3:
+            max_iters = FAST_PROFILE["max_iters"]
+        console.print(f"[bold]fast profile[/]: model={model} judge={judge_model} n_evals={n_evals} max_iters={max_iters}")
     settings = _settings(model, judge_model)
 
     def ask(q: ClarifyingQuestion) -> str:

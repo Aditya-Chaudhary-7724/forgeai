@@ -1,0 +1,24 @@
+[    0.0s] stage: profile
+[    5.9s] profiled 3 docs (prose, 1259 words)
+[    5.9s] stage: interview
+[   14.4s] stage: requirements
+[   21.2s] stage: tools
+[   22.9s] tools accepted=[] rejected=['csv_lookup', 'calculator', 'weather', 'current_date']
+[   22.9s] stage: groundability
+[   47.4s] groundability: 6 supported, 3 partial, flagged gaps=['salary band and bonus percentages']
+[   47.4s] stage: generate
+[   50.7s] stage: evals
+[   86.1s] eval set: 20 cases, 21 dropped, sha256 955092fd432c
+[   86.1s] stage: baseline
+[  137.6s] baseline: overall=0.800 by_split={'test': 0.7143, 'train': 0.8462}
+[  137.6s] stage: calibration
+[  148.8s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=0.75
+[  148.8s] stage: optimize
+[  148.8s] iteration 1a: WRONG_REFUSAL x1 -> retrieval.min_score_up: under-refusal on 1 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)
+[  183.4s] iteration 1a: train 0.846 -> 0.846; no observable effect: the agent produced identical answers on all 1 targeted case(s)
+[  183.4s] iteration 1b: PROMPT_DEFECT x1 -> prompt.few_shot: incomplete/uncited answers on 1 case(s): show 3 passing train answers as complete, cited examples
+[  213.5s] iteration 1b: train 0.846 -> 0.769; fixed 0/1 targeted (+0 other), broke 1 previously passing train case(s)
+[  213.5s] iteration 1: best candidate retrieval.min_score_up: train 0.846 -> 0.846 (+0.000); reverted (no gain)
+[  213.5s] final: v1 overall=0.800 by_split={'test': 0.7143, 'train': 0.8462} (early stop: 1 iteration(s) without train gain)
+[  213.5s] stage: report
+[  213.5s] done

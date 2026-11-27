@@ -1,0 +1,151 @@
+part_no,description,vessel_class,unit_price,lead_time_days,supplier
+BW-13278,Main engine fuel injector (Panamax),Panamax bulk carrier,2012.33,12,Marisupply Pte Ltd
+BW-28289,Cylinder liner (Supramax),Supramax bulk carrier,11891.77,31,Oceanparts BV
+BW-87397,Piston ring set (Feeder),Feeder container ship,1206.31,5,Marisupply Pte Ltd
+BW-38657,Turbocharger cartridge (Post-Panamax),Post-Panamax container ship,12024.59,5,Marisupply Pte Ltd
+BW-95181,Exhaust valve spindle (Panamax),Panamax bulk carrier,3483.18,23,Oceanparts BV
+BW-68878,Fuel pump plunger (Supramax),Supramax bulk carrier,1983.90,35,Oceanparts BV
+BW-30926,Seawater pump impeller (Feeder),Feeder container ship,703.79,15,Marisupply Pte Ltd
+BW-30379,Purifier bowl seal kit (Post-Panamax),Post-Panamax container ship,197.51,35,Harbor Spares GmbH
+BW-22156,Air compressor valve set (Panamax),Panamax bulk carrier,546.95,16,Marisupply Pte Ltd
+BW-89131,Boiler burner nozzle (Supramax),Supramax bulk carrier,296.39,16,Harbor Spares GmbH
+BW-80284,Steering gear seal kit (Feeder),Feeder container ship,512.34,19,Nordic Marine Components
+BW-82357,Ballast pump mechanical seal (Post-Panamax),Post-Panamax container ship,569.88,16,Marisupply Pte Ltd
+BW-19116,Generator AVR card (Panamax),Panamax bulk carrier,859.57,17,Oceanparts BV
+BW-20458,Cargo crane hydraulic hose (Supramax),Supramax bulk carrier,303.83,20,Harbor Spares GmbH
+BW-46434,Hatch cover rubber packing (Feeder),Feeder container ship,94.41,18,Nordic Marine Components
+BW-58520,Lube oil filter element (Post-Panamax),Post-Panamax container ship,72.30,31,Oceanparts BV
+BW-99593,Main bearing shell (Panamax),Panamax bulk carrier,2990.48,24,Harbor Spares GmbH
+BW-31417,Governor actuator (Supramax),Supramax bulk carrier,4349.04,18,Oceanparts BV
+BW-99733,Main engine fuel injector (Post-Panamax),Post-Panamax container ship,1386.42,34,Oceanparts BV
+BW-40021,Cylinder liner (Panamax),Panamax bulk carrier,12574.42,15,Marisupply Pte Ltd
+BW-45093,Piston ring set (Supramax),Supramax bulk carrier,779.43,25,Nordic Marine Components
+BW-37869,Turbocharger cartridge (Feeder),Feeder container ship,17520.70,39,Harbor Spares GmbH
+BW-28726,Exhaust valve spindle (Post-Panamax),Post-Panamax container ship,2435.71,14,Nordic Marine Components
+BW-86622,Fuel pump plunger (Panamax),Panamax bulk carrier,1742.65,39,Harbor Spares GmbH
+BW-38746,Seawater pump impeller (Supramax),Supramax bulk carrier,898.26,22,Harbor Spares GmbH
+BW-21915,Purifier bowl seal kit (Feeder),Feeder container ship,392.08,10,Nordic Marine Components
+BW-92240,Air compressor valve set (Post-Panamax),Post-Panamax container ship,403.99,31,Oceanparts BV
+BW-88172,Boiler burner nozzle (Panamax),Panamax bulk carrier,207.95,19,Nordic Marine Components
+BW-79352,Steering gear seal kit (Supramax),Supramax bulk carrier,626.27,24,Nordic Marine Components
+BW-99166,Ballast pump mechanical seal (Feeder),Feeder container ship,890.54,13,Marisupply Pte Ltd
+BW-24621,Generator AVR card (Post-Panamax),Post-Panamax container ship,1181.55,24,Harbor Spares GmbH
+BW-10425,Cargo crane hydraulic hose (Panamax),Panamax bulk carrier,328.45,15,Nordic Marine Components
+BW-76542,Hatch cover rubber packing (Supramax),Supramax bulk carrier,149.52,30,Oceanparts BV
+BW-93748,Lube oil filter element (Feeder),Feeder container ship,88.30,26,Harbor Spares GmbH
+BW-59009,Main bearing shell (Post-Panamax),Post-Panamax container ship,3253.77,27,Oceanparts BV
+BW-88504,Governor actuator (Panamax),Panamax bulk carrier,3796.62,5,Marisupply Pte Ltd
+BW-57576,Main engine fuel injector (Feeder),Feeder container ship,2218.08,14,Marisupply Pte Ltd
+BW-17592,Cylinder liner (Post-Panamax),Post-Panamax container ship,7926.97,28,Oceanparts BV
+BW-21226,Piston ring set (Panamax),Panamax bulk carrier,1578.29,7,Marisupply Pte Ltd
+BW-26828,Turbocharger cartridge (Supramax),Supramax bulk carrier,17576.76,27,Oceanparts BV
+BW-44741,Exhaust valve spindle (Feeder),Feeder container ship,3066.42,29,Oceanparts BV
+BW-37760,Fuel pump plunger (Post-Panamax),Post-Panamax container ship,2493.37,13,Nordic Marine Components
+BW-62296,Seawater pump impeller (Panamax),Panamax bulk carrier,896.85,37,Harbor Spares GmbH
+BW-77839,Purifier bowl seal kit (Supramax),Supramax bulk carrier,282.54,14,Nordic Marine Components
+BW-18392,Air compressor valve set (Feeder),Feeder container ship,519.76,28,Oceanparts BV
+BW-87128,Boiler burner nozzle (Post-Panamax),Post-Panamax container ship,276.90,12,Oceanparts BV
+BW-40007,Steering gear seal kit (Panamax),Panamax bulk carrier,460.66,6,Marisupply Pte Ltd
+BW-19287,Ballast pump mechanical seal (Supramax),Supramax bulk carrier,735.62,31,Harbor Spares GmbH
+BW-38080,Generator AVR card (Feeder),Feeder container ship,1501.00,25,Nordic Marine Components
+BW-41850,Cargo crane hydraulic hose (Post-Panamax),Post-Panamax container ship,286.15,20,Nordic Marine Components
+BW-22363,Hatch cover rubber packing (Panamax),Panamax bulk carrier,51.63,23,Oceanparts BV
+BW-65519,Lube oil filter element (Supramax),Supramax bulk carrier,78.17,17,Harbor Spares GmbH
+BW-17944,Main bearing shell (Feeder),Feeder container ship,2426.03,15,Marisupply Pte Ltd
+BW-42591,Governor actuator (Post-Panamax),Post-Panamax container ship,3266.36,19,Marisupply Pte Ltd
+BW-65296,Main engine fuel injector (Supramax),Supramax bulk carrier,1175.23,24,Oceanparts BV
+BW-19880,Cylinder liner (Feeder),Feeder container ship,9545.05,27,Oceanparts BV
+BW-16630,Piston ring set (Post-Panamax),Post-Panamax container ship,1482.57,5,Marisupply Pte Ltd
+BW-40982,Turbocharger cartridge (Panamax),Panamax bulk carrier,11162.04,20,Marisupply Pte Ltd
+BW-38016,Exhaust valve spindle (Supramax),Supramax bulk carrier,3875.16,8,Nordic Marine Components
+BW-59672,Fuel pump plunger (Feeder),Feeder container ship,1103.23,22,Oceanparts BV
+BW-69638,Seawater pump impeller (Post-Panamax),Post-Panamax container ship,435.41,45,Harbor Spares GmbH
+BW-34890,Purifier bowl seal kit (Panamax),Panamax bulk carrier,226.81,11,Oceanparts BV
+BW-51104,Air compressor valve set (Supramax),Supramax bulk carrier,337.16,20,Marisupply Pte Ltd
+BW-17455,Boiler burner nozzle (Feeder),Feeder container ship,602.74,12,Oceanparts BV
+BW-18981,Steering gear seal kit (Post-Panamax),Post-Panamax container ship,935.53,31,Oceanparts BV
+BW-62923,Ballast pump mechanical seal (Panamax),Panamax bulk carrier,439.91,28,Oceanparts BV
+BW-85880,Generator AVR card (Supramax),Supramax bulk carrier,1572.87,29,Oceanparts BV
+BW-64948,Cargo crane hydraulic hose (Feeder),Feeder container ship,254.34,21,Marisupply Pte Ltd
+BW-44179,Hatch cover rubber packing (Post-Panamax),Post-Panamax container ship,64.51,34,Harbor Spares GmbH
+BW-44814,Lube oil filter element (Panamax),Panamax bulk carrier,76.56,31,Oceanparts BV
+BW-69929,Main bearing shell (Supramax),Supramax bulk carrier,2227.21,18,Harbor Spares GmbH
+BW-70068,Governor actuator (Feeder),Feeder container ship,4984.64,8,Marisupply Pte Ltd
+BW-80468,Main engine fuel injector (Panamax),Panamax bulk carrier,1219.73,13,Marisupply Pte Ltd
+BW-55745,Cylinder liner (Supramax),Supramax bulk carrier,13046.91,17,Oceanparts BV
+BW-47353,Piston ring set (Feeder),Feeder container ship,889.30,33,Harbor Spares GmbH
+BW-97538,Turbocharger cartridge (Post-Panamax),Post-Panamax container ship,19622.35,14,Marisupply Pte Ltd
+BW-27601,Exhaust valve spindle (Panamax),Panamax bulk carrier,2434.72,8,Marisupply Pte Ltd
+BW-45697,Fuel pump plunger (Supramax),Supramax bulk carrier,1522.63,16,Oceanparts BV
+BW-36685,Seawater pump impeller (Feeder),Feeder container ship,696.87,30,Harbor Spares GmbH
+BW-42914,Purifier bowl seal kit (Post-Panamax),Post-Panamax container ship,445.92,8,Nordic Marine Components
+BW-93136,Air compressor valve set (Panamax),Panamax bulk carrier,575.32,13,Marisupply Pte Ltd
+BW-10464,Boiler burner nozzle (Supramax),Supramax bulk carrier,326.76,9,Marisupply Pte Ltd
+BW-31178,Steering gear seal kit (Feeder),Feeder container ship,1067.11,41,Harbor Spares GmbH
+BW-24663,Ballast pump mechanical seal (Post-Panamax),Post-Panamax container ship,406.43,9,Marisupply Pte Ltd
+BW-58393,Generator AVR card (Panamax),Panamax bulk carrier,1557.26,9,Marisupply Pte Ltd
+BW-26704,Cargo crane hydraulic hose (Supramax),Supramax bulk carrier,100.46,18,Nordic Marine Components
+BW-56898,Hatch cover rubber packing (Feeder),Feeder container ship,65.21,12,Marisupply Pte Ltd
+BW-56357,Lube oil filter element (Post-Panamax),Post-Panamax container ship,116.91,18,Marisupply Pte Ltd
+BW-41029,Main bearing shell (Panamax),Panamax bulk carrier,3488.59,35,Oceanparts BV
+BW-64040,Governor actuator (Supramax),Supramax bulk carrier,2599.15,33,Oceanparts BV
+BW-63964,Main engine fuel injector (Post-Panamax),Post-Panamax container ship,2103.35,29,Harbor Spares GmbH
+BW-30866,Cylinder liner (Panamax),Panamax bulk carrier,12299.00,20,Harbor Spares GmbH
+BW-15075,Piston ring set (Supramax),Supramax bulk carrier,1730.31,14,Nordic Marine Components
+BW-70332,Turbocharger cartridge (Feeder),Feeder container ship,13545.56,35,Oceanparts BV
+BW-39219,Exhaust valve spindle (Post-Panamax),Post-Panamax container ship,1856.79,16,Oceanparts BV
+BW-53025,Fuel pump plunger (Panamax),Panamax bulk carrier,1517.90,9,Nordic Marine Components
+BW-56025,Seawater pump impeller (Supramax),Supramax bulk carrier,666.96,39,Harbor Spares GmbH
+BW-13617,Purifier bowl seal kit (Feeder),Feeder container ship,161.52,30,Harbor Spares GmbH
+BW-86099,Air compressor valve set (Post-Panamax),Post-Panamax container ship,925.65,18,Oceanparts BV
+BW-24208,Boiler burner nozzle (Panamax),Panamax bulk carrier,442.49,16,Marisupply Pte Ltd
+BW-67199,Steering gear seal kit (Supramax),Supramax bulk carrier,945.59,21,Harbor Spares GmbH
+BW-85574,Ballast pump mechanical seal (Feeder),Feeder container ship,492.56,8,Nordic Marine Components
+BW-10221,Generator AVR card (Post-Panamax),Post-Panamax container ship,1475.90,24,Nordic Marine Components
+BW-57739,Cargo crane hydraulic hose (Panamax),Panamax bulk carrier,197.82,31,Oceanparts BV
+BW-91678,Hatch cover rubber packing (Supramax),Supramax bulk carrier,77.67,21,Harbor Spares GmbH
+BW-76469,Lube oil filter element (Feeder),Feeder container ship,67.47,40,Harbor Spares GmbH
+BW-62743,Main bearing shell (Post-Panamax),Post-Panamax container ship,3103.58,22,Harbor Spares GmbH
+BW-65108,Governor actuator (Panamax),Panamax bulk carrier,5159.72,22,Oceanparts BV
+BW-90676,Main engine fuel injector (Feeder),Feeder container ship,1753.66,22,Oceanparts BV
+BW-49829,Cylinder liner (Post-Panamax),Post-Panamax container ship,8295.31,18,Marisupply Pte Ltd
+BW-70946,Piston ring set (Panamax),Panamax bulk carrier,1230.14,27,Harbor Spares GmbH
+BW-32241,Turbocharger cartridge (Supramax),Supramax bulk carrier,17565.06,16,Nordic Marine Components
+BW-22240,Exhaust valve spindle (Feeder),Feeder container ship,3764.22,29,Harbor Spares GmbH
+BW-39444,Fuel pump plunger (Post-Panamax),Post-Panamax container ship,2309.84,23,Harbor Spares GmbH
+BW-16057,Seawater pump impeller (Panamax),Panamax bulk carrier,409.15,20,Marisupply Pte Ltd
+BW-69692,Purifier bowl seal kit (Supramax),Supramax bulk carrier,269.20,11,Marisupply Pte Ltd
+BW-74799,Air compressor valve set (Feeder),Feeder container ship,559.77,11,Nordic Marine Components
+BW-23970,Boiler burner nozzle (Post-Panamax),Post-Panamax container ship,522.50,12,Marisupply Pte Ltd
+BW-77889,Steering gear seal kit (Panamax),Panamax bulk carrier,818.09,27,Oceanparts BV
+BW-25906,Ballast pump mechanical seal (Supramax),Supramax bulk carrier,692.35,35,Oceanparts BV
+BW-97500,Generator AVR card (Feeder),Feeder container ship,1490.47,24,Nordic Marine Components
+BW-68008,Cargo crane hydraulic hose (Post-Panamax),Post-Panamax container ship,243.16,41,Harbor Spares GmbH
+BW-30861,Hatch cover rubber packing (Panamax),Panamax bulk carrier,129.24,22,Nordic Marine Components
+BW-43972,Lube oil filter element (Supramax),Supramax bulk carrier,113.94,27,Nordic Marine Components
+BW-78327,Main bearing shell (Feeder),Feeder container ship,2614.57,29,Harbor Spares GmbH
+BW-67654,Governor actuator (Post-Panamax),Post-Panamax container ship,2809.93,32,Harbor Spares GmbH
+BW-45614,Main engine fuel injector (Supramax),Supramax bulk carrier,1403.77,27,Oceanparts BV
+BW-28136,Cylinder liner (Feeder),Feeder container ship,7206.65,17,Marisupply Pte Ltd
+BW-38043,Piston ring set (Post-Panamax),Post-Panamax container ship,777.07,23,Oceanparts BV
+BW-81121,Turbocharger cartridge (Panamax),Panamax bulk carrier,15057.02,17,Harbor Spares GmbH
+BW-65069,Exhaust valve spindle (Supramax),Supramax bulk carrier,2734.74,34,Oceanparts BV
+BW-85456,Fuel pump plunger (Feeder),Feeder container ship,1670.57,5,Marisupply Pte Ltd
+BW-49139,Seawater pump impeller (Post-Panamax),Post-Panamax container ship,739.76,40,Harbor Spares GmbH
+BW-73993,Purifier bowl seal kit (Panamax),Panamax bulk carrier,198.99,23,Oceanparts BV
+BW-13804,Air compressor valve set (Supramax),Supramax bulk carrier,552.76,28,Nordic Marine Components
+BW-31632,Boiler burner nozzle (Feeder),Feeder container ship,549.82,11,Nordic Marine Components
+BW-61645,Steering gear seal kit (Post-Panamax),Post-Panamax container ship,932.70,5,Marisupply Pte Ltd
+BW-94246,Ballast pump mechanical seal (Panamax),Panamax bulk carrier,671.46,19,Marisupply Pte Ltd
+BW-16590,Generator AVR card (Supramax),Supramax bulk carrier,1138.20,20,Oceanparts BV
+BW-69598,Cargo crane hydraulic hose (Feeder),Feeder container ship,171.71,34,Oceanparts BV
+BW-46471,Hatch cover rubber packing (Post-Panamax),Post-Panamax container ship,130.24,20,Nordic Marine Components
+BW-20735,Lube oil filter element (Panamax),Panamax bulk carrier,84.38,17,Harbor Spares GmbH
+BW-39389,Main bearing shell (Supramax),Supramax bulk carrier,2995.33,16,Harbor Spares GmbH
+BW-42411,Governor actuator (Feeder),Feeder container ship,3297.44,5,Marisupply Pte Ltd
+BW-41266,Main engine fuel injector (Panamax),Panamax bulk carrier,1089.33,31,Oceanparts BV
+BW-83920,Cylinder liner (Supramax),Supramax bulk carrier,13582.06,19,Marisupply Pte Ltd
+BW-58351,Piston ring set (Feeder),Feeder container ship,901.35,21,Harbor Spares GmbH
+BW-50768,Turbocharger cartridge (Post-Panamax),Post-Panamax container ship,10405.28,10,Oceanparts BV
+BW-85470,Exhaust valve spindle (Panamax),Panamax bulk carrier,3425.63,38,Harbor Spares GmbH
+BW-35995,Fuel pump plunger (Supramax),Supramax bulk carrier,1213.99,27,Nordic Marine Components

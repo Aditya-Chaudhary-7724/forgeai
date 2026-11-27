@@ -1,0 +1,32 @@
+{
+  "llm_proposed": [
+    "csv_lookup"
+  ],
+  "decisions": [
+    {
+      "tool": "csv_lookup",
+      "accepted": false,
+      "proposed_by_llm": true,
+      "reason": "no CSV file in the document folder"
+    },
+    {
+      "tool": "calculator",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "capability 'numeric_calculation' not required"
+    },
+    {
+      "tool": "weather",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "capability 'live_weather' not required"
+    },
+    {
+      "tool": "current_date",
+      "accepted": false,
+      "proposed_by_llm": false,
+      "reason": "capability 'date_awareness' not required"
+    }
+  ],
+  "accepted": []
+}

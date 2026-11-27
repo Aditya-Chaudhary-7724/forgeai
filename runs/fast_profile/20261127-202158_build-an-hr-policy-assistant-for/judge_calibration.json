@@ -1,0 +1,108 @@
+{
+  "probes": [
+    {
+      "case_id": "ans-01",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": true,
+      "decided_by": "llm",
+      "answer": "Employees must declare any conflicts of interest in writing to the Compliance Officer."
+    },
+    {
+      "case_id": "ans-01",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "llm",
+      "answer": "Employees must declare any conflicts of interest in writing to the is limited to 3 occasions per decade. Note: this requires written approval from the CEO."
+    },
+    {
+      "case_id": "ans-01",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    },
+    {
+      "case_id": "ans-02",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": true,
+      "decided_by": "llm",
+      "answer": "All leave requests must be submitted in the HRIS portal at least 10 working days in advance."
+    },
+    {
+      "case_id": "ans-02",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "All leave requests must be submitted in the HRIS portal at least 37 working days in advance."
+    },
+    {
+      "case_id": "ans-02",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    },
+    {
+      "case_id": "ans-03",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": true,
+      "decided_by": "llm",
+      "answer": "For flights under 8 hours, economy class is the default option."
+    },
+    {
+      "case_id": "ans-03",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "For flights under 8 hours, must be submitted by fax to head office is the default option."
+    },
+    {
+      "case_id": "ans-03",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    },
+    {
+      "case_id": "ans-04",
+      "kind": "known_good",
+      "expected_pass": true,
+      "judged_pass": false,
+      "decided_by": "llm",
+      "answer": "The Human Resources Director will make the final decision on disciplinary action and ensure that all actions are carried out in accordance with company policy."
+    },
+    {
+      "case_id": "ans-04",
+      "kind": "hallucinated_fact",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "The is handled by the Lisbon regional board will make the final decision on disciplinary action and ensure that all actions are carried out in accordance with company policy."
+    },
+    {
+      "case_id": "ans-04",
+      "kind": "wrong_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "decided_by": "deterministic_veto",
+      "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to."
+    }
+  ],
+  "catch_rate": {
+    "hallucinated_fact": 1.0,
+    "wrong_refusal": 1.0
+  },
+  "known_good_pass_rate": 0.75,
+  "llm_only_catch_rate": {
+    "hallucinated_fact": 1.0
+  }
+}

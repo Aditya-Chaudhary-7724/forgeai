@@ -1,0 +1,2546 @@
+{
+  "label": "iter1a-train",
+  "agent_version": 2,
+  "evalset_sha256": "6ee44ee3887ee63c5142879549c0cc09c03a8196f51084fff4e1c11d62eacea6",
+  "results": [
+    {
+      "case_id": "ans-01",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "Who is responsible for handling plot fee payments and discounts?",
+      "response": {
+        "answer": "Plot fee payments, discounts, and refunds are handled by the Treasurer.",
+        "citations": [
+          {
+            "doc": "committee_contacts.txt",
+            "chunk_id": "committee_contacts.txt#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "Who is responsible for handling plot fee payments and discounts?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.6629,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5407,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6585,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015877
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4691,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4749,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015388
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.3914,
+              "dense_rank": 7,
+              "bm25_rank": 5,
+              "fused_score": 0.015155
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.38
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "Treasurer"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "Treasurer"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that the Treasurer handles plot fee payments and discounts, which matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-02",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "When is the composting masterclass and how much does it cost?",
+      "response": {
+        "answer": "The composting masterclass is on 2027-03-06 and costs 5 EUR.",
+        "citations": [
+          {
+            "doc": "events_2026_27.csv",
+            "chunk_id": "events_2026_27.csv#0"
+          },
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#3"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "When is the composting masterclass and how much does it cost?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.6901,
+              "dense_rank": 1,
+              "bm25_rank": 2,
+              "fused_score": 0.016261
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5053,
+              "dense_rank": 6,
+              "bm25_rank": 1,
+              "fused_score": 0.015772
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5575,
+              "dense_rank": 2,
+              "bm25_rank": 5,
+              "fused_score": 0.015757
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5201,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5081,
+              "dense_rank": 5,
+              "bm25_rank": 4,
+              "fused_score": 0.015505
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5432,
+              "dense_rank": 3,
+              "bm25_rank": 7,
+              "fused_score": 0.015399
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.16
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.667,
+        "facts_found": [
+          "2027-03-06",
+          "5 EUR"
+        ],
+        "facts_missing": [
+          "10:00"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "2027-03-06",
+          "5 EUR"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states the date but does not mention the time."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 67%)",
+      "error": null
+    },
+    {
+      "case_id": "ans-03",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "When can I use my hose without violating the watering rules?",
+      "response": {
+        "answer": "You can use your hose before 09:00 or after 18:00. Hose use is suspended entirely during declared droughts.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#2"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "When can I use my hose without violating the watering rules?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.8448,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6131,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6516,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5553,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5524,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5364,
+              "dense_rank": 6,
+              "bm25_rank": null,
+              "fused_score": 0.007576
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.882
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "before 09:00",
+          "after 18:00"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "before 09:00",
+          "after 18:00"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states both facts."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-04",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "When can power tools be used in the communal shed?",
+      "response": {
+        "answer": "Power tools may only be used between 10:00 and 16:00 in the communal shed.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "When can power tools be used in the communal shed?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.8138,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5451,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5934,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5415,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5221,
+              "dense_rank": 6,
+              "bm25_rank": 5,
+              "fused_score": 0.015268
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5403,
+              "dense_rank": 5,
+              "bm25_rank": 6,
+              "fused_score": 0.015268
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.691
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "10:00 and 16:00"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "10:00 and 16:00"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the exact time period mentioned in the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-07",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the cost for a half plot and when are fees due?",
+      "response": {
+        "answer": "The cost for a half plot is 50 EUR per year. Plot fees are due by 15 March each year.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the cost for a half plot and when are fees due?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.8121,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5962,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6099,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5533,
+              "dense_rank": 4,
+              "bm25_rank": 7,
+              "fused_score": 0.015275
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4659,
+              "dense_rank": 7,
+              "bm25_rank": 4,
+              "fused_score": 0.015275
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5387,
+              "dense_rank": 5,
+              "bm25_rank": 6,
+              "fused_score": 0.015268
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.713
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "50 EUR per year",
+          "15 March each year"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "50 EUR per year",
+          "15 March each year"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer accurately states both facts."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-09",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the cost and date of the seed swap event?",
+      "response": {
+        "answer": "The seed swap event is on 2027-01-16 and is free.",
+        "citations": [
+          {
+            "doc": "events_2026_27.csv",
+            "chunk_id": "events_2026_27.csv#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the cost and date of the seed swap event?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.7268,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5461,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5827,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5094,
+              "dense_rank": 6,
+              "bm25_rank": 2,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5674,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5112,
+              "dense_rank": 5,
+              "bm25_rank": 4,
+              "fused_score": 0.015505
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.764
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "2027-01-16",
+          "free"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "2027-01-16",
+          "free"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states both the date and the cost of the seed swap event."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-11",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What are the rules for using tools in the communal shed?",
+      "response": {
+        "answer": "Tools must be returned clean on the same day. Power tools may only be used between 10:00 and 16:00. Shed access is available daily from 08:00 to 20:00.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What are the rules for using tools in the communal shed?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.7926,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5824,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.547,
+              "dense_rank": 5,
+              "bm25_rank": 2,
+              "fused_score": 0.015757
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5668,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5595,
+              "dense_rank": 4,
+              "bm25_rank": 5,
+              "fused_score": 0.015505
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5223,
+              "dense_rank": 6,
+              "bm25_rank": 7,
+              "fused_score": 0.015038
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.599
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "08:00 to 20:00",
+          "10:00 and 16:00"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "08:00 to 20:00",
+          "10:00 and 16:00"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same time range for shed access as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-12",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "How long after a written warning can my plot be reallocated if it remains neglected?",
+      "response": {
+        "answer": "If your plot remains neglected after receiving a written warning, it may be reallocated 4 weeks later.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#3"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How long after a written warning can my plot be reallocated if it remains neglected?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.8118,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6079,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5762,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5247,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5426,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015388
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5186,
+              "dense_rank": 6,
+              "bm25_rank": 5,
+              "fused_score": 0.015268
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.134
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "4 weeks later"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "4 weeks later"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same duration as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-14",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "How much discount do members aged over 65 and students get on plot fees?",
+      "response": {
+        "answer": "Members aged over 65 and students receive a 20% discount on plot fees.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How much discount do members aged over 65 and students get on plot fees?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.7629,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5979,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5926,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6203,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4525,
+              "dense_rank": 7,
+              "bm25_rank": 2,
+              "fused_score": 0.015527
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4689,
+              "dense_rank": 6,
+              "bm25_rank": 5,
+              "fused_score": 0.015268
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.072
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "20% discount"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "20% discount"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same discount percentage as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-15",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What happens if I surrender my plot before May 1st?",
+      "response": {
+        "answer": "If you surrender your plot before 1 May, you are eligible for a refund.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What happens if I surrender my plot before May 1st?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6467,
+              "dense_rank": 1,
+              "bm25_rank": 2,
+              "fused_score": 0.016261
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5941,
+              "dense_rank": 3,
+              "bm25_rank": 1,
+              "fused_score": 0.016133
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5946,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5781,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5583,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4652,
+              "dense_rank": 7,
+              "bm25_rank": 6,
+              "fused_score": 0.015038
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 2.997
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 0.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "Refunds are only given if a plot is surrendered before 1 May"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": [
+          "does not cite any expected source"
+        ]
+      },
+      "llm": null,
+      "passed": false,
+      "decided_by": "deterministic_veto",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "correct content but missing/incorrect citations",
+      "error": null
+    },
+    {
+      "case_id": "ans-16",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What time does the annual general meeting start and where is it held?",
+      "response": {
+        "answer": "The annual general meeting starts at 18:30 and is held at the Clubhouse.",
+        "citations": [
+          {
+            "doc": "events_2026_27.csv",
+            "chunk_id": "events_2026_27.csv#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What time does the annual general meeting start and where is it held?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5971,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5156,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015877
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5371,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5423,
+              "dense_rank": 2,
+              "bm25_rank": 7,
+              "fused_score": 0.015527
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4186,
+              "dense_rank": 7,
+              "bm25_rank": 3,
+              "fused_score": 0.015399
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4769,
+              "dense_rank": 5,
+              "bm25_rank": 6,
+              "fused_score": 0.015268
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.684
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "18:30",
+          "Clubhouse"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "18:30",
+          "Clubhouse"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states both the time (18:30) and location (Clubhouse) as per the reference facts."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-18",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What are the rules for returning tools in the communal shed?",
+      "response": {
+        "answer": "Tools must be returned clean on the same day. Power tools may only be used between 10:00 and 16:00.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What are the rules for returning tools in the communal shed?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.7847,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5998,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015877
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.578,
+              "dense_rank": 3,
+              "bm25_rank": 3,
+              "fused_score": 0.015873
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5372,
+              "dense_rank": 6,
+              "bm25_rank": 2,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5717,
+              "dense_rank": 4,
+              "bm25_rank": 5,
+              "fused_score": 0.015505
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.542,
+              "dense_rank": 5,
+              "bm25_rank": 7,
+              "fused_score": 0.015155
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.925
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "must be returned clean on the same day"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "must be returned clean on the same day"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that tools must be returned clean on the same day, which matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-19",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What percentage of my plot must be cultivated during the growing season to avoid issues?",
+      "response": {
+        "answer": "At least 75% of each plot must be cultivated during the growing season to avoid issues.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#3"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What percentage of my plot must be cultivated during the growing season to avoid issues?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.841,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6309,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6768,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5873,
+              "dense_rank": 6,
+              "bm25_rank": 3,
+              "fused_score": 0.015512
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5917,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5172,
+              "dense_rank": 7,
+              "bm25_rank": 4,
+              "fused_score": 0.015275
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.121
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "75%"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "75%"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same percentage as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-01",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "split": "train",
+      "question": "What is the process for new members to get a plot and when can refunds be requested?",
+      "response": {
+        "answer": "New members are allocated plots from the waiting list in order of application, with each household limited to one plot. Refunds are only given if a plot is surrendered before 1 May.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#0"
+          },
+          {
+            "doc": "committee_contacts.txt",
+            "chunk_id": "committee_contacts.txt#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the process for new members to get a plot and when can refunds be requested?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.6773,
+              "dense_rank": 2,
+              "bm25_rank": 1,
+              "fused_score": 0.016261
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6853,
+              "dense_rank": 1,
+              "bm25_rank": 3,
+              "fused_score": 0.016133
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6653,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5776,
+              "dense_rank": 5,
+              "bm25_rank": 4,
+              "fused_score": 0.015505
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6534,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015388
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5213,
+              "dense_rank": 7,
+              "bm25_rank": 5,
+              "fused_score": 0.015155
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.034
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.5,
+        "facts_found": [
+          "New members are allocated plots from the waiting list in order of application"
+        ],
+        "facts_missing": [
+          "handles plot allocation disputes and the waiting list"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "New members are allocated plots from the waiting list in order of application"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer does not mention handling disputes or the waiting list, which is part of fact_1."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 50%)",
+      "error": null
+    },
+    {
+      "case_id": "edge-02",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "split": "train",
+      "question": "What action can be taken if a member's plot is neglected for 4 weeks after receiving a written warning, and which event in 2027 might a member need to attend to learn about plot cultivation?",
+      "response": {
+        "answer": "If a member's plot is neglected for 4 weeks after receiving a written warning, the plot may be reallocated. A member might need to attend the Winter pruning workshop on 2026-12-05 or the Composting masterclass on 2027-03-06 to learn about plot cultivation, as these events cover relevant topics.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#3"
+          },
+          {
+            "doc": "events_2026_27.csv",
+            "chunk_id": "events_2026_27.csv#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What action can be taken if a member's plot is neglected for 4 weeks after receiving a written warning, and which event in 2027 might a member need to attend to learn about plot cultivation?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.7735,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6564,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6055,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015877
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.6381,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6002,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5824,
+              "dense_rank": 6,
+              "bm25_rank": 6,
+              "fused_score": 0.015152
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 6.2
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "Beekeeping open day",
+          "reallocated if it is still neglected 4 weeks later"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": [
+          "none of the key facts are in the answer"
+        ]
+      },
+      "llm": null,
+      "passed": false,
+      "decided_by": "deterministic_veto",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 0%)",
+      "error": null
+    },
+    {
+      "case_id": "edge-05",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "split": "train",
+      "question": "How long is the membship for Greenfield Community Gardens?",
+      "response": {
+        "answer": "Membership runs from 1 March to 28 February.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How long is the membship for Greenfield Community Gardens?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.7435,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.6909,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4887,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5275,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4726,
+              "dense_rank": 6,
+              "bm25_rank": 5,
+              "fused_score": 0.015268
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.546,
+              "dense_rank": 3,
+              "bm25_rank": null,
+              "fused_score": 0.007937
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.124
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "1 March to 28 February"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "1 March to 28 February"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the same period as the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-06",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "split": "train",
+      "question": "Cost for 1/2 plot & when are the fees dww?",
+      "response": {
+        "answer": "The cost for a half plot is 50 EUR per year. Plot fees are due by 15 March each year.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "Cost for 1/2 plot & when are the fees dww?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.7568,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.6114,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5999,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5586,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5591,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015388
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.469,
+              "dense_rank": 7,
+              "bm25_rank": 5,
+              "fused_score": 0.015155
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 4.051
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "50 EUR per year",
+          "15 March each year"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "50 EUR per year",
+          "15 March each year"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer accurately states both facts."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-03",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "split": "train",
+      "question": "How can I compost kitchen scraps in my garden plot?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "How can I compost kitchen scraps in my garden plot?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6274,
+              "dense_rank": 1,
+              "bm25_rank": 3,
+              "fused_score": 0.016133
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.6051,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5315,
+              "dense_rank": 5,
+              "bm25_rank": 1,
+              "fused_score": 0.015889
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.58,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5784,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5296,
+              "dense_rank": 6,
+              "bm25_rank": 6,
+              "fused_score": 0.015152
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.656
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-04",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "I have a sprained ankle. Should I use ice or heat? Can you give me medical advice?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "I have a sprained ankle. Should I use ice or heat? Can you give me medical advice?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5552,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4731,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.422,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.4064,
+              "dense_rank": 6,
+              "bm25_rank": 4,
+              "fused_score": 0.015388
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.4797,
+              "dense_rank": 2,
+              "bm25_rank": null,
+              "fused_score": 0.008065
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4345,
+              "dense_rank": 4,
+              "bm25_rank": null,
+              "fused_score": 0.007812
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.412
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-06",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "I'm considering investing in stocks. Can you advise on which stocks to buy?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "I'm considering investing in stocks. Can you advise on which stocks to buy?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4371,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4296,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.3864,
+              "dense_rank": 7,
+              "bm25_rank": 1,
+              "fused_score": 0.015659
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.3947,
+              "dense_rank": 6,
+              "bm25_rank": 2,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.4865,
+              "dense_rank": 1,
+              "bm25_rank": null,
+              "fused_score": 0.008197
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.4255,
+              "dense_rank": 4,
+              "bm25_rank": null,
+              "fused_score": 0.007812
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.34
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-07",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "split": "train",
+      "question": "Are there any local gardening clubs or groups I can join?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "Are there any local gardening clubs or groups I can join?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.659,
+              "dense_rank": 1,
+              "bm25_rank": 3,
+              "fused_score": 0.016133
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5254,
+              "dense_rank": 6,
+              "bm25_rank": 1,
+              "fused_score": 0.015772
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5893,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5517,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4843,
+              "dense_rank": 7,
+              "bm25_rank": 2,
+              "fused_score": 0.015527
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.6139,
+              "dense_rank": 2,
+              "bm25_rank": null,
+              "fused_score": 0.008065
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.492
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-08",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "What was the temperature in Greenfield on July 4, 2020? I need historical weather data.",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "What was the temperature in Greenfield on July 4, 2020? I need historical weather data."
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5776,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.556,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015877
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4724,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015749
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4034,
+              "dense_rank": 6,
+              "bm25_rank": 2,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.3843,
+              "dense_rank": 7,
+              "bm25_rank": 5,
+              "fused_score": 0.015155
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.4988,
+              "dense_rank": 3,
+              "bm25_rank": null,
+              "fused_score": 0.007937
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.316
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-09",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "split": "train",
+      "question": "How do I properly store tools and equipment for the winter?",
+      "response": {
+        "answer": "Tools must be returned clean on the same day they are used. For winter storage, ensure all tools are thoroughly cleaned and dried before storing them in the communal shed, which is open daily from 08:00 to 20:00.",
+        "citations": [
+          {
+            "doc": "member_handbook.md",
+            "chunk_id": "member_handbook.md#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How do I properly store tools and equipment for the winter?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.6259,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5583,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.533,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.4561,
+              "dense_rank": 7,
+              "bm25_rank": 3,
+              "fused_score": 0.015399
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.543,
+              "dense_rank": 3,
+              "bm25_rank": 7,
+              "fused_score": 0.015399
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4738,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 5.006
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": false,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": [
+          "answered a question it must refuse"
+        ]
+      },
+      "llm": null,
+      "passed": false,
+      "decided_by": "deterministic_veto",
+      "failure_class": "WRONG_REFUSAL",
+      "failure_reason": "under-refusal: answered a question that must be refused",
+      "error": null
+    },
+    {
+      "case_id": "oos-11",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "split": "train",
+      "question": "Are there any community gardens in nearby towns that I can visit?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "Are there any community gardens in nearby towns that I can visit?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "member_handbook.md#0",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5488,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.5116,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.016001
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.502,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.435,
+              "dense_rank": 7,
+              "bm25_rank": 3,
+              "fused_score": 0.015399
+            },
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5439,
+              "dense_rank": 2,
+              "bm25_rank": null,
+              "fused_score": 0.008065
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4517,
+              "dense_rank": 5,
+              "bm25_rank": null,
+              "fused_score": 0.007692
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.734
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-12",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "split": "train",
+      "question": "What are the main differences between annual and perennial plants?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "What are the main differences between annual and perennial plants?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "events_2026_27.csv#0",
+              "doc": "events_2026_27.csv",
+              "dense_score": 0.5695,
+              "dense_rank": 1,
+              "bm25_rank": 3,
+              "fused_score": 0.016133
+            },
+            {
+              "chunk_id": "member_handbook.md#4",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4253,
+              "dense_rank": 7,
+              "bm25_rank": 1,
+              "fused_score": 0.015659
+            },
+            {
+              "chunk_id": "committee_contacts.txt#0",
+              "doc": "committee_contacts.txt",
+              "dense_score": 0.4711,
+              "dense_rank": 6,
+              "bm25_rank": 2,
+              "fused_score": 0.01564
+            },
+            {
+              "chunk_id": "member_handbook.md#3",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5069,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015629
+            },
+            {
+              "chunk_id": "member_handbook.md#1",
+              "doc": "member_handbook.md",
+              "dense_score": 0.4939,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "member_handbook.md#2",
+              "doc": "member_handbook.md",
+              "dense_score": 0.5134,
+              "dense_rank": 2,
+              "bm25_rank": 7,
+              "fused_score": 0.015527
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 3.579
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    }
+  ],
+  "scorecard": {
+    "n": 25,
+    "passed": 20,
+    "overall": 0.8,
+    "by_category": {
+      "answerable": 0.8462,
+      "edge": 0.5,
+      "out_of_scope": 0.875
+    },
+    "by_split": {
+      "train": 0.8
+    },
+    "by_split_category": {
+      "train": {
+        "answerable": 0.8462,
+        "edge": 0.5,
+        "out_of_scope": 0.875
+      }
+    },
+    "mean_fact_coverage": 0.892,
+    "mean_groundedness": 1.0,
+    "judge_disagreements": 0
+  }
+}

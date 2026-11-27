@@ -220,3 +220,75 @@ hit, with how it was fixed, so a human reviewer can verify each one.
   and 21 artifacts. It produced *exactly* the committed run's scores (82.6% overall, 76.5% train, 100% held-out),
   the same tool (`weather`) and the same flagged gap (soil test results). At temperature 0 with a fixed seed the
   pipeline was reproducible on this machine.
+
+## Phase 8: hardening
+
+### Bug 21: the optimizer reverted every patch. Root cause, with evidence
+- **Were patches applied?** Yes. `tests/test_patch_effect.py` proves that a prompt patch appears in the system
+  message the LLM receives, a retrieval patch changes what is retrieved and rebuilds the index on re-chunking, and
+  the pre-router and ungrounded-sentence stripping change the response.
+- **Did behaviour change?** Mostly not. Comparing `eval_results_baseline.json` with `eval_results_iter1.json` in the
+  three committed demo runs:
+  - HR (`prompt.answer_when_in_context` + min_score 0.30→0.25): **0/24 answers changed**.
+  - Spares (`prompt.completeness_rule`): 3/24 changed, no pass/fail flips.
+  - Garden (`prompt.completeness_rule`): 7/23 changed, one case broken.
+  - Replaying HR's targeted cases with and without the patch on qwen2.5:7b gave byte-identical answers and
+    identical retrieval. At temperature 0, one extra line in a long system prompt does not move a 7B model.
+- **A second cause:** several targeted cases were bad eval cases. For example, an "ambiguous" rephrasing came out as
+  "Doc say what for Bluewave's office crew?", which no patch should be expected to fix. This is addressed by the
+  rephrasing validation below.
+- **Fix:**
+  - Mechanical patches come first, by failure class:
+    - the tool pre-router (deterministic csv_lookup when the question names an id from a CSV id column);
+    - post-hoc stripping of ungrounded sentences;
+    - min_score up for under-refusal (no context gives a deterministic refusal);
+    - few-shot examples drawn from passing train answers;
+    - the existing retrieval knobs.
+  - Prompt rules are now the last resort.
+  - Each iteration evaluates up to 2 candidates for different failure classes on train and keeps the better
+    one only on a real gain.
+  - Every candidate is recorded with "targeted answers changed / fixed / broke" and a plain-language reason in
+    `iteration_log.json` and the report.
+- **Real-model check of the pre-router (spares tool cases):** edge-02 changed from a refusal to the correct answer
+  "9". The other two cases stayed correct and now call csv_lookup first.
+
+### Change: larger eval sets plus confidence intervals
+- The default is now 38 cases, split per category with a ceiling (27%), which gives ≥10 held-out cases.
+- Every score in report.md carries a 95% Wilson interval and its n, followed by a noise note.
+
+### Change: edge-case validity
+- An ambiguous rephrasing must have embedding similarity ≥ 0.8 to the original *and* still retrieve the original
+  evidence chunk in the top 8, otherwise it is dropped as "meaning drift".
+- In a multi-doc case, each document's facts must appear in that document's full text, and the question must be
+  similar to both passages.
+
+### Audit: why the garden agent gets `weather`
+- The brief says: "Members often check whether it is a good day for watering, so it should be able to tell them
+  the current weather at the gardens in Leeds." That is an explicit live-weather requirement, so the attachment is
+  correct and no change to capability extraction was needed.
+- A parametrised test with 3 extra synthetic briefs (museum FAQ → none; coursework deadlines "relative to
+  today" → current_date; canteen price list "work out the total" → csv_lookup + calculator) plus the garden
+  sentence asserts the exact tool sets. The LLM in this test is worst-case: it claims every capability and
+  proposes every tool.
+
+### Observation O2: wall-clock timings and an idle-sleep stall
+- The first final spares build took 8,385 s. `build.log` showed one candidate evaluation taking 150 s and later
+  ones taking 900–1,500 s, with the process at 0% CPU and Ollama idle. **Cause:** the Mac idle-slept during the
+  unattended run (`pmset`: `sleep 1`). It was not a code problem; for example, the embedding cache was only 517
+  entries.
+- **Fix:** timing runs execute under `caffeinate -dimsu`. A clean re-run of spares took 3,792 s (63 min) and
+  reproduced the committed scores **exactly** (87.9% overall, 91.3% train, 80% held-out). The README advises
+  `caffeinate` for long runs.
+- **Measured (7B unless noted):**
+  - full builds: spares 63 min (3 iterations × 2 candidates), HR 10 min, garden 18 min;
+  - `--fast --model qwen2.5:7b`: 5.4–6.9 min, with correct tools and gaps on all three demos;
+  - `--fast` (3B): 3.6–4.1 min, but spares missed its gap, garden added a false gap and scored 35%.
+- **Recommendation:** the panel uses `--fast --model qwen2.5:7b`.
+
+### Phase 8 final results (cold, on final code)
+- **Spares:** 78.8% → 87.9%. Kept: `tool.pre_route` (+0.044 train), `refusal.examples` (+0.043). Held-out
+  70% → 80% (n=10).
+- **HR:** 86.5%, no patch kept. The few-shot candidate produced no train gain.
+- **Garden:** 81.1% → 83.8%. Kept: `prompt.few_shot` (+0.04), `refusal.examples` (+0.04). Held-out **fell** from
+  91.7% to 83.3% (n=12), as reported.
+- All changes are within the 95% Wilson intervals.

@@ -1,0 +1,79 @@
+{
+  "docs_dir": "runs/fast_profile/20261127-201751_we-need-a-procurement-assistant/docs",
+  "docs": [
+    {
+      "file": "spares_catalogue.csv",
+      "doc_type": "csv",
+      "size_bytes": 14395,
+      "n_pages": 0,
+      "n_words": 3594,
+      "n_rows": 150,
+      "headings": [],
+      "columns": [
+        "part_no",
+        "description",
+        "vessel_class",
+        "unit_price",
+        "lead_time_days",
+        "supplier"
+      ],
+      "numeric_columns": [
+        "unit_price",
+        "lead_time_days"
+      ],
+      "id_column": "part_no",
+      "summary": "CSV file containing details of spare parts including part number, description, vessel class, unit price, lead time, and supplier for various ship types.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "supplier_terms_harbor_nordic.pdf",
+      "doc_type": "pdf",
+      "size_bytes": 3886,
+      "n_pages": 2,
+      "n_words": 357,
+      "n_rows": 0,
+      "headings": [
+        "Supplier Terms of Trade: Harbor Spares GmbH and",
+        "Nordic Marine Components",
+        "1. Harbor Spares GmbH - Payment Terms",
+        "2. Harbor Spares GmbH - Volume Discount",
+        "3. Harbor Spares GmbH - Delivery",
+        "4. Nordic Marine Components - Payment Terms",
+        "5. Nordic Marine Components - Delivery",
+        "6. Returns Policy (all suppliers)"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "Supplier terms and conditions for Harbor Spares GmbH and Nordic Marine Components including payment terms, volume discounts, delivery options, and returns policy. Details on payment deadlines, discounts, delivery times, and return procedures are provided for both suppliers.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "supplier_terms_marisupply_oceanparts.pdf",
+      "doc_type": "pdf",
+      "size_bytes": 4017,
+      "n_pages": 2,
+      "n_words": 379,
+      "n_rows": 0,
+      "headings": [
+        "Supplier Terms of Trade: Marisupply Pte Ltd and",
+        "Oceanparts BV",
+        "1. Marisupply Pte Ltd - Payment Terms",
+        "2. Marisupply Pte Ltd - Volume Discount",
+        "3. Marisupply Pte Ltd - Delivery",
+        "4. Oceanparts BV - Payment Terms",
+        "5. Oceanparts BV - Volume Discount",
+        "6. Oceanparts BV - Delivery and Warranty"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "Supplier terms and conditions for Marisupply Pte Ltd and Oceanparts BV including payment terms, volume discounts, delivery policies, and warranty details. Net payment terms range from 10 to 45 days, with discounts for larger orders. Delivery is free to Singapore for Marisupply, and to Rotterdam for Oceanparts, with specified lead times and warranties provided by both suppliers.",
+      "summary_source": "llm"
+    }
+  ],
+  "total_words": 4330,
+  "tabular_fraction": 0.83,
+  "kind": "tabular",
+  "skipped_files": []
+}

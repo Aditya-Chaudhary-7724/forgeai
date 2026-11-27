@@ -1,0 +1,77 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Does the assistant need to provide real-time weather updates or can it rely on pre-stored information?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should rely on pre-stored information as it does not mention real-time weather updates."
+    },
+    {
+      "question": "Should the assistant be able to answer questions about soil test results for specific plots, or is it sufficient to provide general information?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should be able to answer questions about soil test results for specific plots, as this is mentioned in the brief."
+    },
+    {
+      "question": "Are there any specific rules or guidelines for contacting committee members, and should the assistant include this information?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should include general guidelines for contacting committee members, as mentioned in the committee_contacts.txt document."
+    },
+    {
+      "question": "Is there a need for the assistant to provide historical weather data or only current weather conditions?",
+      "rationale": "",
+      "information_value": 4,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should provide current weather conditions, as it does not mention historical data."
+    },
+    {
+      "question": "Are there any specific formatting requirements for the answers, such as HTML, plain text, or a specific template?",
+      "rationale": "",
+      "information_value": 3,
+      "answered_by_brief": false,
+      "default_answer": "The assistant should provide answers in plain text, as no specific format is mentioned."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 3): Should the assistant be able to answer questions about plot availability and allocation, or is this information only for committee members?",
+    "skipped (low information value 2): Are there any specific dates or times that the assistant should avoid mentioning in its responses, such as holidays or special events?"
+  ],
+  "clarifications": [
+    {
+      "question": "Does the assistant need to provide real-time weather updates or can it rely on pre-stored information?",
+      "answer": "The assistant should rely on pre-stored information as it does not mention real-time weather updates.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Should the assistant be able to answer questions about soil test results for specific plots, or is it sufficient to provide general information?",
+      "answer": "The assistant should be able to answer questions about soil test results for specific plots, as this is mentioned in the brief.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Are there any specific rules or guidelines for contacting committee members, and should the assistant include this information?",
+      "answer": "The assistant should include general guidelines for contacting committee members, as mentioned in the committee_contacts.txt document.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Is there a need for the assistant to provide historical weather data or only current weather conditions?",
+      "answer": "The assistant should provide current weather conditions, as it does not mention historical data.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Are there any specific formatting requirements for the answers, such as HTML, plain text, or a specific template?",
+      "answer": "The assistant should provide answers in plain text, as no specific format is mentioned.",
+      "source": "default",
+      "information_value": 3
+    }
+  ]
+}

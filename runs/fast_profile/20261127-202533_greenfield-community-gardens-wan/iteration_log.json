@@ -1,0 +1,114 @@
+{
+  "max_iters": 1,
+  "stop_reason": "reached max_iters=1",
+  "iterations": [
+    {
+      "iteration": 1,
+      "failure_counts": {
+        "PROMPT_DEFECT": 6,
+        "WRONG_REFUSAL": 4
+      },
+      "target_class": "PROMPT_DEFECT",
+      "targeted_case_ids": [
+        "ans-01",
+        "ans-02",
+        "ans-06",
+        "ans-07",
+        "ans-08",
+        "ans-11",
+        "edge-02",
+        "oos-01",
+        "oos-05",
+        "oos-06"
+      ],
+      "patch": {
+        "target": "PROMPT_DEFECT",
+        "kind": "prompt.few_shot",
+        "description": "incomplete/uncited answers on 6 case(s): show 2 passing train answers as complete, cited examples",
+        "changes": {
+          "few_shot": [
+            "What are the hours the communal shed is open?",
+            "What is the cost for replacement gate keys?"
+          ]
+        }
+      },
+      "rationale": "PROMPT_DEFECT -> prompt.few_shot: incomplete/uncited answers on 6 case(s): show 2 passing train answers as complete, cited examples. Result: fixed 1/6 targeted (+0 other), broke 0 previously passing train case(s) (train 0.357) | WRONG_REFUSAL -> retrieval.min_score_up: under-refusal on 3 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal). Result: changed 1/4 targeted answer(s) but none of them now passes (train 0.286)",
+      "diff": "--- v1\n+++ v2\n@@ -1,5 +1,5 @@\n id: assistant-provide-answer-20261127-202533\n-version: 1\n+version: 2\n name: Greenfield Community Gardens Assistant\n description: You are the Greenfield Community Gardens assistant for members, designed to provide answers\n   to a wide range of questions in a friendly and informative tone. Your scope includes membership, plot\n@@ -51,7 +51,11 @@\n   examples: []\n tool_policy:\n   pre_route_lookup: false\n-few_shot: []\n+few_shot:\n+- question: What are the hours the communal shed is open?\n+  answer: The communal shed is open daily from 08:00 to 20:00.\n+- question: What is the cost for replacement gate keys?\n+  answer: Replacement gate keys cost 10 EUR.\n knowledge:\n   docs_dir: docs\n   files:\n",
+      "score_before": {
+        "train": 0.2857,
+        "test": 0.5,
+        "overall": 0.35,
+        "by_category": {
+          "answerable": 0.3636,
+          "edge": 0.0,
+          "out_of_scope": 0.4286
+        }
+      },
+      "score_after": {
+        "train": 0.3571,
+        "test": 0.3333,
+        "overall": 0.35,
+        "by_category": {
+          "answerable": 0.3636,
+          "edge": 0.0,
+          "out_of_scope": 0.4286
+        }
+      },
+      "kept": true,
+      "decision_reason": "kept prompt.few_shot: train 0.286 -> 0.357 (+0.071); held-out 0.5 -> 0.3333",
+      "candidates": [
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "prompt.few_shot",
+            "description": "incomplete/uncited answers on 6 case(s): show 2 passing train answers as complete, cited examples",
+            "changes": {
+              "few_shot": [
+                "What are the hours the communal shed is open?",
+                "What is the cost for replacement gate keys?"
+              ]
+            }
+          },
+          "train_score": 0.3571,
+          "targeted_case_ids": [
+            "ans-01",
+            "ans-02",
+            "ans-06",
+            "ans-07",
+            "ans-08",
+            "ans-11"
+          ],
+          "targeted_answers_changed": 2,
+          "fixed_case_ids": [
+            "ans-01"
+          ],
+          "broke_case_ids": [],
+          "explanation": "fixed 1/6 targeted (+0 other), broke 0 previously passing train case(s)",
+          "chosen": true
+        },
+        {
+          "patch": {
+            "target": "WRONG_REFUSAL",
+            "kind": "retrieval.min_score_up",
+            "description": "under-refusal on 3 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)",
+            "changes": {
+              "min_score": 0.4
+            }
+          },
+          "train_score": 0.2857,
+          "targeted_case_ids": [
+            "edge-02",
+            "oos-01",
+            "oos-05",
+            "oos-06"
+          ],
+          "targeted_answers_changed": 1,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "changed 1/4 targeted answer(s) but none of them now passes",
+          "chosen": false
+        }
+      ]
+    }
+  ]
+}

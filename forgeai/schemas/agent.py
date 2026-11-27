@@ -29,6 +29,8 @@ class OutputContract(BaseModel):
         "I'm sorry, I can't help with that. It is outside what I can answer from the provided documents."
     )
     max_length: int = Field(default=180, ge=20, le=2000, description="max answer length in words")
+    strip_ungrounded: bool = Field(default=False, description="post-hoc removal of answer sentences not supported "
+                                                              "by the retrieved context / tool results")
 
 
 class RefusalExample(BaseModel):
@@ -40,6 +42,16 @@ class RefusalPolicy(BaseModel):
     refuse_topics: list[str] = Field(default_factory=list)
     refuse_when_not_in_documents: bool = True
     examples: list[RefusalExample] = Field(default_factory=list)
+
+
+class ToolPolicy(BaseModel):
+    pre_route_lookup: bool = Field(default=False, description="deterministically call csv_lookup first when the "
+                                                              "question names a value from a CSV id column")
+
+
+class FewShotExample(BaseModel):
+    question: str
+    answer: str
 
 
 class Knowledge(BaseModel):
@@ -58,6 +70,8 @@ class AgentDefinition(BaseModel):
     tools: list[str] = Field(default_factory=list)
     output_contract: OutputContract = Field(default_factory=OutputContract)
     refusal_policy: RefusalPolicy = Field(default_factory=RefusalPolicy)
+    tool_policy: ToolPolicy = Field(default_factory=ToolPolicy)
+    few_shot: list[FewShotExample] = Field(default_factory=list)
     knowledge: Knowledge = Field(default_factory=Knowledge)
 
 

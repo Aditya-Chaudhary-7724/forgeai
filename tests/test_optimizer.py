@@ -98,7 +98,9 @@ def test_prompt_patch_rejects_leaky_critic_rule() -> None:
     a = _case()
     failing = [(a, _res(a, facts_in_context=1.0, fact_coverage=0.0, groundedness=1.0))]
     failing[0][1].failure_reason = "facts were retrieved but missed"
-    patch, new = propose_patch("PROMPT_DEFECT", failing, _defn(), [], leaky)
+    # mechanical options first: with no passing examples, bullets format is proposed before any prompt rule
+    assert propose_patch("PROMPT_DEFECT", failing, _defn(), [], leaky)[0].kind == "contract.format"
+    patch, new = propose_patch("PROMPT_DEFECT", failing, _defn(), ["contract.format"], leaky)
     assert "leaks eval answer" in patch.description
     assert "10 days" not in new.system_prompt
     assert len(current_rules(new)) == 2
@@ -108,6 +110,8 @@ def test_wrong_refusal_adds_examples_for_under_refusal() -> None:
     o = _case(id="oos-01", question="What will the share price be tomorrow?", category="out_of_scope",
               expected_refusal=True, key_facts=[], expected_sources=[])
     patch, new = propose_patch("WRONG_REFUSAL", [(o, _res(o))], _defn(), [], None)
+    assert patch.kind == "retrieval.min_score_up" and new.retrieval.min_score > _defn().retrieval.min_score
+    patch, new = propose_patch("WRONG_REFUSAL", [(o, _res(o))], _defn(), ["retrieval.min_score_up"], None)
     assert patch.kind == "refusal.examples"
     assert new.refusal_policy.examples[0].question == o.question
 
@@ -157,3 +161,31 @@ def test_report_rerender_is_identical(docs_dir: Path) -> None:
     # wall time is rounded in build_summary; everything else must match exactly
     strip = lambda t: "\n".join(x for x in t.splitlines() if "Wall time" not in x)  # noqa: E731
     assert strip(again) == strip(original)
+
+
+def test_mechanical_patches_preferred() -> None:
+    d = _defn()
+    d.tools = ["csv_lookup", "calculator"]
+    t = _case(id="edge-01", category="edge", subtype="tool", question="Lead time of AB-1003?",
+              requires_tools=["csv_lookup"])
+    res = _res(t, refused=True, facts_in_context=0.0)
+    res.failure_reason = "refused instead of calling required tool(s)"
+    patch, new = propose_patch("PROMPT_DEFECT", [(t, res)], d, [], None)
+    assert patch.kind == "tool.pre_route" and new.tool_policy.pre_route_lookup
+    patch, new = propose_patch("HALLUCINATION", [(_case(), _res(_case()))], d, [], None)
+    assert patch.kind == "contract.strip_ungrounded" and new.output_contract.strip_ungrounded
+    good = _case(id="ans-02", question="How long to file expenses?", key_facts=["30 days"])
+    passing_res = _res(good, answer="Expense claims must be filed within 30 days of the travel end date.")
+    passing_res.response.citations = [__import__("forgeai.schemas", fromlist=["Citation"]).Citation(
+        doc="leave.md", chunk_id="leave.md#4")]
+    patch, new = propose_patch("PROMPT_DEFECT", [(_case(), _res(_case()))], d, [], None, passing=[(good, passing_res)])
+    assert patch.kind == "prompt.few_shot" and new.few_shot[0].question == good.question
+
+
+def test_wilson_interval() -> None:
+    from forgeai.report.report import _ci, wilson
+
+    lo, hi = wilson(19, 23)
+    assert 0.62 < lo < 0.65 and 0.93 < hi < 0.95
+    assert wilson(10, 10)[1] == 1.0 and wilson(10, 10)[0] < 0.75  # 100% on 10 cases is still uncertain
+    assert _ci(0.5, 10).startswith("50.0% [") and _ci(None, 5) == "n/a"

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 from datetime import datetime, timezone
 
@@ -22,13 +23,15 @@ from forgeai.intake.groundability import check_topic, thresholds_for
 from forgeai.llm import LLMClient, LLMError
 from forgeai.rag.index import HybridIndex
 from forgeai.rag.loaders import LoadedDoc
-from forgeai.schemas import Chunk, CorpusProfile, DroppedCase, EvalCase, EvalSet, Requirements
+from forgeai.schemas import Chunk, CorpusProfile, DroppedCase, EvalCase, EvalSet, Requirements, RetrievalConfig
 from forgeai.textutil import fuzzy_contains, normalize, token_containment, tokens
 
 TARGET_MIX = {"answerable": 0.5, "out_of_scope": 0.25, "edge": 0.25}
 DEDUP_COSINE = 0.92
 ADJACENT_MAX_SIM = {"hash": 0.6, "default": 0.75}
-TEST_FRACTION = 0.25
+TEST_FRACTION = 0.27  # ceil per category -> >=10 held-out cases at 38 total
+REPHRASE_MIN_SIM = {"hash": 0.45, "default": 0.8}
+MULTI_Q_MIN_SIM = {"hash": 0.05, "default": 0.5}
 
 
 class AnswerableOut(BaseModel):
@@ -169,6 +172,17 @@ class _Gen:
             if not fa or not fb:
                 self.drop(out.question, "edge/multi_doc", "facts missing from one passage: " + "; ".join(bad_a + bad_b))
                 continue
+            # each cited DOCUMENT must contain its facts (doc-level), and the question must relate to both passages
+            doc_text = {d.file: (d.text if d.table is None else d.table.to_string()) for d in self.docs}
+            if a.doc != b.doc and (not all(fuzzy_contains(f, doc_text.get(a.doc, ""), 0.85) for f in fa)
+                                   or not all(fuzzy_contains(f, doc_text.get(b.doc, ""), 0.85) for f in fb)):
+                self.drop(out.question, "edge/multi_doc", "a key fact is not in its cited document")
+                continue
+            vq, va, vb = self.index.embedder.embed([out.question, a.text, b.text])
+            thr = MULTI_Q_MIN_SIM.get(self.index.embedder.name, MULTI_Q_MIN_SIM["default"])
+            if min(float(np.dot(vq, va)), float(np.dot(vq, vb))) < thr:
+                self.drop(out.question, "edge/multi_doc", "question is not about both passages")
+                continue
             used |= {a.id, b.id}
             cases.append(EvalCase(id="", question=out.question.strip(), category="edge", subtype="multi_doc",
                                   expected_refusal=False, expected_sources=sorted({a.doc, b.doc}),
@@ -192,6 +206,17 @@ class _Gen:
                 continue
             if any(fuzzy_contains(f, q, 0.9) for f in b.key_facts if not any(ch.isdigit() for ch in f)):
                 self.drop(q, "edge/ambiguous", "rephrasing leaks the answer")
+                continue
+            # meaning must be preserved: close in embedding space AND still retrieves the same evidence
+            vq, vo = self.index.embedder.embed([q, b.question])
+            sim = float(np.dot(vq, vo))
+            min_sim = REPHRASE_MIN_SIM.get(self.index.embedder.name, REPHRASE_MIN_SIM["default"])
+            if sim < min_sim:
+                self.drop(q, "edge/ambiguous", f"meaning drift: similarity to original {sim:.2f} < {min_sim}")
+                continue
+            hits = {h.chunk_id for h in self.index.search([q], RetrievalConfig(top_k=8, min_score=0.0)).hits}
+            if b.evidence_chunk_ids and not set(b.evidence_chunk_ids) & hits:
+                self.drop(q, "edge/ambiguous", "rephrasing no longer retrieves the original evidence chunk")
                 continue
             cases.append(b.model_copy(update={"question": q, "category": "edge", "subtype": "ambiguous"}))
         return cases
@@ -326,7 +351,7 @@ def assign_ids_and_split(cases: list[EvalCase]) -> list[EvalCase]:
     for cat in prefix:
         group = [c for c in out if c.category == cat]
         group.sort(key=lambda c: hashlib.sha1((c.id + c.question).encode()).hexdigest())
-        n_test = round(len(group) * TEST_FRACTION)
+        n_test = math.ceil(len(group) * TEST_FRACTION) if len(group) > 1 else 0
         for k, c in enumerate(group):
             final.append(c.model_copy(update={"split": "test" if k < n_test else "train"}))
     order = {c.id: i for i, c in enumerate(out)}
@@ -346,7 +371,7 @@ def verify_hash(evalset: EvalSet) -> bool:
 
 
 def generate_evalset(req: Requirements, profile: CorpusProfile, docs: list[LoadedDoc], index: HybridIndex,
-                     tools: list[str], llm: LLMClient, total: int = 24) -> EvalSet:
+                     tools: list[str], llm: LLMClient, total: int = 38) -> EvalSet:
     total = max(20, total)
     n_ans = round(total * TARGET_MIX["answerable"])
     n_oos = round(total * TARGET_MIX["out_of_scope"])

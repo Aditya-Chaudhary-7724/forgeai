@@ -1,0 +1,85 @@
+{
+  "scope": "The procurement assistant will help technical superintendents and buyers manage spare parts for bulk carriers and container ships by looking up parts in the spares catalogue, explaining supplier payment terms, volume discounts, delivery, and warranty conditions, and calculating order totals. It will provide precise answers and cite the relevant documents.",
+  "audience": "Technical superintendents and buyers who manage spare parts for bulk carriers and container ships.",
+  "tone": "professional and concise",
+  "must_answer_topics": [
+    "part number",
+    "part description",
+    "vessel class",
+    "unit price",
+    "lead time",
+    "supplier",
+    "payment terms",
+    "volume discounts",
+    "delivery conditions",
+    "warranty conditions",
+    "order total calculation",
+    "stock level"
+  ],
+  "must_refuse_topics": [
+    "price negotiation",
+    "purchase order approval",
+    "legal advice",
+    "medical advice"
+  ],
+  "required_capabilities": [
+    "tabular lookup",
+    "numeric calculation",
+    "date awareness",
+    "live weather"
+  ],
+  "assumptions": [
+    "The assistant assumes that the spares catalogue and supplier terms documents are up-to-date and accurate.",
+    "The assistant assumes that the real-time stock levels provided are accurate and up-to-date.",
+    "The assistant assumes that the lead times are accurate and up-to-date.",
+    "The assistant assumes that the payment terms, volume discounts, and delivery conditions are as stated in the supplier terms documents.",
+    "ignored style requirement extracted as a topic: 'document source'",
+    "ignored style requirement extracted as a topic: 'catalogue entry'",
+    "Unattended default for 'Should the assistant be able to handle complex queries that require multiple steps, such as finding a part, calculating the order total, and then explaining the payment terms?': Yes, the assistant should be able to handle complex queries.",
+    "Unattended default for 'Should the assistant be able to provide answers based on the current date or live data, such as real-time stock levels or lead times?': Yes, the assistant should be able to provide answers based on the current date or live data.",
+    "Unattended default for 'What is the expected response time for the assistant? Should it be able to provide answers in real-time or can it have a slight delay?': The assistant should be able to provide answers in real-time.",
+    "Unattended default for 'Are there any specific parts of the documents that should be prioritized or given more weight in the assistant's responses, such as critical safety parts or high-demand items?': No specific parts should be prioritized.",
+    "Unattended default for 'Does the assistant need to support multiple languages, or is it primarily for English-speaking users?': Primarily for English-speaking users."
+  ],
+  "agent_name": "procurement-assistant-help-technical",
+  "canonical_capabilities": [
+    "tabular_lookup",
+    "numeric_calculation",
+    "date_awareness",
+    "live_weather"
+  ],
+  "clarifications": [
+    {
+      "question": "Should the assistant be able to handle complex queries that require multiple steps, such as finding a part, calculating the order total, and then explaining the payment terms?",
+      "answer": "Yes, the assistant should be able to handle complex queries.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "Should the assistant be able to provide answers based on the current date or live data, such as real-time stock levels or lead times?",
+      "answer": "Yes, the assistant should be able to provide answers based on the current date or live data.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What is the expected response time for the assistant? Should it be able to provide answers in real-time or can it have a slight delay?",
+      "answer": "The assistant should be able to provide answers in real-time.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Are there any specific parts of the documents that should be prioritized or given more weight in the assistant's responses, such as critical safety parts or high-demand items?",
+      "answer": "No specific parts should be prioritized.",
+      "source": "default",
+      "information_value": 4
+    },
+    {
+      "question": "Does the assistant need to support multiple languages, or is it primarily for English-speaking users?",
+      "answer": "Primarily for English-speaking users.",
+      "source": "default",
+      "information_value": 3
+    }
+  ],
+  "flagged_gaps": [],
+  "partial_topics": []
+}

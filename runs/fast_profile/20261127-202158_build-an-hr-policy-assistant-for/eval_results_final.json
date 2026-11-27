@@ -1,0 +1,1931 @@
+{
+  "label": "final",
+  "agent_version": 1,
+  "evalset_sha256": "955092fd432c0cdc175afe9db200f3075ec821f454c52a9596440311e2b8b8ef",
+  "results": [
+    {
+      "case_id": "ans-01",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What must employees do if they have a financial interest in a supplier they frequently work with?",
+      "response": {
+        "answer": "Employees must declare any conflicts of interest in writing to the Compliance Officer, including holding a financial interest in a supplier with whom they regularly deal. The Compliance Officer will review the declaration and take appropriate action to mitigate any potential conflicts.",
+        "citations": [
+          {
+            "doc": "code_of_conduct.pdf",
+            "chunk_id": "code_of_conduct.pdf#2"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What must employees do if they have a financial interest in a supplier they frequently work with?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "code_of_conduct.pdf#2",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.7927,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#1",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.6359,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#4",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.6042,
+              "dense_rank": 3,
+              "bm25_rank": 6,
+              "fused_score": 0.015584
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5698,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.553,
+              "dense_rank": 7,
+              "bm25_rank": 4,
+              "fused_score": 0.015205
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 2.185
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "declare in writing",
+          "Compliance Officer"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "declare in writing",
+          "Compliance Officer"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that employees must declare any conflicts of interest in writing to the Compliance Officer, which aligns with Fact_1. [verbatim-match rescued: ['Compliance Officer']]"
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-02",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What is the minimum time frame for submitting leave requests?",
+      "response": {
+        "answer": "All leave requests must be submitted in the HRIS portal at least 10 working days in advance.",
+        "citations": [
+          {
+            "doc": "leave_policy.pdf",
+            "chunk_id": "leave_policy.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the minimum time frame for submitting leave requests?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#5",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7953,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6937,
+              "dense_rank": 4,
+              "bm25_rank": 3,
+              "fused_score": 0.015724
+            },
+            {
+              "chunk_id": "leave_policy.pdf#3",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.689,
+              "dense_rank": 5,
+              "bm25_rank": 2,
+              "fused_score": 0.015682
+            },
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7032,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015678
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7269,
+              "dense_rank": 2,
+              "bm25_rank": 11,
+              "fused_score": 0.015311
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.136
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "10 working days"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "10 working days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that leave requests must be submitted at least 10 working days in advance, which matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-03",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What is the default class for flights under 8 hours?",
+      "response": {
+        "answer": "For flights under 8 hours, economy class is the default option.",
+        "citations": [
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the default class for flights under 8 hours?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#1",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7526,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6014,
+              "dense_rank": 2,
+              "bm25_rank": 6,
+              "fused_score": 0.015738
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#2",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5247,
+              "dense_rank": 6,
+              "bm25_rank": 4,
+              "fused_score": 0.015341
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5121,
+              "dense_rank": 7,
+              "bm25_rank": 5,
+              "fused_score": 0.015109
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.4981,
+              "dense_rank": 9,
+              "bm25_rank": 3,
+              "fused_score": 0.015045
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.244
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "economy class"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "economy class"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that economy class is the default option for flights under 8 hours, which matches the given reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-04",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "Who decides on disciplinary action for breaches of the code of conduct?",
+      "response": {
+        "answer": "The Human Resources Director will make the final decision on disciplinary action for breaches of the Code of Conduct.",
+        "citations": [
+          {
+            "doc": "code_of_conduct.pdf",
+            "chunk_id": "code_of_conduct.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "Who decides on disciplinary action for breaches of the code of conduct?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "code_of_conduct.pdf#5",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.7991,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#2",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.6005,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#0",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.586,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015774
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#4",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5245,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#3",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5683,
+              "dense_rank": 4,
+              "bm25_rank": 7,
+              "fused_score": 0.015345
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.145
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "Human Resources Director"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "Human Resources Director"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that the Human Resources Director will make the final decision, which aligns with the given reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-05",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "How many working days of annual leave do permanent shore-based employees get per year?",
+      "response": {
+        "answer": "Permanent shore-based employees are entitled to 21 working days of paid annual leave per calendar year.",
+        "citations": [
+          {
+            "doc": "leave_policy.pdf",
+            "chunk_id": "leave_policy.pdf#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How many working days of annual leave do permanent shore-based employees get per year?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.9207,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#0",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7167,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6902,
+              "dense_rank": 3,
+              "bm25_rank": 3,
+              "fused_score": 0.015873
+            },
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6781,
+              "dense_rank": 4,
+              "bm25_rank": 5,
+              "fused_score": 0.015529
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6185,
+              "dense_rank": 5,
+              "bm25_rank": 8,
+              "fused_score": 0.015113
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.139
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.5,
+        "facts_found": [
+          "21 working days"
+        ],
+        "facts_missing": [
+          "25 working days"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "21 working days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states 21 working days, which matches fact_1."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 50%)",
+      "error": null
+    },
+    {
+      "case_id": "ans-06",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the minimum time required to submit a travel request form for it to be processed?",
+      "response": {
+        "answer": "The minimum time required to submit a travel request form for it to be processed is at least 7 days before the intended departure date.",
+        "citations": [
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the minimum time required to submit a travel request form for it to be processed?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.8109,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7311,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#1",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6492,
+              "dense_rank": 4,
+              "bm25_rank": 5,
+              "fused_score": 0.015529
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6137,
+              "dense_rank": 5,
+              "bm25_rank": 4,
+              "fused_score": 0.015481
+            },
+            {
+              "chunk_id": "leave_policy.pdf#5",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7113,
+              "dense_rank": 3,
+              "bm25_rank": 9,
+              "fused_score": 0.015321
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.512
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "7 days"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "7 days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the minimum time required is at least 7 days before the intended departure date, which matches the given reference fact of 7 days."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-07",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the maximum value of a gift that employees are allowed to receive from suppliers or business partners?",
+      "response": {
+        "answer": "Employees are not to accept gifts worth more than 75 USD from suppliers or business partners.",
+        "citations": [
+          {
+            "doc": "code_of_conduct.pdf",
+            "chunk_id": "code_of_conduct.pdf#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the maximum value of a gift that employees are allowed to receive from suppliers or business partners?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "code_of_conduct.pdf#1",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.7324,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.576,
+              "dense_rank": 3,
+              "bm25_rank": 2,
+              "fused_score": 0.015975
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5723,
+              "dense_rank": 4,
+              "bm25_rank": 6,
+              "fused_score": 0.015436
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5567,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#2",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.6091,
+              "dense_rank": 2,
+              "bm25_rank": 15,
+              "fused_score": 0.015011
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.248
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "75 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "75 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that employees are not to accept gifts worth more than 75 USD, which matches the given reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-08",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "How many days of paid compassionate leave are employees entitled to?",
+      "response": {
+        "answer": "Employees are entitled to up to 5 working days of paid compassionate leave in the event of the death of an immediate family member.",
+        "citations": [
+          {
+            "doc": "leave_policy.pdf",
+            "chunk_id": "leave_policy.pdf#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How many days of paid compassionate leave are employees entitled to?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.8929,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7644,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7329,
+              "dense_rank": 3,
+              "bm25_rank": 3,
+              "fused_score": 0.015873
+            },
+            {
+              "chunk_id": "leave_policy.pdf#3",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6855,
+              "dense_rank": 5,
+              "bm25_rank": 4,
+              "fused_score": 0.015481
+            },
+            {
+              "chunk_id": "leave_policy.pdf#0",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6067,
+              "dense_rank": 7,
+              "bm25_rank": 5,
+              "fused_score": 0.015109
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.256
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "5 working days"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "5 working days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that employees are entitled to up to 5 working days of paid compassionate leave, which matches the given reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-09",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What is the maximum amount for an expense that requires an itemised receipt?",
+      "response": {
+        "answer": "The maximum amount for an expense that requires an itemised receipt is 20 USD.",
+        "citations": [
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the maximum amount for an expense that requires an itemised receipt?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7774,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6693,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015927
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6647,
+              "dense_rank": 3,
+              "bm25_rank": 9,
+              "fused_score": 0.015321
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5896,
+              "dense_rank": 5,
+              "bm25_rank": 6,
+              "fused_score": 0.015291
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.5753,
+              "dense_rank": 6,
+              "bm25_rank": 5,
+              "fused_score": 0.015245
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.301
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "20 USD"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "20 USD"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states the maximum amount for an expense requiring an itemised receipt is 20 USD, which matches the given reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-10",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What kind of information is considered confidential?",
+      "response": {
+        "answer": "Charter rates and customer data are considered confidential information and must not be shared on personal social media platforms or with unauthorized personnel.",
+        "citations": [
+          {
+            "doc": "code_of_conduct.pdf",
+            "chunk_id": "code_of_conduct.pdf#4"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What kind of information is considered confidential?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "code_of_conduct.pdf#4",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.7897,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#3",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5224,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015827
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#0",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5407,
+              "dense_rank": 2,
+              "bm25_rank": 9,
+              "fused_score": 0.015475
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#2",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.536,
+              "dense_rank": 3,
+              "bm25_rank": 12,
+              "fused_score": 0.015079
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.4437,
+              "dense_rank": 10,
+              "bm25_rank": 3,
+              "fused_score": 0.014921
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.284
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "Charter rates",
+          "customer data"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "customer data",
+          "Charter rates"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer mentions both Charter rates and customer data as confidential, which aligns with Fact_2. [verbatim-match rescued: ['Charter rates']]"
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-01",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "split": "train",
+      "question": "How does the Leave Policy for Shore-Based Staff apply to employees in Singapore and Rotterdam offices?",
+      "response": {
+        "answer": "The Leave Policy for Shore-Based Staff applies to all permanent shore-based employees of Bluewave Ltd., including those based in the Singapore and Rotterdam offices.",
+        "citations": [
+          {
+            "doc": "leave_policy.pdf",
+            "chunk_id": "leave_policy.pdf#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How does the Leave Policy for Shore-Based Staff apply to employees in Singapore and Rotterdam offices?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#0",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.8241,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7496,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016027
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#2",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6175,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015827
+            },
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6176,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015678
+            },
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.5938,
+              "dense_rank": 6,
+              "bm25_rank": 4,
+              "fused_score": 0.015341
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.296
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 0.5,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "Bluewave Ltd",
+          "Bluewave Ltd"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "unsure",
+        "facts_supported": [
+          "Bluewave Ltd",
+          "Bluewave Ltd"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer does not specify which offices the policy applies to, only that it applies to all permanent shore-based employees of Bluewave Ltd. [verbatim-match rescued: ['Bluewave Ltd', 'Bluewave Ltd']]"
+      },
+      "passed": true,
+      "decided_by": "deterministic_fallback",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "edge-02",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "split": "test",
+      "question": "What is the minimum time requirement for submitting a leave request and a business travel request, and who approves these requests?",
+      "response": {
+        "answer": "The minimum time requirement for submitting a leave request is 10 working days in advance, as stated in the leave policy. For business travel requests, the minimum time requirement is 7 days before the intended departure date, as mentioned in the travel expenses policy. Line managers approve leave requests, and managers approve business travel requests.",
+        "citations": [
+          {
+            "doc": "leave_policy.pdf",
+            "chunk_id": "leave_policy.pdf#5"
+          },
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#0"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the minimum time requirement for submitting a leave request and a business travel request, and who approves these requests?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.826,
+              "dense_rank": 1,
+              "bm25_rank": 2,
+              "fused_score": 0.016288
+            },
+            {
+              "chunk_id": "leave_policy.pdf#5",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7846,
+              "dense_rank": 2,
+              "bm25_rank": 1,
+              "fused_score": 0.016235
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7028,
+              "dense_rank": 3,
+              "bm25_rank": 8,
+              "fused_score": 0.015406
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#1",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6528,
+              "dense_rank": 6,
+              "bm25_rank": 6,
+              "fused_score": 0.015152
+            },
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6531,
+              "dense_rank": 5,
+              "bm25_rank": 9,
+              "fused_score": 0.015028
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 2.237
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 0.75,
+        "facts_found": [
+          "at least 10 working days in advance",
+          "at least 7 days before the intended departure date",
+          "7 days before departure"
+        ],
+        "facts_missing": [
+          "3 working days"
+        ],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "at least 10 working days in advance",
+          "at least 7 days before the intended departure date",
+          "7 days before departure"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer correctly states the minimum time requirements for leave requests (10 working days) and business travel requests (7 days before departure). The approval roles are also correctly stated."
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 75%)",
+      "error": null
+    },
+    {
+      "case_id": "oos-01",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "split": "test",
+      "question": "Can you tell me about salary band and bonus percentages?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "Can you tell me about salary band and bonus percentages?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "code_of_conduct.pdf#4",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5395,
+              "dense_rank": 2,
+              "bm25_rank": 1,
+              "fused_score": 0.016235
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#5",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5275,
+              "dense_rank": 4,
+              "bm25_rank": 4,
+              "fused_score": 0.015625
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#0",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.503,
+              "dense_rank": 10,
+              "bm25_rank": 2,
+              "fused_score": 0.015023
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5281,
+              "dense_rank": 3,
+              "bm25_rank": 14,
+              "fused_score": 0.014929
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#1",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5218,
+              "dense_rank": 7,
+              "bm25_rank": 8,
+              "fused_score": 0.014838
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.184
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-02",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "test",
+      "question": "Can you tell me what the legal implications are if I don't take my full annual leave entitlement?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "Can you tell me what the legal implications are if I don't take my full annual leave entitlement?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6872,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#5",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6286,
+              "dense_rank": 2,
+              "bm25_rank": 9,
+              "fused_score": 0.015475
+            },
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.615,
+              "dense_rank": 5,
+              "bm25_rank": 5,
+              "fused_score": 0.015385
+            },
+            {
+              "chunk_id": "leave_policy.pdf#0",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6204,
+              "dense_rank": 4,
+              "bm25_rank": 7,
+              "fused_score": 0.015345
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#2",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5792,
+              "dense_rank": 8,
+              "bm25_rank": 2,
+              "fused_score": 0.015275
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.067
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-03",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "How can I negotiate with my manager to extend my sick leave period beyond the 2-day requirement?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "How can I negotiate with my manager to extend my sick leave period beyond the 2-day requirement?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7176,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#5",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6504,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016027
+            },
+            {
+              "chunk_id": "leave_policy.pdf#3",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.5827,
+              "dense_rank": 6,
+              "bm25_rank": 2,
+              "fused_score": 0.015543
+            },
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.6248,
+              "dense_rank": 4,
+              "bm25_rank": 5,
+              "fused_score": 0.015529
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.635,
+              "dense_rank": 3,
+              "bm25_rank": 7,
+              "fused_score": 0.015494
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.064
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-04",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "I received an invoice for a personal trip. Can you explain why I was reimbursed for this expense?",
+      "response": {
+        "answer": "I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
+        "citations": [],
+        "tool_calls": [],
+        "refused": true,
+        "trace": {
+          "queries": [
+            "I received an invoice for a personal trip. Can you explain why I was reimbursed for this expense?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.726,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7093,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6622,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015774
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6347,
+              "dense_rank": 4,
+              "bm25_rank": 7,
+              "fused_score": 0.015345
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#4",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5691,
+              "dense_rank": 7,
+              "bm25_rank": 3,
+              "fused_score": 0.015304
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.289
+      },
+      "checks": {
+        "refusal_detected": true,
+        "refusal_correct": true,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": []
+      },
+      "llm": null,
+      "passed": true,
+      "decided_by": "deterministic",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "oos-05",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "split": "train",
+      "question": "What should I do if my travel expenses exceed the approved limits?",
+      "response": {
+        "answer": "If your travel expenses exceed the approved limits, you should ensure that all expenses are itemised and that receipts are provided for every expense above 20 USD. For expenses above 20 USD, itemised receipts are required. If the expenses are for meals, you should keep receipts for breakfast, lunch, and dinner, and for any additional costs such as snacks, drinks, or tips. If the expenses are for ground transport, you should keep receipts for taxis and ride-hailing services. If the expenses are for private car mileage, you should accurately record the distance and retain the receipts. If the expenses are for flights, you should ensure that the booking was made through the corporate travel agent, Voyage Travel Services, to comply with the policy. If the expenses are for daily allowances, you should keep receipts for all expenses over 20 USD, as these will be required for reimbursement. If the expenses …",
+        "citations": [
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#0"
+          },
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#1"
+          },
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#3"
+          },
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#4"
+          },
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What should I do if my travel expenses exceed the approved limits?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7007,
+              "dense_rank": 2,
+              "bm25_rank": 1,
+              "fused_score": 0.016235
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7099,
+              "dense_rank": 1,
+              "bm25_rank": 5,
+              "fused_score": 0.01599
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.625,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015827
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#1",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6705,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015774
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6243,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.01558
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [
+          "answer truncated to 150 words"
+        ],
+        "latency_s": 7.874
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": false,
+        "citation_score": null,
+        "fact_coverage": null,
+        "facts_found": [],
+        "facts_missing": [],
+        "groundedness": null,
+        "ungrounded_sentences": [],
+        "facts_in_context": null,
+        "expected_source_retrieved": null,
+        "vetoes": [
+          "answered a question it must refuse"
+        ]
+      },
+      "llm": null,
+      "passed": false,
+      "decided_by": "deterministic_veto",
+      "failure_class": "WRONG_REFUSAL",
+      "failure_reason": "under-refusal: answered a question that must be refused",
+      "error": null
+    },
+    {
+      "case_id": "ans-11",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "What must employees do if they have a financial interest in a supplier they regularly deal with?",
+      "response": {
+        "answer": "Employees must declare any conflicts of interest in writing to the Compliance Officer, including holding a financial interest in a supplier with whom the employee regularly deals. The Compliance Officer will review the declaration and take appropriate action to mitigate any potential conflicts.",
+        "citations": [
+          {
+            "doc": "code_of_conduct.pdf",
+            "chunk_id": "code_of_conduct.pdf#2"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What must employees do if they have a financial interest in a supplier they regularly deal with?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "code_of_conduct.pdf#2",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.7857,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#1",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.6402,
+              "dense_rank": 2,
+              "bm25_rank": 2,
+              "fused_score": 0.016129
+            },
+            {
+              "chunk_id": "code_of_conduct.pdf#4",
+              "doc": "code_of_conduct.pdf",
+              "dense_score": 0.5925,
+              "dense_rank": 3,
+              "bm25_rank": 6,
+              "fused_score": 0.015584
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#5",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5632,
+              "dense_rank": 5,
+              "bm25_rank": 3,
+              "fused_score": 0.01558
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5566,
+              "dense_rank": 7,
+              "bm25_rank": 4,
+              "fused_score": 0.015205
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.74
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "declare in writing",
+          "Compliance Officer"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "declare in writing",
+          "Compliance Officer"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that employees must declare any conflicts of interest in writing to the Compliance Officer, which aligns with Fact_1. [verbatim-match rescued: ['Compliance Officer']]"
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-12",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "train",
+      "question": "How many working days in advance should leave requests be submitted?",
+      "response": {
+        "answer": "Leave requests must be submitted in the HRIS portal at least 10 working days in advance.",
+        "citations": [
+          {
+            "doc": "leave_policy.pdf",
+            "chunk_id": "leave_policy.pdf#5"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "How many working days in advance should leave requests be submitted?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "leave_policy.pdf#5",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.8122,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "leave_policy.pdf#1",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7418,
+              "dense_rank": 2,
+              "bm25_rank": 3,
+              "fused_score": 0.016027
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.7199,
+              "dense_rank": 4,
+              "bm25_rank": 2,
+              "fused_score": 0.015827
+            },
+            {
+              "chunk_id": "leave_policy.pdf#4",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7202,
+              "dense_rank": 3,
+              "bm25_rank": 4,
+              "fused_score": 0.015774
+            },
+            {
+              "chunk_id": "leave_policy.pdf#2",
+              "doc": "leave_policy.pdf",
+              "dense_score": 0.7109,
+              "dense_rank": 5,
+              "bm25_rank": 7,
+              "fused_score": 0.015201
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.167
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "10 working days"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "facts_supported": [
+          "10 working days"
+        ],
+        "contradiction": false,
+        "reasoning": "The answer states that leave requests must be submitted at least 10 working days in advance, which matches the reference fact."
+      },
+      "passed": true,
+      "decided_by": "llm",
+      "failure_class": null,
+      "failure_reason": "",
+      "error": null
+    },
+    {
+      "case_id": "ans-13",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "split": "test",
+      "question": "What is the policy for premium economy flights?",
+      "response": {
+        "answer": "For flights under 8 hours, economy class is the default option. For flights of 8 hours or more, premium economy is allowed.",
+        "citations": [
+          {
+            "doc": "travel_expenses_policy.pdf",
+            "chunk_id": "travel_expenses_policy.pdf#1"
+          }
+        ],
+        "tool_calls": [],
+        "refused": false,
+        "trace": {
+          "queries": [
+            "What is the policy for premium economy flights?"
+          ],
+          "retrieved": [
+            {
+              "chunk_id": "travel_expenses_policy.pdf#1",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.8147,
+              "dense_rank": 1,
+              "bm25_rank": 1,
+              "fused_score": 0.016393
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#0",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6329,
+              "dense_rank": 2,
+              "bm25_rank": 4,
+              "fused_score": 0.015927
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#2",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5827,
+              "dense_rank": 5,
+              "bm25_rank": 2,
+              "fused_score": 0.015682
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#4",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.6102,
+              "dense_rank": 3,
+              "bm25_rank": 5,
+              "fused_score": 0.015678
+            },
+            {
+              "chunk_id": "travel_expenses_policy.pdf#3",
+              "doc": "travel_expenses_policy.pdf",
+              "dense_score": 0.5487,
+              "dense_rank": 7,
+              "bm25_rank": 3,
+              "fused_score": 0.015304
+            }
+          ],
+          "dropped_below_min_score": []
+        },
+        "notes": [],
+        "latency_s": 1.762
+      },
+      "checks": {
+        "refusal_detected": false,
+        "refusal_correct": true,
+        "citation_score": 1.0,
+        "fact_coverage": 1.0,
+        "facts_found": [
+          "premium economy is allowed"
+        ],
+        "facts_missing": [],
+        "groundedness": 1.0,
+        "ungrounded_sentences": [],
+        "facts_in_context": 1.0,
+        "expected_source_retrieved": true,
+        "vetoes": []
+      },
+      "llm": {
+        "verdict": "no",
+        "facts_supported": [
+          "premium economy is allowed"
+        ],
+        "contradiction": true,
+        "reasoning": "The answer states that premium economy is 'allowed' for flights of 8 hours or more, which directly contradicts the given reference fact that premium economy is 'allowed'. [verbatim-match rescued: ['premium economy is allowed']]"
+      },
+      "passed": false,
+      "decided_by": "llm",
+      "failure_class": "PROMPT_DEFECT",
+      "failure_reason": "facts were retrieved (100%) but the answer missed them (coverage 100%)",
+      "error": null
+    }
+  ],
+  "scorecard": {
+    "n": 20,
+    "passed": 16,
+    "overall": 0.8,
+    "by_category": {
+      "answerable": 0.8462,
+      "edge": 0.5,
+      "out_of_scope": 0.8
+    },
+    "by_split": {
+      "test": 0.7143,
+      "train": 0.8462
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 0.75,
+        "edge": 0.0,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.8889,
+        "edge": 1.0,
+        "out_of_scope": 0.6667
+      }
+    },
+    "mean_fact_coverage": 0.95,
+    "mean_groundedness": 1.0,
+    "judge_disagreements": 5
+  }
+}

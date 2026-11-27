@@ -1,0 +1,80 @@
+{
+  "run_id": "20261127-194934_build-an-hr-policy-assistant-for",
+  "agent_id": "assistant-provides-short-20261127-194934",
+  "model": "qwen2.5:7b",
+  "judge_model": "qwen2.5:7b",
+  "baseline": {
+    "n": 37,
+    "passed": 32,
+    "overall": 0.8649,
+    "by_category": {
+      "answerable": 0.8333,
+      "edge": 0.8571,
+      "out_of_scope": 0.9167
+    },
+    "by_split": {
+      "test": 1.0,
+      "train": 0.8077
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 1.0,
+        "edge": 1.0,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.7692,
+        "edge": 0.8,
+        "out_of_scope": 0.875
+      }
+    },
+    "mean_fact_coverage": 0.967,
+    "mean_groundedness": 0.98,
+    "judge_disagreements": 4
+  },
+  "final": {
+    "n": 37,
+    "passed": 32,
+    "overall": 0.8649,
+    "by_category": {
+      "answerable": 0.8333,
+      "edge": 0.8571,
+      "out_of_scope": 0.9167
+    },
+    "by_split": {
+      "test": 1.0,
+      "train": 0.8077
+    },
+    "by_split_category": {
+      "test": {
+        "answerable": 1.0,
+        "edge": 1.0,
+        "out_of_scope": 1.0
+      },
+      "train": {
+        "answerable": 0.7692,
+        "edge": 0.8,
+        "out_of_scope": 0.875
+      }
+    },
+    "mean_fact_coverage": 0.967,
+    "mean_groundedness": 0.98,
+    "judge_disagreements": 4
+  },
+  "final_version": 1,
+  "flagged_gaps": [
+    "salary bands and bonuses",
+    "annual bonus percentages"
+  ],
+  "tools": [],
+  "stop_reason": "early stop: 1 iteration(s) without train gain",
+  "wall_time_s": 596.6,
+  "tokens": 164438,
+  "budget": {
+    "tokens": null,
+    "seconds": null,
+    "min_gain": 0.0,
+    "patience": 1,
+    "max_iters": 3
+  }
+}

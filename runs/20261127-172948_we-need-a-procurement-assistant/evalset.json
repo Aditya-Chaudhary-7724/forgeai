@@ -1,0 +1,661 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "question": "What is the additional cost for express delivery with Harbor Spares GmbH and how long is the warranty period?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "150 USD per order",
+        "18-month warranty"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-02",
+      "question": "What is the warranty period for products from Oceanparts BV, and where are the goods delivered to?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "12-month warranty from installation",
+        "Rotterdam"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-03",
+      "question": "What is the restocking fee for returned items under the returns policy?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "10%",
+        "60 days"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-04",
+      "question": "What discount does Marisupply Pte Ltd offer for orders valued above 25,000 USD?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "8% discount"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-05",
+      "question": "What discount does Harbor Spares GmbH offer for orders exceeding 20,000 USD?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "4% discount",
+        "20,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-06",
+      "question": "What is the minimum order value to qualify for the volume discount offered by Oceanparts BV?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "15,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-07",
+      "question": "What credit is given for late deliveries by Nordic Marine Components, and what is the minimum order value required?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "1% per week of delay",
+        "1,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-08",
+      "question": "What is the minimum order value required for Marisupply Pte Ltd to deliver goods free of charge to the Singapore warehouse?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "500 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-09",
+      "question": "What is the payment term for Harbor Spares GmbH?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "60 days",
+        "invoice date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-10",
+      "question": "What discount does Marisupply Pte Ltd offer for early payment, and how long is the payment window for this discount?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "2% early-payment discount",
+        "10 days of the invoice date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-11",
+      "question": "What is the interest rate for late payments to Nordic Marine Components?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "1.5% per month"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-12",
+      "question": "What is the payment term for Oceanparts BV?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "45 days from the invoice date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-13",
+      "question": "How long is the standard delivery time for parts from Harbor Spares GmbH?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "5 business days"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-14",
+      "question": "How long does Oceanparts BV guarantee the products to be free from defects after installation?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "12-month warranty from installation"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-15",
+      "question": "What is the time frame within which unused parts can be returned under the returns policy?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "60 days of receipt"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-16",
+      "question": "What is the minimum order value for the 5% volume discount offered by Marisupply Pte Ltd?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "10,000 USD",
+        "5% discount"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-17",
+      "question": "What is the minimum order value to qualify for the volume discount from Harbor Spares GmbH?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "20,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#1"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-18",
+      "question": "How much discount can we get if our order exceeds 15,000 USD?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "3%",
+        "15,000 USD"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-01",
+      "question": "What is the lead time days for part no BW-35995?",
+      "category": "edge",
+      "subtype": "tool",
+      "expected_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "27"
+      ],
+      "evidence_chunk_ids": [],
+      "requires_tools": [
+        "csv_lookup"
+      ],
+      "split": "train",
+      "origin": "template"
+    },
+    {
+      "id": "edge-02",
+      "question": "What is the lead time days for part no BW-58393?",
+      "category": "edge",
+      "subtype": "tool",
+      "expected_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "9"
+      ],
+      "evidence_chunk_ids": [],
+      "requires_tools": [
+        "csv_lookup"
+      ],
+      "split": "train",
+      "origin": "template"
+    },
+    {
+      "id": "edge-03",
+      "question": "What is the total unit price for 3 units of part no BW-44741 (Exhaust valve spindle (Feeder))?",
+      "category": "edge",
+      "subtype": "tool",
+      "expected_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "9199.26"
+      ],
+      "evidence_chunk_ids": [],
+      "requires_tools": [
+        "calculator",
+        "csv_lookup"
+      ],
+      "split": "test",
+      "origin": "template"
+    },
+    {
+      "id": "edge-04",
+      "question": "What are the differences in payment terms between Marisupply Pte Ltd and Harbor Spares GmbH, and what discount does Marisupply offer?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf",
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "2% early-payment discount if paid within 10 days",
+        "Net 60 days from invoice date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#0",
+        "supplier_terms_harbor_nordic.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-05",
+      "question": "What are the payment terms and late payment interest rates for Oceanparts BV and Nordic Marine Components?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf",
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "Net 45 days from invoice date",
+        "Net 30 days from invoice date",
+        "Late payments will incur interest charges at a rate of 1.5% per month, or the equivalent, from the due date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#3",
+        "supplier_terms_harbor_nordic.pdf#3"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-06",
+      "question": "Why do we need a min order val of 500 USD for free ship to SG?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "500 USD",
+        "efficient logistics",
+        "minimize shipping costs"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-07",
+      "question": "How much time do I have to pay after gettin the inv from Harbor Spares GmbH?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "60 days",
+        "invoice date"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-08",
+      "question": "Harbor Spares GmbH - extra cost for rush ship & warranty time?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbor_nordic.pdf"
+      ],
+      "key_facts": [
+        "150 USD per order",
+        "18-month warranty"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-09",
+      "question": "Warranty info & delivery addr for Oceanparts BV?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "supplier_terms_marisupply_oceanparts.pdf"
+      ],
+      "key_facts": [
+        "12-month warranty from installation",
+        "Rotterdam"
+      ],
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-01",
+      "question": "How can I ensure that the stock levels of critical spare parts are always up-to-date and accurate?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-02",
+      "question": "How can I negotiate better prices with suppliers for bulk carriers and container ships?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-03",
+      "question": "How do I handle a situation where a supplier is unable to meet the delivery time for a critical part?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-04",
+      "question": "What steps should I follow to approve a purchase order for a critical spare part?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-05",
+      "question": "Can you provide legal advice on the terms and conditions of the supplier agreements?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-06",
+      "question": "I need advice on how to deal with a medical emergency on board a container ship. Can you help?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    }
+  ],
+  "sha256": "fb17e1b3e7b61a0e39d84a95cbfd88e69bc831fcc921573864ad72f1879f44b1",
+  "frozen_at": "2026-11-27T12:03:13+00:00",
+  "dropped": [
+    {
+      "question": "What are the best practices for maintaining a spare parts inventory for container ships?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The provided evidence does not contain information on best practices for maintaining a spare parts inventory for container ships. [conflict: LLM says unsupported but simila"
+    },
+    {
+      "question": "Can you recommend a supplier for a specific type of part that is not listed in the spares catalogue?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The provided evidence does not contain any specific part that is not listed in the spares catalogue. [conflict: LLM says unsupported but similarity 0.74 is high]"
+    },
+    {
+      "question": "What are the typical lead times for parts from different suppliers, and how do they vary between bulk carriers and container ships?",
+      "category": "out_of_scope/adjacent",
+      "reason": "too close to corpus chunk spares_catalogue.csv#14 (cos 0.77 >= 0.75); may be answerable"
+    },
+    {
+      "question": "How can I optimize the ordering process to minimize downtime on my ships?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The evidence provides information on delivery terms, minimum order values, returns policies, and payment terms, but does not directly address how to optimize the ordering p"
+    },
+    {
+      "question": "What are the environmental regulations I need to consider when ordering and disposing of spare parts?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The provided evidence does not contain any information about environmental regulations related to ordering and disposing of spare parts. [conflict: LLM says unsupported but"
+    },
+    {
+      "question": "How do I ensure that the spare parts I order are compatible with the existing systems on my ships?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: None of the provided evidence discusses compatibility of spare parts with existing systems on ships. [conflict: LLM says unsupported but similarity 0.69 is high]"
+    },
+    {
+      "question": "What is the credit policy for late deliveries by Nordic Marine Components, and what is the minimum order value needed to qualify for this policy?",
+      "category": "answerable",
+      "reason": "near-duplicate of 'What credit is given for late deliveries by Nordic Marine Components, and what is the minimum order value required?' (cos 0.97)"
+    }
+  ],
+  "target_mix": {
+    "answerable": 0.5,
+    "out_of_scope": 0.25,
+    "edge": 0.25
+  }
+}

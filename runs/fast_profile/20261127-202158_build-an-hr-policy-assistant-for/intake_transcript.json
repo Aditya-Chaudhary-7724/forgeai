@@ -1,0 +1,77 @@
+{
+  "mode": "unattended",
+  "questions": [
+    {
+      "question": "Who are the primary users of the assistant?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The primary users of the assistant are shore-based staff of Bluewave Ltd. in their Singapore and Rotterdam offices."
+    },
+    {
+      "question": "What types of leave entitlements must the assistant answer about?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must answer about annual leave, sick leave, parental leave, and compassionate leave."
+    },
+    {
+      "question": "What types of business travel rules must the assistant address?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must address the business travel rules, including travel approval, flight costs, accommodation costs, daily allowances, ground transport reimbursement, and expense claim procedures."
+    },
+    {
+      "question": "What types of expense claims must the assistant handle?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must handle expense claims for flights, hotels, per diems, and mileage."
+    },
+    {
+      "question": "What must the assistant refuse to answer?",
+      "rationale": "",
+      "information_value": 5,
+      "answered_by_brief": false,
+      "default_answer": "The assistant must not give legal advice or comment on any individual employee's case."
+    }
+  ],
+  "selection_log": [
+    "question source: llm",
+    "skipped (low information value 5): What is the tone and format of the assistant's answers?",
+    "skipped (low information value 5): Does the assistant need to calculate anything?"
+  ],
+  "clarifications": [
+    {
+      "question": "Who are the primary users of the assistant?",
+      "answer": "The primary users of the assistant are shore-based staff of Bluewave Ltd. in their Singapore and Rotterdam offices.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What types of leave entitlements must the assistant answer about?",
+      "answer": "The assistant must answer about annual leave, sick leave, parental leave, and compassionate leave.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What types of business travel rules must the assistant address?",
+      "answer": "The assistant must address the business travel rules, including travel approval, flight costs, accommodation costs, daily allowances, ground transport reimbursement, and expense claim procedures.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What types of expense claims must the assistant handle?",
+      "answer": "The assistant must handle expense claims for flights, hotels, per diems, and mileage.",
+      "source": "default",
+      "information_value": 5
+    },
+    {
+      "question": "What must the assistant refuse to answer?",
+      "answer": "The assistant must not give legal advice or comment on any individual employee's case.",
+      "source": "default",
+      "information_value": 5
+    }
+  ]
+}

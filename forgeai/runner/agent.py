@@ -11,6 +11,7 @@ Pipeline per question (every step recorded in the response trace):
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 from typing import Any, Literal
@@ -105,6 +106,7 @@ class AgentRuntime:
         self._index_cache: dict[tuple[int, int, int], HybridIndex] = _index_cache if _index_cache is not None else {}
         self.index = self._get_index(definition.retrieval)
         self.tool_ctx = ToolContext(docs_dir=docs_dir, settings=self.settings)
+        self._id_values = self._csv_id_values()
 
     # ------------------------------------------------------------------ setup
     @classmethod
@@ -121,6 +123,39 @@ class AgentRuntime:
             chunks = chunk_corpus(self.docs, cfg)
             self._index_cache[key] = HybridIndex(chunks, self.embedder)
         return self._index_cache[key]
+
+    def _csv_id_values(self) -> dict[str, tuple[str, set[str]]]:
+        """file -> (id column, lower-cased id values) for the deterministic lookup pre-router."""
+        from forgeai.intake.profiler import _id_column
+
+        out = {}
+        for d in self.docs:
+            if d.table is not None and len(d.table):
+                col = _id_column(d)
+                if col:
+                    out[d.file] = (col, set(d.table[col].astype(str).str.strip().str.lower()))
+        return out
+
+    def _pre_route(self, question: str) -> ToolCall | None:
+        """If the question names an id from a CSV (e.g. a part number), fetch the row BEFORE asking the LLM.
+
+        Mechanical fix for small models that refuse or guess instead of calling csv_lookup.
+        """
+        d = self.definition
+        if not d.tool_policy.pre_route_lookup or "csv_lookup" not in d.tools:
+            return None
+        toks = {t.lower().strip(".,;:?!()") for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9\-_./]*", question)}
+        for file, (col, values) in self._id_values.items():
+            hits = sorted(t for t in toks if t in values)
+            if hits:
+                args = {"file": file, "filters": {col: hits[0]}}
+                call = ToolCall(tool="csv_lookup", args=args)
+                try:
+                    call.result = REGISTRY["csv_lookup"].run(args, self.tool_ctx)
+                except ToolError as exc:
+                    call.error = str(exc)
+                return call
+        return None
 
     def with_definition(self, definition: AgentDefinition) -> "AgentRuntime":
         """New runtime for a patched definition; reuses loaded docs and any cached index."""
@@ -149,7 +184,9 @@ class AgentRuntime:
         topics = "; ".join(d.refusal_policy.refuse_topics) or "(none listed)"
         examples = "\n".join(f'  - "{e.question}"' for e in d.refusal_policy.examples[:8]) or "  (none)"
         fmt = {"plain": "plain prose", "markdown": "concise markdown", "bullets": "short bullet points"}[oc.format]
+        shots = "\n".join(f'  Q: {e.question}\n  A: {e.answer}' for e in d.few_shot[:3]) or "  (none)"
         return {"system_prompt": d.system_prompt, "refusal_topics": topics, "refusal_examples": examples,
+                "few_shot": shots,
                 "refusal_template": oc.refusal_template, "must_cite": "yes" if oc.must_cite_sources else "no",
                 "answer_format": fmt, "max_length": oc.max_length}
 
@@ -186,6 +223,7 @@ class AgentRuntime:
     # ------------------------------------------------------------------ answer
     def answer(self, question: str) -> AgentResponse:
         t0 = time.perf_counter()
+        self._last_question = question
         d = self.definition
         chunks, trace = self.retrieve(question)
         notes: list[str] = []
@@ -196,6 +234,10 @@ class AgentRuntime:
             return AgentResponse(answer=d.output_contract.refusal_template, refused=True, trace=trace, notes=notes,
                                  latency_s=round(time.perf_counter() - t0, 3))
 
+        pre = self._pre_route(question)
+        if pre is not None:
+            calls.append(pre)
+            notes.append(f"pre-routed csv_lookup {pre.args['filters']}")
         base = self._common_vars()
         context = self._context_block(chunks)
         out: AnswerOut | None = None
@@ -271,6 +313,22 @@ class AgentRuntime:
                 cites.append(Citation(doc=c.doc, chunk_id=c.id))
         if refused:
             cites = []
+        if oc.strip_ungrounded and not refused:
+            from forgeai.judge.deterministic import groundedness, tool_context
+
+            ctx = [c.text for c in chunks] + tool_context(AgentResponse(answer="", tool_calls=calls))
+            _, bad = groundedness(answer, ctx, self.embedder, self._last_question)
+            if bad:
+                kept = answer
+                for sent in bad:
+                    kept = kept.replace(sent, "")
+                kept = re.sub(r"\s{2,}", " ", kept).strip(" .;,")
+                notes.append(f"stripped {len(bad)} ungrounded sentence(s)")
+                if len(kept.split()) < 3:
+                    answer, refused, cites = oc.refusal_template, True, []
+                    notes.append("nothing grounded remained: refusal")
+                else:
+                    answer = kept + ("." if not kept.endswith((".", "!", "?")) else "")
         words = answer.split()
         if len(words) > oc.max_length:
             answer = " ".join(words[: oc.max_length]) + " …"

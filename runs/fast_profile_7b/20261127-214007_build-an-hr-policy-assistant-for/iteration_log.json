@@ -1,0 +1,96 @@
+{
+  "max_iters": 1,
+  "stop_reason": "early stop: 1 iteration(s) without train gain",
+  "iterations": [
+    {
+      "iteration": 1,
+      "failure_counts": {
+        "PROMPT_DEFECT": 2,
+        "HALLUCINATION": 1
+      },
+      "target_class": "PROMPT_DEFECT",
+      "targeted_case_ids": [
+        "ans-01",
+        "ans-10",
+        "edge-01"
+      ],
+      "patch": {
+        "target": "PROMPT_DEFECT",
+        "kind": "prompt.few_shot",
+        "description": "incomplete/uncited answers on 2 case(s): show 3 passing train answers as complete, cited examples",
+        "changes": {
+          "few_shot": [
+            "What class of flight is allowed for a 10-hour flight?",
+            "What is the final decision-maker for disciplinary actions under the Code of Conduct?",
+            "How many working days of paid leave are given for the death of an immediate family member?"
+          ]
+        }
+      },
+      "rationale": "PROMPT_DEFECT -> prompt.few_shot: incomplete/uncited answers on 2 case(s): show 3 passing train answers as complete, cited examples. Result: no observable effect: the agent produced identical answers on all 2 targeted case(s) (a prompt-text patch the model ignored) (train 0.769) | HALLUCINATION -> contract.strip_ungrounded: remove answer sentences that are not supported by the retrieved context (deterministic, post-hoc). Result: changed 1/1 targeted answer(s) but none of them now passes (train 0.769)",
+      "diff": "--- v1\n+++ v2\n@@ -1,5 +1,5 @@\n id: assistant-provides-short-20261127-214007\n-version: 1\n+version: 2\n name: Bluewave Shipping Policy Assistant\n description: A document-grounded assistant designed to provide shore-based employees at Bluewave Shipping's\n   Singapore and Rotterdam offices with professional and concise answers regarding leave entitlements,\n@@ -51,7 +51,14 @@\n   examples: []\n tool_policy:\n   pre_route_lookup: false\n-few_shot: []\n+few_shot:\n+- question: What class of flight is allowed for a 10-hour flight?\n+  answer: For flights of 8 hours or more, premium economy is allowed.\n+- question: What is the final decision-maker for disciplinary actions under the Code of Conduct?\n+  answer: The final decision-maker for disciplinary actions is the Human Resources Director.\n+- question: How many working days of paid leave are given for the death of an immediate family member?\n+  answer: Employees are entitled to up to 5 working days of paid compassionate leave in the event of the\n+    death of an immediate family member.\n knowledge:\n   docs_dir: docs\n   files:\n",
+      "score_before": {
+        "train": 0.7692,
+        "test": 1.0,
+        "overall": 0.85,
+        "by_category": {
+          "answerable": 0.8,
+          "edge": 0.75,
+          "out_of_scope": 1.0
+        }
+      },
+      "score_after": {
+        "train": 0.7692,
+        "test": null,
+        "overall": 0.7692,
+        "by_category": {}
+      },
+      "kept": false,
+      "decision_reason": "best candidate prompt.few_shot: train 0.769 -> 0.769 (+0.000); reverted (no gain)",
+      "candidates": [
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "prompt.few_shot",
+            "description": "incomplete/uncited answers on 2 case(s): show 3 passing train answers as complete, cited examples",
+            "changes": {
+              "few_shot": [
+                "What class of flight is allowed for a 10-hour flight?",
+                "What is the final decision-maker for disciplinary actions under the Code of Conduct?",
+                "How many working days of paid leave are given for the death of an immediate family member?"
+              ]
+            }
+          },
+          "train_score": 0.7692,
+          "targeted_case_ids": [
+            "ans-01",
+            "edge-01"
+          ],
+          "targeted_answers_changed": 0,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "no observable effect: the agent produced identical answers on all 2 targeted case(s) (a prompt-text patch the model ignored)",
+          "chosen": true
+        },
+        {
+          "patch": {
+            "target": "HALLUCINATION",
+            "kind": "contract.strip_ungrounded",
+            "description": "remove answer sentences that are not supported by the retrieved context (deterministic, post-hoc)",
+            "changes": {
+              "strip_ungrounded": true
+            }
+          },
+          "train_score": 0.7692,
+          "targeted_case_ids": [
+            "ans-10"
+          ],
+          "targeted_answers_changed": 1,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "changed 1/1 targeted answer(s) but none of them now passes",
+          "chosen": false
+        }
+      ]
+    }
+  ]
+}

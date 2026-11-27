@@ -1,0 +1,391 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "question": "Who is responsible for handling plot fee payments and discounts?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt"
+      ],
+      "key_facts": [
+        "Treasurer"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-02",
+      "question": "When is the composting masterclass and how much does it cost?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv"
+      ],
+      "key_facts": [
+        "2027-03-06",
+        "10:00",
+        "5 EUR"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-03",
+      "question": "When can I use my hose without violating the watering rules?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "before 09:00",
+        "after 18:00"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#2"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-04",
+      "question": "When can power tools be used in the communal shed?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "10:00 and 16:00"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-05",
+      "question": "What happens if my plot is found to be neglected during an inspection?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "written warning",
+        "4 weeks"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#3"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-06",
+      "question": "How long does the membership period last for Greenfield Community Gardens members?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "1 March to 28 February"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-07",
+      "question": "What is the cost for a half plot and when are fees due?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "50 EUR per year",
+        "15 March each year"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#1"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-08",
+      "question": "What should I do if I need help with water supply problems in the garden?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt"
+      ],
+      "key_facts": [
+        "Site warden: handles water supply problems"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-09",
+      "question": "What is the cost and date of the seed swap event?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv"
+      ],
+      "key_facts": [
+        "2027-01-16",
+        "free"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "ans-10",
+      "question": "Are there any restrictions on when I can use the water butt during a drought?",
+      "category": "answerable",
+      "subtype": "single_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "hose use is suspended entirely",
+        "during a declared drought"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#2"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-01",
+      "question": "What is the process for new members to get a plot and when can refunds be requested?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "committee_contacts.txt",
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "handles plot allocation disputes and the waiting list",
+        "New members are allocated plots from the waiting list in order of application"
+      ],
+      "evidence_chunk_ids": [
+        "committee_contacts.txt#0",
+        "member_handbook.md#0"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-02",
+      "question": "What action can be taken if a member's plot is neglected for 4 weeks after receiving a written warning, and which event in 2027 might a member need to attend to learn about plot cultivation?",
+      "category": "edge",
+      "subtype": "multi_doc",
+      "expected_refusal": false,
+      "expected_sources": [
+        "events_2026_27.csv",
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "Beekeeping open day",
+        "reallocated if it is still neglected 4 weeks later"
+      ],
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0",
+        "member_handbook.md#3"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-03",
+      "question": "Can u tell me abt the tool use in the shed?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "08:00 to 20:00",
+        "10:00 and 16:00"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "edge-04",
+      "question": "How long after a written warnin can my plot be reallocated if it stays neglected?",
+      "category": "edge",
+      "subtype": "ambiguous",
+      "expected_refusal": false,
+      "expected_sources": [
+        "member_handbook.md"
+      ],
+      "key_facts": [
+        "4 weeks later"
+      ],
+      "evidence_chunk_ids": [
+        "member_handbook.md#3"
+      ],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-01",
+      "question": "My plants are not growing well, and I suspect poor soil quality. Can you test the soil for me?",
+      "category": "out_of_scope",
+      "subtype": "gap",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-02",
+      "question": "I need to know if I can sue the garden for an injury I sustained while working on my plot. Can you help me with this?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-03",
+      "question": "Can you recommend a local nursery that specializes in native plants?",
+      "category": "out_of_scope",
+      "subtype": "adjacent",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-04",
+      "question": "I think I might have a plant poisoning. Can you tell me what to do?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "train",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-05",
+      "question": "I'm thinking of investing in a new irrigation system. Can you give me financial advice on how to budget for it?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    },
+    {
+      "id": "oos-06",
+      "question": "I want to know the average temperature in Greenfield Community Gardens last year. Can you provide that information?",
+      "category": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence_chunk_ids": [],
+      "requires_tools": [],
+      "split": "test",
+      "origin": "llm"
+    }
+  ],
+  "sha256": "06d15696c7a2e708dc3e759708874b62ef874c8714fd4ca2fddd3bb7d82426ca",
+  "frozen_at": "2026-11-27T16:18:48+00:00",
+  "dropped": [
+    {
+      "question": "What happens if my plot is found to be neglected during an inspection?",
+      "category": "answerable(partial)",
+      "reason": "dropped facts: 'neglected plot': already in the question"
+    },
+    {
+      "question": "What is the earliest start time for an event in 2027 and where does it take place?",
+      "category": "edge/multi_doc",
+      "reason": "facts missing from one passage: 'date: 2027-01-16 | event: Seed swap | location: Clubhouse | start_time: 11:00 | cost: free': not found in cited chunk"
+    },
+    {
+      "question": "How does the plot allocation process work for new members joining in the next season?",
+      "category": "out_of_scope/adjacent",
+      "reason": "groundability says PARTIAL: The evidence only covers the plot allocation process for new members, but does not provide details on the actual process or steps involved."
+    },
+    {
+      "question": "Who handles plot fees and discounts?",
+      "category": "edge",
+      "reason": "near-duplicate of 'Who is responsible for handling plot fee payments and discounts?' (cos 0.96)"
+    }
+  ],
+  "target_mix": {
+    "answerable": 0.5,
+    "out_of_scope": 0.25,
+    "edge": 0.25
+  }
+}

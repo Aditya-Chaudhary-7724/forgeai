@@ -1,0 +1,32 @@
+[    0.0s] stage: profile
+[    5.9s] profiled 3 docs (mixed, 377 words)
+[    5.9s] stage: interview
+[   29.5s] stage: requirements
+[   43.9s] stage: tools
+[   47.2s] tools accepted=['weather'] rejected=['csv_lookup', 'calculator', 'current_date']
+[   47.2s] stage: groundability
+[   82.6s] groundability: 8 supported, 4 partial, flagged gaps=['soil test results']
+[   82.6s] stage: generate
+[   87.4s] stage: evals
+[  170.3s] eval set: 37 cases, 9 dropped, sha256 6ee44ee3887e
+[  170.3s] stage: baseline
+[  357.1s] baseline: overall=0.811 by_split={'test': 0.9167, 'train': 0.76}
+[  357.1s] stage: calibration
+[  372.6s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=1.0
+[  372.6s] stage: optimize
+[  372.7s] iteration 1a: PROMPT_DEFECT x4 -> prompt.few_shot: incomplete/uncited answers on 4 case(s): show 3 passing train answers as complete, cited examples
+[  494.2s] iteration 1a: train 0.760 -> 0.800; changed 3/4 targeted answer(s) but none of them now passes
+[  494.2s] iteration 1b: WRONG_REFUSAL x2 -> retrieval.min_score_up: under-refusal on 2 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)
+[  615.1s] iteration 1b: train 0.760 -> 0.760; no observable effect: the agent produced identical answers on all 2 targeted case(s)
+[  672.4s] iteration 1: kept prompt.few_shot: train 0.760 -> 0.800 (+0.040); held-out 0.9167 -> 0.8333
+[  672.4s] iteration 2a: PROMPT_DEFECT x4 -> contract.format: bullet format makes multi-fact answers more complete
+[  792.9s] iteration 2a: train 0.800 -> 0.800; no observable effect: the agent produced identical answers on all 4 targeted case(s)
+[  792.9s] iteration 2b: WRONG_REFUSAL x1 -> refusal.examples: under-refusal on 1 case(s): add 1 refusal example(s) and a scope clause
+[  914.4s] iteration 2b: train 0.800 -> 0.840; fixed 1/1 targeted (+0 other), broke 0 previously passing train case(s)
+[  972.2s] iteration 2: kept refusal.examples: train 0.800 -> 0.840 (+0.040); held-out 0.8333 -> 0.8333
+[  974.9s] iteration 3a: PROMPT_DEFECT x4 -> prompt.completeness_rule: completeness defect on 3 case(s) (llm_critic)
+[ 1098.1s] iteration 3a: train 0.840 -> 0.840; changed 1/4 targeted answer(s) but none of them now passes
+[ 1098.1s] iteration 3: best candidate prompt.completeness_rule: train 0.840 -> 0.840 (+0.000); reverted (no gain)
+[ 1098.2s] final: v3 overall=0.838 by_split={'test': 0.8333, 'train': 0.84} (early stop: 1 iteration(s) without train gain)
+[ 1098.2s] stage: report
+[ 1098.2s] done

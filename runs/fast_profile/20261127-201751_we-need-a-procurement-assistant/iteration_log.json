@@ -1,0 +1,79 @@
+{
+  "max_iters": 1,
+  "stop_reason": "reached max_iters=1",
+  "iterations": [
+    {
+      "iteration": 1,
+      "failure_counts": {
+        "PROMPT_DEFECT": 5
+      },
+      "target_class": "PROMPT_DEFECT",
+      "targeted_case_ids": [
+        "ans-02",
+        "ans-03",
+        "ans-11",
+        "edge-02",
+        "edge-04"
+      ],
+      "patch": {
+        "target": "PROMPT_DEFECT",
+        "kind": "tool.pre_route",
+        "description": "1 case(s) did not call the needed tool; deterministically fetch the named CSV row first",
+        "changes": {
+          "pre_route_lookup": true
+        }
+      },
+      "rationale": "PROMPT_DEFECT -> tool.pre_route: 1 case(s) did not call the needed tool; deterministically fetch the named CSV row first. Result: fixed 1/5 targeted (+0 other), broke 0 previously passing train case(s) (train 0.692)",
+      "diff": "--- v1\n+++ v2\n@@ -1,5 +1,5 @@\n id: procurement-assistant-de-20261127-201751\n-version: 1\n+version: 2\n name: Procurement Assistant for Technical Superintendents and Buye\n description: You are the Procurement Assistant for technical superintendents and buyers who manage spare\n   parts for bulk carriers and container ships. Your role is to provide precise and informative assistance,\n@@ -46,7 +46,7 @@\n   refuse_when_not_in_documents: true\n   examples: []\n tool_policy:\n-  pre_route_lookup: false\n+  pre_route_lookup: true\n few_shot: []\n knowledge:\n   docs_dir: docs\n",
+      "score_before": {
+        "train": 0.6154,
+        "test": 0.7143,
+        "overall": 0.65,
+        "by_category": {
+          "answerable": 0.6154,
+          "edge": 0.6,
+          "out_of_scope": 1.0
+        }
+      },
+      "score_after": {
+        "train": 0.6923,
+        "test": 0.7143,
+        "overall": 0.7,
+        "by_category": {
+          "answerable": 0.6154,
+          "edge": 0.8,
+          "out_of_scope": 1.0
+        }
+      },
+      "kept": true,
+      "decision_reason": "kept tool.pre_route: train 0.615 -> 0.692 (+0.077); held-out 0.7143 -> 0.7143",
+      "candidates": [
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "tool.pre_route",
+            "description": "1 case(s) did not call the needed tool; deterministically fetch the named CSV row first",
+            "changes": {
+              "pre_route_lookup": true
+            }
+          },
+          "train_score": 0.6923,
+          "targeted_case_ids": [
+            "ans-02",
+            "ans-03",
+            "edge-02",
+            "edge-04",
+            "ans-11"
+          ],
+          "targeted_answers_changed": 1,
+          "fixed_case_ids": [
+            "edge-02"
+          ],
+          "broke_case_ids": [],
+          "explanation": "fixed 1/5 targeted (+0 other), broke 0 previously passing train case(s)",
+          "chosen": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "thresholds": {
+    "low": 0.45,
+    "high": 0.6
+  },
+  "items": [
+    {
+      "topic": "membership questions",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6551,
+      "evidence_chunk_ids": [
+        "member_handbook.md#0",
+        "member_handbook.md#1",
+        "member_handbook.md#3",
+        "member_handbook.md#4"
+      ],
+      "reason": "The evidence provides clear information on membership periods, plot allocation, fees, and plot upkeep rules.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "plot allocation",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6816,
+      "evidence_chunk_ids": [
+        "member_handbook.md#0",
+        "member_handbook.md#1",
+        "member_handbook.md#3"
+      ],
+      "reason": "These chunks cover plot allocation rules, fees, and upkeep requirements.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "plot sizes and fees",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.8345,
+      "evidence_chunk_ids": [
+        "member_handbook.md#1"
+      ],
+      "reason": "The chunk directly states the plot sizes and associated fees.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "watering rules",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7381,
+      "evidence_chunk_ids": [
+        "member_handbook.md#2"
+      ],
+      "reason": "The evidence directly addresses watering rules, including times and restrictions during droughts.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "plot upkeep and inspections",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.7504,
+      "evidence_chunk_ids": [
+        "member_handbook.md#3"
+      ],
+      "reason": "The evidence mentions plot inspections and warnings but does not provide details about the frequency or specific aspects of plot upkeep.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "shed and tools",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7237,
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "reason": "The evidence directly addresses the availability and usage rules of the communal shed and tools.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "prohibited activities",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6029,
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "reason": "The evidence mentions prohibited items and activities, but does not comprehensively cover all prohibited activities related to the topic.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "upcoming events",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.7067,
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0"
+      ],
+      "reason": "topic matches table column events_2026_27.csv:event",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "committee member contacts",
+      "verdict": "PARTIAL",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.7017,
+      "evidence_chunk_ids": [],
+      "reason": "None of the provided evidence chunks contain information about committee member contacts. [conflict: LLM says unsupported but similarity 0.70 is high]",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "weather updates",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6067,
+      "evidence_chunk_ids": [
+        "events_2026_27.csv#0",
+        "member_handbook.md#2"
+      ],
+      "reason": "answerable with the attached 'weather' tool over document values",
+      "decided_by": "tool_match"
+    },
+    {
+      "topic": "soil test results",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.5499,
+      "evidence_chunk_ids": [],
+      "reason": "None of the provided evidence chunks contain information about soil test results.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "membership requirements",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6417,
+      "evidence_chunk_ids": [
+        "member_handbook.md#0",
+        "member_handbook.md#1"
+      ],
+      "reason": "The evidence provides clear rules for membership, including plot allocation, fees, and discounts.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "prohibited items",
+      "verdict": "PARTIAL",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.571,
+      "evidence_chunk_ids": [
+        "member_handbook.md#4"
+      ],
+      "reason": "The evidence directly states that prohibited items include bonfires, chemical weedkillers containing glyphosate, and keeping livestock other than bees. [downgraded: similarity 0.57 < 0.6]",
+      "decided_by": "llm"
+    }
+  ]
+}

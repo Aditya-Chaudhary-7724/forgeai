@@ -1,0 +1,92 @@
+{
+  "max_iters": 1,
+  "stop_reason": "early stop: 1 iteration(s) without train gain",
+  "iterations": [
+    {
+      "iteration": 1,
+      "failure_counts": {
+        "PROMPT_DEFECT": 1,
+        "WRONG_REFUSAL": 1
+      },
+      "target_class": "WRONG_REFUSAL",
+      "targeted_case_ids": [
+        "ans-05",
+        "oos-05"
+      ],
+      "patch": {
+        "target": "WRONG_REFUSAL",
+        "kind": "retrieval.min_score_up",
+        "description": "under-refusal on 1 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)",
+        "changes": {
+          "min_score": 0.4
+        }
+      },
+      "rationale": "WRONG_REFUSAL -> retrieval.min_score_up: under-refusal on 1 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal). Result: no observable effect: the agent produced identical answers on all 1 targeted case(s) (train 0.846) | PROMPT_DEFECT -> prompt.few_shot: incomplete/uncited answers on 1 case(s): show 3 passing train answers as complete, cited examples. Result: fixed 0/1 targeted (+0 other), broke 1 previously passing train case(s) (train 0.769)",
+      "diff": "--- v1\n+++ v2\n@@ -1,5 +1,5 @@\n id: hr-policy-assistant-blue-20261127-202158\n-version: 1\n+version: 2\n name: Bluewave Ltd. HR Policy Assistant\n description: You are the HR policy assistant for Bluewave Ltd. shore-based staff in Singapore and Rotterdam\n   offices will provide concise, friendly answers to leave entitlements, business travel rules, and expense\n@@ -27,7 +27,7 @@\n   hybrid_weights:\n     dense: 0.6\n     bm25: 0.4\n-  min_score: 0.3\n+  min_score: 0.4\n   query_rewrite: false\n tools: []\n output_contract:\n",
+      "score_before": {
+        "train": 0.8462,
+        "test": 0.7143,
+        "overall": 0.8,
+        "by_category": {
+          "answerable": 0.8462,
+          "edge": 0.5,
+          "out_of_scope": 0.8
+        }
+      },
+      "score_after": {
+        "train": 0.8462,
+        "test": null,
+        "overall": 0.8462,
+        "by_category": {}
+      },
+      "kept": false,
+      "decision_reason": "best candidate retrieval.min_score_up: train 0.846 -> 0.846 (+0.000); reverted (no gain)",
+      "candidates": [
+        {
+          "patch": {
+            "target": "WRONG_REFUSAL",
+            "kind": "retrieval.min_score_up",
+            "description": "under-refusal on 1 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)",
+            "changes": {
+              "min_score": 0.4
+            }
+          },
+          "train_score": 0.8462,
+          "targeted_case_ids": [
+            "oos-05"
+          ],
+          "targeted_answers_changed": 0,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "no observable effect: the agent produced identical answers on all 1 targeted case(s)",
+          "chosen": true
+        },
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "prompt.few_shot",
+            "description": "incomplete/uncited answers on 1 case(s): show 3 passing train answers as complete, cited examples",
+            "changes": {
+              "few_shot": [
+                "What must employees do if they have a financial interest in a supplier they frequently work with?",
+                "What is the minimum time required to submit a travel request form for it to be processed?",
+                "How many days of paid compassionate leave are employees entitled to?"
+              ]
+            }
+          },
+          "train_score": 0.7692,
+          "targeted_case_ids": [
+            "ans-05"
+          ],
+          "targeted_answers_changed": 0,
+          "fixed_case_ids": [],
+          "broke_case_ids": [
+            "ans-04"
+          ],
+          "explanation": "fixed 0/1 targeted (+0 other), broke 1 previously passing train case(s)",
+          "chosen": false
+        }
+      ]
+    }
+  ]
+}

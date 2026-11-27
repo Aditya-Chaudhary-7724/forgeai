@@ -13,6 +13,26 @@ def _pct(x: float | None) -> str:
     return "n/a" if x is None else f"{x * 100:.1f}%"
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes out of n (well-behaved at small n and at 0% / 100%)."""
+    if n == 0:
+        return 0.0, 0.0
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def _ci(rate: float | None, n: int) -> str:
+    """'82.6% [63–93] (n=23)' - every score in the report carries its 95% interval."""
+    if rate is None or n == 0:
+        return "n/a"
+    k = round(rate * n)
+    lo, hi = wilson(k, n)
+    return f"{rate * 100:.1f}% [{lo * 100:.0f}–{hi * 100:.0f}] (n={n})"
+
+
 def _md_escape(s: str, n: int = 160) -> str:
     s = " ".join(str(s).split()).replace("|", "\\|")
     return s if len(s) <= n else s[: n - 1] + "…"
@@ -48,13 +68,20 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
 
     # ------------------------------------------------------------ headline
     add("## Headline scores\n")
+    n_cat = Counter(c.category for c in evalset.cases)
+    add("Each cell is the pass rate with a **95% Wilson confidence interval** and the number of cases.\n")
     add("| | overall | train | held-out test | answerable | out_of_scope | edge |")
     add("|---|---|---|---|---|---|---|")
     for label, sc in (("baseline (v1)", b), (f"final (v{final.version})", f)):
-        add(f"| {label} | {_pct(sc.overall)} | {_pct(sc.by_split.get('train'))} | {_pct(sc.by_split.get('test'))} | "
-            f"{_pct(sc.by_category.get('answerable'))} | {_pct(sc.by_category.get('out_of_scope'))} | "
-            f"{_pct(sc.by_category.get('edge'))} |")
+        add(f"| {label} | {_ci(sc.overall, sc.n)} | {_ci(sc.by_split.get('train'), n_train)} | "
+            f"{_ci(sc.by_split.get('test'), n_test)} | {_ci(sc.by_category.get('answerable'), n_cat['answerable'])} | "
+            f"{_ci(sc.by_category.get('out_of_scope'), n_cat['out_of_scope'])} | "
+            f"{_ci(sc.by_category.get('edge'), n_cat['edge'])} |")
     add("")
+    lo, hi = wilson(round(f.overall * f.n), f.n)
+    add(f"Noise: with n={f.n} the overall score could plausibly lie anywhere from {lo:.0%} to {hi:.0%}. Differences "
+        "smaller than the interval width (for example between baseline and final, or between train and held-out) "
+        "are not evidence of a real change.\n")
     honesty: list[str] = []
     tr, te = f.by_split.get("train", 0), f.by_split.get("test", 0)
     if n_test:
@@ -87,6 +114,8 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
     oc = final.output_contract
     add(f"- **Output contract:** format={oc.format}, must_cite_sources={oc.must_cite_sources}, "
         f"max_length={oc.max_length} words")
+    add(f"- **Runtime policies:** tool pre-router={final.tool_policy.pre_route_lookup}, "
+        f"strip_ungrounded={oc.strip_ungrounded}, few-shot examples={len(final.few_shot)}")
     add(f"- **Refusal topics:** {', '.join(final.refusal_policy.refuse_topics) or 'none'}; "
         f"{len(final.refusal_policy.examples)} refusal example(s)")
     add("\n<details><summary>System prompt</summary>\n\n```text\n" + final.system_prompt + "\n```\n</details>\n")
@@ -170,16 +199,30 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
         "failures are never shown to the critic.\n")
     if budget:
         add("Budget: " + ", ".join(f"{k}={v}" for k, v in budget.items() if v is not None) + "\n")
-    add("| iter | failure counts (train) | target | patch | train before→after | test before→after | kept |")
-    add("|---|---|---|---|---|---|---|")
+    add("Each iteration proposes up to 2 patches for different failure classes. Each is scored on the train split, "
+        "and the better one is kept only if it beats the current train score. Held-out scores are computed only "
+        "for kept patches.\n")
+    add("| iter | failure counts (train) | candidate patch | train before→after | targeted answers changed | fixed / broke | why (evidence) | kept |")
+    add("|---|---|---|---|---|---|---|---|")
     for it in iterations.iterations:
-        a = it.score_after
-        add(f"| {it.iteration} | {', '.join(f'{k}:{v}' for k, v in it.failure_counts.items())} | "
-            f"{it.target_class or '-'} | {_md_escape(it.patch.kind + ': ' + it.patch.description, 110) if it.patch else '-'} | "
-            f"{_pct(it.score_before.train)} → {_pct(a.train) if a else '-'} | "
-            f"{_pct(it.score_before.test)} → {_pct(a.test) if a else '-'} | {'yes' if it.kept else 'no'} |")
+        counts = ", ".join(f"{k}:{v}" for k, v in it.failure_counts.items())
+        if not it.candidates:
+            add(f"| {it.iteration} | {counts} | - | - | - | - | {_md_escape(it.rationale, 100)} | no |")
+        for c in it.candidates:
+            add(f"| {it.iteration} | {counts} | {c.patch.target} → `{c.patch.kind}`: {_md_escape(c.patch.description, 90)} | "
+                f"{_ci(it.score_before.train, n_train)} → {_ci(c.train_score, n_train)} | "
+                f"{c.targeted_answers_changed}/{len(c.targeted_case_ids)} | {len(c.fixed_case_ids)} / {len(c.broke_case_ids)} | "
+                f"{_md_escape(c.explanation, 140)} | {'**yes**' if c.chosen and it.kept else 'no'} |")
     if not iterations.iterations:
-        add("| - | - | - | - | - | - | - |")
+        add("| - | - | - | - | - | - | - | - |")
+    kept_its = [it for it in iterations.iterations if it.kept]
+    if kept_its:
+        for it in kept_its:
+            add(f"\nIteration {it.iteration} kept: held-out {_ci(it.score_before.test, n_test)} → "
+                f"{_ci(it.score_after.test if it.score_after else None, n_test)}.")
+    else:
+        add("\n**No patch was kept.** The evidence column shows, for each patch, whether the agent's answers "
+            "changed at all, what it fixed and what it broke.")
     add("\nFull diffs and rationales are in `iteration_log.json`.\n")
 
     # ------------------------------------------------------------ failures

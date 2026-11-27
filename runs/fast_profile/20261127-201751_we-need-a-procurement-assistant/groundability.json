@@ -1,0 +1,186 @@
+{
+  "thresholds": {
+    "low": 0.45,
+    "high": 0.6
+  },
+  "items": [
+    {
+      "topic": "spares_catalogue_lookup",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7051,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#29",
+        "spares_catalogue.csv#4",
+        "spares_catalogue.csv#6",
+        "spares_catalogue.csv#22",
+        "spares_catalogue.csv#14"
+      ],
+      "reason": "The evidence includes multiple rows from the spares_catalogue.csv table, which directly supports lookup of spare parts by part number, vessel class, and supplier.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "supplier_payment_terms",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.7317,
+      "evidence_chunk_ids": [],
+      "reason": "topic matches table column spares_catalogue.csv:supplier",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "volume_discounts",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7657,
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#1",
+        "supplier_terms_marisupply_oceanparts.pdf#4",
+        "supplier_terms_harbor_nordic.pdf#1",
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#29"
+      ],
+      "reason": "The evidence provides specific details about volume discounts offered by different suppliers, including the thresholds and discount percentages.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "delivery_conditions",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6343,
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2",
+        "supplier_terms_harbor_nordic.pdf#4",
+        "supplier_terms_marisupply_oceanparts.pdf#2",
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "reason": "The evidence provides information about delivery conditions from different suppliers, but does not cover all aspects of delivery conditions for a single supplier.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "warranty_conditions",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6592,
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2",
+        "supplier_terms_marisupply_oceanparts.pdf#5"
+      ],
+      "reason": "The evidence provides information about warranty conditions for Harbor Spares GmbH and Oceanparts BV, but does not cover all aspects of warranty conditions for all suppliers.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "order_total_calculation",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.572,
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#4",
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "reason": "answerable with the attached 'calculator' tool over document values",
+      "decided_by": "tool_match"
+    },
+    {
+      "topic": "real_time_stock_levels",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6124,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#0"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:lead_time_days",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "part number",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6248,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#7",
+        "spares_catalogue.csv#3",
+        "spares_catalogue.csv#21",
+        "spares_catalogue.csv#29"
+      ],
+      "reason": "The evidence provides detailed information about various parts, their prices, vessel classes, and suppliers, which supports questions about the topic.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "description",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.5737,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#7"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:description",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "vessel class",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6465,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#29"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:vessel_class",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "unit price",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6506,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#0"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:unit_price",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "lead time",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.5532,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#4"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:lead_time_days",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "warranty details",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6867,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11"
+      ],
+      "reason": "The evidence provides information about warranties and delivery times, but does not explicitly state the warranty period for all suppliers.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "real-time stock level",
+      "verdict": "PARTIAL",
+      "llm_verdict": "PARTIAL",
+      "max_similarity": 0.6006,
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#4",
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#0",
+        "spares_catalogue.csv#14",
+        "spares_catalogue.csv#4"
+      ],
+      "reason": "The evidence provides information about suppliers, lead times, and unit prices, but does not directly address real-time stock levels.",
+      "decided_by": "llm"
+    }
+  ]
+}

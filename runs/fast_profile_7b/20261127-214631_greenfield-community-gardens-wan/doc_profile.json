@@ -1,0 +1,65 @@
+{
+  "docs_dir": "runs/fast_profile_7b/20261127-214631_greenfield-community-gardens-wan/docs",
+  "docs": [
+    {
+      "file": "committee_contacts.txt",
+      "doc_type": "txt",
+      "size_bytes": 417,
+      "n_pages": 0,
+      "n_words": 61,
+      "n_rows": 0,
+      "headings": [],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "Greenfield Community Gardens committee roles include plot allocation, finance, membership, and site management. Refunds for plots are limited, and gate keys have a replacement cost.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "events_2026_27.csv",
+      "doc_type": "csv",
+      "size_bytes": 350,
+      "n_pages": 0,
+      "n_words": 98,
+      "n_rows": 6,
+      "headings": [],
+      "columns": [
+        "date",
+        "event",
+        "location",
+        "start_time",
+        "cost"
+      ],
+      "numeric_columns": [],
+      "id_column": "date",
+      "summary": "Summary of events for 2026-2027 including workshops, swaps, meetings, and sales with free and paid admission details.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "member_handbook.md",
+      "doc_type": "md",
+      "size_bytes": 1236,
+      "n_pages": 0,
+      "n_words": 218,
+      "n_rows": 0,
+      "headings": [
+        "Greenfield Community Gardens - Member Handbook",
+        "Membership",
+        "Plot Sizes and Fees",
+        "Watering Rules",
+        "Plot Upkeep",
+        "Shed and Tools",
+        "Prohibited Items"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "This handbook covers membership, plot sizes and fees, watering rules, plot upkeep, and prohibited items for Greenfield Community Gardens.",
+      "summary_source": "llm"
+    }
+  ],
+  "total_words": 377,
+  "tabular_fraction": 0.26,
+  "kind": "mixed",
+  "skipped_files": []
+}

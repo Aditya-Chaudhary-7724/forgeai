@@ -36,7 +36,7 @@ def test_generate_evalset_mix_split_and_hash(docs_dir: Path) -> None:
     assert cats["answerable"] >= 8 and cats["out_of_scope"] >= 4 and cats["edge"] >= 4
     assert len({c.id for c in es.cases}) == len(es.cases)
     test = [c for c in es.cases if c.split == "test"]
-    assert 0.15 <= len(test) / len(es.cases) <= 0.35
+    assert 0.15 <= len(test) / len(es.cases) <= 0.4  # ceil per category: slightly above 27% on small sets
     assert {c.category for c in test} == {"answerable", "out_of_scope", "edge"}  # stratified
     assert verify_hash(es)
     es.cases[0].question += " tampered"
@@ -78,3 +78,36 @@ def test_harness_and_calibration(docs_dir: Path) -> None:
     assert cal.catch_rate["wrong_refusal"] == 1.0
     assert cal.catch_rate["hallucinated_fact"] == 1.0
     assert cal.known_good_pass_rate is not None and cal.known_good_pass_rate >= 0.5
+
+
+def test_split_gives_at_least_10_heldout_at_38_cases() -> None:
+    from forgeai.evals.generator import assign_ids_and_split
+
+    mk = lambda cat, i: EvalCase(id="", question=f"{cat} question {i}", category=cat, subtype="s",  # noqa: E731
+                                 expected_refusal=cat == "out_of_scope")
+    cases = [mk("answerable", i) for i in range(19)] + [mk("out_of_scope", i) for i in range(10)] + \
+            [mk("edge", i) for i in range(9)]
+    out = assign_ids_and_split(cases)
+    test = [c for c in out if c.split == "test"]
+    assert len(test) >= 10 and len(out) - len(test) >= 25
+
+
+def test_ambiguous_rephrasing_must_preserve_meaning(docs_dir: Path) -> None:
+    import json as _json
+
+    from forgeai.llm.backends import FakeBackend
+    from forgeai.llm.client import LLMClient
+
+    llm, prof, docs, req, rt = _setup(docs_dir)
+    base = EvalCase(id="", question="How many days of paid sick leave can employees take per year?",
+                    category="answerable", subtype="single_doc", expected_refusal=False,
+                    expected_sources=["leave_policy.md"], key_facts=["10 days"],
+                    evidence_chunk_ids=[next(c.id for c in rt.index.chunks if "sick leave" in c.text.lower())])
+    drift = LLMClient(FakeBackend(lambda m, meta: _json.dumps({"question": "Is the office canteen any good?"})), "m")
+    g = _Gen(req, prof, docs, rt.index, [], drift)
+    assert g.ambiguous(1, [base]) == []
+    assert any("meaning drift" in d.reason or "evidence" in d.reason for d in g.dropped)
+    keep = LLMClient(FakeBackend(lambda m, meta: _json.dumps(
+        {"question": "how many paid sick leave days do employees get per year??"})), "m")
+    g2 = _Gen(req, prof, docs, rt.index, [], keep)
+    assert len(g2.ambiguous(1, [base])) == 1

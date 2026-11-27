@@ -1,0 +1,22 @@
+[    0.0s] stage: profile
+[    5.6s] profiled 3 docs (tabular, 4330 words)
+[    5.6s] stage: interview
+[   16.7s] stage: requirements
+[   27.1s] stage: tools
+[   29.9s] tools accepted=['csv_lookup', 'calculator'] rejected=['weather', 'current_date']
+[   29.9s] stage: groundability
+[   54.0s] groundability: 10 supported, 4 partial, flagged gaps=[]
+[   54.0s] stage: generate
+[   58.4s] stage: evals
+[   82.6s] eval set: 20 cases, 5 dropped, sha256 85f872369dc5
+[   82.6s] stage: baseline
+[  162.4s] baseline: overall=0.650 by_split={'test': 0.7143, 'train': 0.6154}
+[  162.4s] stage: calibration
+[  172.0s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=0.75
+[  172.0s] stage: optimize
+[  172.0s] iteration 1a: PROMPT_DEFECT x5 -> tool.pre_route: 1 case(s) did not call the needed tool; deterministically fetch the named CSV row first
+[  217.7s] iteration 1a: train 0.615 -> 0.692; fixed 1/5 targeted (+0 other), broke 0 previously passing train case(s)
+[  246.6s] iteration 1: kept tool.pre_route: train 0.615 -> 0.692 (+0.077); held-out 0.7143 -> 0.7143
+[  246.6s] final: v2 overall=0.700 by_split={'test': 0.7143, 'train': 0.6923} (reached max_iters=1)
+[  246.6s] stage: report
+[  246.6s] done

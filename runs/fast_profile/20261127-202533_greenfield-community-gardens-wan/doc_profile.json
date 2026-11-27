@@ -1,0 +1,65 @@
+{
+  "docs_dir": "runs/fast_profile/20261127-202533_greenfield-community-gardens-wan/docs",
+  "docs": [
+    {
+      "file": "committee_contacts.txt",
+      "doc_type": "txt",
+      "size_bytes": 417,
+      "n_pages": 0,
+      "n_words": 61,
+      "n_rows": 0,
+      "headings": [],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "Describes committee roles and responsibilities for Greenfield Community Gardens including plot allocation, fees, membership, and site issues.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "events_2026_27.csv",
+      "doc_type": "csv",
+      "size_bytes": 350,
+      "n_pages": 0,
+      "n_words": 98,
+      "n_rows": 6,
+      "headings": [],
+      "columns": [
+        "date",
+        "event",
+        "location",
+        "start_time",
+        "cost"
+      ],
+      "numeric_columns": [],
+      "id_column": "date",
+      "summary": "CSV file listing events scheduled for 2026-2027 with details including date, event name, location, start time, and cost.",
+      "summary_source": "llm"
+    },
+    {
+      "file": "member_handbook.md",
+      "doc_type": "md",
+      "size_bytes": 1236,
+      "n_pages": 0,
+      "n_words": 218,
+      "n_rows": 0,
+      "headings": [
+        "Greenfield Community Gardens - Member Handbook",
+        "Membership",
+        "Plot Sizes and Fees",
+        "Watering Rules",
+        "Plot Upkeep",
+        "Shed and Tools",
+        "Prohibited Items"
+      ],
+      "columns": [],
+      "numeric_columns": [],
+      "id_column": null,
+      "summary": "Greenfield Community Gardens handbook covers membership, plot sizes and fees, watering rules, upkeep requirements, communal resources, and prohibited items. It outlines membership terms, plot allocation, fees, watering hours, and maintenance responsibilities. Prohibited activities are also specified.",
+      "summary_source": "llm"
+    }
+  ],
+  "total_words": 377,
+  "tabular_fraction": 0.26,
+  "kind": "mixed",
+  "skipped_files": []
+}

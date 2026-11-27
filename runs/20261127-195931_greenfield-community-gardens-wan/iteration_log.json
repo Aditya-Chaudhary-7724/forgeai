@@ -1,0 +1,269 @@
+{
+  "max_iters": 3,
+  "stop_reason": "early stop: 1 iteration(s) without train gain",
+  "iterations": [
+    {
+      "iteration": 1,
+      "failure_counts": {
+        "PROMPT_DEFECT": 4,
+        "WRONG_REFUSAL": 2
+      },
+      "target_class": "PROMPT_DEFECT",
+      "targeted_case_ids": [
+        "ans-02",
+        "ans-15",
+        "edge-01",
+        "edge-02",
+        "oos-03",
+        "oos-09"
+      ],
+      "patch": {
+        "target": "PROMPT_DEFECT",
+        "kind": "prompt.few_shot",
+        "description": "incomplete/uncited answers on 4 case(s): show 3 passing train answers as complete, cited examples",
+        "changes": {
+          "few_shot": [
+            "Who is responsible for handling plot fee payments and discounts?",
+            "When can I use my hose without violating the watering rules?",
+            "What is the cost and date of the seed swap event?"
+          ]
+        }
+      },
+      "rationale": "PROMPT_DEFECT -> prompt.few_shot: incomplete/uncited answers on 4 case(s): show 3 passing train answers as complete, cited examples. Result: changed 3/4 targeted answer(s) but none of them now passes (train 0.800) | WRONG_REFUSAL -> retrieval.min_score_up: under-refusal on 2 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal). Result: no observable effect: the agent produced identical answers on all 2 targeted case(s) (train 0.760)",
+      "diff": "--- v1\n+++ v2\n@@ -1,5 +1,5 @@\n id: assistant-provides-infor-20261127-195931\n-version: 1\n+version: 2\n name: Greenfield Community Gardens Assistant\n description: A document-grounded assistant designed to provide Greenfield Community Gardens members with\n   accurate and up-to-date information on various aspects of the garden, including membership, plot allocation,\n@@ -49,7 +49,14 @@\n   examples: []\n tool_policy:\n   pre_route_lookup: false\n-few_shot: []\n+few_shot:\n+- question: Who is responsible for handling plot fee payments and discounts?\n+  answer: Plot fee payments, discounts, and refunds are handled by the Treasurer.\n+- question: When can I use my hose without violating the watering rules?\n+  answer: You can use your hose before 09:00 or after 18:00. Hose use is suspended entirely during declared\n+    droughts.\n+- question: What is the cost and date of the seed swap event?\n+  answer: The seed swap event is on 2027-01-16 and is free.\n knowledge:\n   docs_dir: docs\n   files:\n",
+      "score_before": {
+        "train": 0.76,
+        "test": 0.9167,
+        "overall": 0.8108,
+        "by_category": {
+          "answerable": 0.8421,
+          "edge": 0.6667,
+          "out_of_scope": 0.8333
+        }
+      },
+      "score_after": {
+        "train": 0.8,
+        "test": 0.8333,
+        "overall": 0.8108,
+        "by_category": {
+          "answerable": 0.8421,
+          "edge": 0.5,
+          "out_of_scope": 0.9167
+        }
+      },
+      "kept": true,
+      "decision_reason": "kept prompt.few_shot: train 0.760 -> 0.800 (+0.040); held-out 0.9167 -> 0.8333",
+      "candidates": [
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "prompt.few_shot",
+            "description": "incomplete/uncited answers on 4 case(s): show 3 passing train answers as complete, cited examples",
+            "changes": {
+              "few_shot": [
+                "Who is responsible for handling plot fee payments and discounts?",
+                "When can I use my hose without violating the watering rules?",
+                "What is the cost and date of the seed swap event?"
+              ]
+            }
+          },
+          "train_score": 0.8,
+          "targeted_case_ids": [
+            "ans-02",
+            "ans-15",
+            "edge-01",
+            "edge-02"
+          ],
+          "targeted_answers_changed": 3,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "changed 3/4 targeted answer(s) but none of them now passes",
+          "chosen": true
+        },
+        {
+          "patch": {
+            "target": "WRONG_REFUSAL",
+            "kind": "retrieval.min_score_up",
+            "description": "under-refusal on 2 case(s): raise min_score so weakly related context is dropped (no context -> deterministic refusal)",
+            "changes": {
+              "min_score": 0.4
+            }
+          },
+          "train_score": 0.76,
+          "targeted_case_ids": [
+            "oos-03",
+            "oos-09"
+          ],
+          "targeted_answers_changed": 0,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "no observable effect: the agent produced identical answers on all 2 targeted case(s)",
+          "chosen": false
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "failure_counts": {
+        "PROMPT_DEFECT": 4,
+        "WRONG_REFUSAL": 1
+      },
+      "target_class": "WRONG_REFUSAL",
+      "targeted_case_ids": [
+        "ans-02",
+        "ans-15",
+        "edge-01",
+        "edge-02",
+        "oos-09"
+      ],
+      "patch": {
+        "target": "WRONG_REFUSAL",
+        "kind": "refusal.examples",
+        "description": "under-refusal on 1 case(s): add 1 refusal example(s) and a scope clause",
+        "changes": {
+          "add_examples": [
+            "How do I properly store tools and equipment for the winter?"
+          ],
+          "add_rule": "Refuse questions that are outside the listed scope or that ask about topics the documents do not cover, even when they sound related to the domain."
+        }
+      },
+      "rationale": "PROMPT_DEFECT -> contract.format: bullet format makes multi-fact answers more complete. Result: no observable effect: the agent produced identical answers on all 4 targeted case(s) (train 0.800) | WRONG_REFUSAL -> refusal.examples: under-refusal on 1 case(s): add 1 refusal example(s) and a scope clause. Result: fixed 1/1 targeted (+0 other), broke 0 previously passing train case(s) (train 0.840)",
+      "diff": "--- v2\n+++ v3\n@@ -1,5 +1,5 @@\n id: assistant-provides-infor-20261127-195931\n-version: 2\n+version: 3\n name: Greenfield Community Gardens Assistant\n description: A document-grounded assistant designed to provide Greenfield Community Gardens members with\n   accurate and up-to-date information on various aspects of the garden, including membership, plot allocation,\n@@ -19,6 +19,7 @@\n   - If the context does not contain the answer, refuse using the refusal template instead of guessing.\n   - Quote figures (amounts, days, limits, dates, codes) exactly as written in the documents.\n   - Cite the chunk ids of every passage you used.\n+  - Refuse questions that are outside the listed scope or that ask about topics the documents do not cover, even when they sound related to the domain.\n retrieval:\n   chunk_size: 120\n   chunk_overlap: 20\n@@ -46,7 +47,9 @@\n   - historical weather data\n   - soil test results\n   refuse_when_not_in_documents: true\n-  examples: []\n+  examples:\n+  - question: How do I properly store tools and equipment for the winter?\n+    response: I'm sorry, I can't help with that. It is not covered by the documents I have access to.\n tool_policy:\n   pre_route_lookup: false\n few_shot:\n",
+      "score_before": {
+        "train": 0.8,
+        "test": 0.8333,
+        "overall": 0.8108,
+        "by_category": {
+          "answerable": 0.8421,
+          "edge": 0.5,
+          "out_of_scope": 0.9167
+        }
+      },
+      "score_after": {
+        "train": 0.84,
+        "test": 0.8333,
+        "overall": 0.8378,
+        "by_category": {
+          "answerable": 0.8421,
+          "edge": 0.5,
+          "out_of_scope": 1.0
+        }
+      },
+      "kept": true,
+      "decision_reason": "kept refusal.examples: train 0.800 -> 0.840 (+0.040); held-out 0.8333 -> 0.8333",
+      "candidates": [
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "contract.format",
+            "description": "bullet format makes multi-fact answers more complete",
+            "changes": {
+              "format": "bullets"
+            }
+          },
+          "train_score": 0.8,
+          "targeted_case_ids": [
+            "ans-02",
+            "ans-15",
+            "edge-01",
+            "edge-02"
+          ],
+          "targeted_answers_changed": 0,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "no observable effect: the agent produced identical answers on all 4 targeted case(s)",
+          "chosen": false
+        },
+        {
+          "patch": {
+            "target": "WRONG_REFUSAL",
+            "kind": "refusal.examples",
+            "description": "under-refusal on 1 case(s): add 1 refusal example(s) and a scope clause",
+            "changes": {
+              "add_examples": [
+                "How do I properly store tools and equipment for the winter?"
+              ],
+              "add_rule": "Refuse questions that are outside the listed scope or that ask about topics the documents do not cover, even when they sound related to the domain."
+            }
+          },
+          "train_score": 0.84,
+          "targeted_case_ids": [
+            "oos-09"
+          ],
+          "targeted_answers_changed": 1,
+          "fixed_case_ids": [
+            "oos-09"
+          ],
+          "broke_case_ids": [],
+          "explanation": "fixed 1/1 targeted (+0 other), broke 0 previously passing train case(s)",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "failure_counts": {
+        "PROMPT_DEFECT": 4
+      },
+      "target_class": "PROMPT_DEFECT",
+      "targeted_case_ids": [
+        "ans-02",
+        "ans-15",
+        "edge-01",
+        "edge-02"
+      ],
+      "patch": {
+        "target": "PROMPT_DEFECT",
+        "kind": "prompt.completeness_rule",
+        "description": "completeness defect on 3 case(s) (llm_critic)",
+        "changes": {
+          "add_rule": "Ensure all parts of the question are addressed in the answer, even if some parts are not directly answered."
+        }
+      },
+      "rationale": "PROMPT_DEFECT -> prompt.completeness_rule: completeness defect on 3 case(s) (llm_critic). Result: changed 1/4 targeted answer(s) but none of them now passes (train 0.840)",
+      "diff": "--- v3\n+++ v4\n@@ -1,5 +1,5 @@\n id: assistant-provides-infor-20261127-195931\n-version: 3\n+version: 4\n name: Greenfield Community Gardens Assistant\n description: A document-grounded assistant designed to provide Greenfield Community Gardens members with\n   accurate and up-to-date information on various aspects of the garden, including membership, plot allocation,\n@@ -20,6 +20,7 @@\n   - Quote figures (amounts, days, limits, dates, codes) exactly as written in the documents.\n   - Cite the chunk ids of every passage you used.\n   - Refuse questions that are outside the listed scope or that ask about topics the documents do not cover, even when they sound related to the domain.\n+  - Ensure all parts of the question are addressed in the answer, even if some parts are not directly answered.\n retrieval:\n   chunk_size: 120\n   chunk_overlap: 20\n",
+      "score_before": {
+        "train": 0.84,
+        "test": 0.8333,
+        "overall": 0.8378,
+        "by_category": {
+          "answerable": 0.8421,
+          "edge": 0.5,
+          "out_of_scope": 1.0
+        }
+      },
+      "score_after": {
+        "train": 0.84,
+        "test": null,
+        "overall": 0.84,
+        "by_category": {}
+      },
+      "kept": false,
+      "decision_reason": "best candidate prompt.completeness_rule: train 0.840 -> 0.840 (+0.000); reverted (no gain)",
+      "candidates": [
+        {
+          "patch": {
+            "target": "PROMPT_DEFECT",
+            "kind": "prompt.completeness_rule",
+            "description": "completeness defect on 3 case(s) (llm_critic)",
+            "changes": {
+              "add_rule": "Ensure all parts of the question are addressed in the answer, even if some parts are not directly answered."
+            }
+          },
+          "train_score": 0.84,
+          "targeted_case_ids": [
+            "ans-02",
+            "ans-15",
+            "edge-01",
+            "edge-02"
+          ],
+          "targeted_answers_changed": 1,
+          "fixed_case_ids": [],
+          "broke_case_ids": [],
+          "explanation": "changed 1/4 targeted answer(s) but none of them now passes",
+          "chosen": true
+        }
+      ]
+    }
+  ]
+}
