@@ -1,7 +1,33 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Secrets / local config
 .env
-.DS_Store
-*.faiss
+
+# Caches, indexes, model weights (never commit)
 .cache/
+*.faiss
+*.index
+*.npz
+*.gguf
+*.safetensors
+*.bin
+models/
+
+# Local databases
+*.db
+*.sqlite
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Build scratch (API uploads etc.)
+uploads/

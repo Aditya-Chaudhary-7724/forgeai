@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgeai"
+version = "0.1.0"
+description = "ForgeAI: a factory that turns a brief + documents into a tested, self-improving RAG agent."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "ollama", "pydantic>=2", "typer", "rich", "pyyaml", "pypdf", "pandas", "numpy",
+  "sentence-transformers", "faiss-cpu", "rank-bm25", "requests", "fastapi",
+  "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg2-binary", "httpx",
+  "python-dotenv", "reportlab", "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+ui = ["streamlit"]
+
+[project.scripts]
+forgeai = "forgeai.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["forgeai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
