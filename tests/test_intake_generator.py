@@ -125,3 +125,10 @@ def test_meta_topics_are_not_topics() -> None:
 
     assert is_meta_topic("document source") and is_meta_topic("catalogue entry")
     assert not is_meta_topic("part number") and not is_meta_topic("stock level")
+
+
+def test_core_topic_strips_generic_words() -> None:
+    from forgeai.intake.groundability import core_topic
+
+    assert core_topic("membership questions") == "membership"
+    assert core_topic("general information") == "general information"  # never empty
