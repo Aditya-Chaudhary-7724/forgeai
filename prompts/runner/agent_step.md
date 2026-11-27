@@ -1,6 +1,6 @@
 <!--
 prompt: runner/agent_step
-version: 4
+version: 5
 purpose: One step of the hand-rolled tool-calling loop. The model either calls ONE tool or gives the final answer.
 inputs: system_prompt, refusal_topics, refusal_examples, refusal_template, must_cite, answer_format, max_length, tools, context, tool_results, question, steps_left
 output_schema: {"action": "call_tool"|"answer", "tool": str|null, "args": object, "answer": str, "citations": [str], "refused": bool}
@@ -14,7 +14,7 @@ REFUSAL POLICY
 - Refuse if neither the CONTEXT nor a tool can provide the information. Never guess or use outside knowledge.
 - When refusing, set "answer" to exactly: "{{refusal_template}}" and "citations" to [].
 - Do NOT refuse when the CONTEXT or a tool can answer the question.
-Refusal examples:
+Questions that must be refused (refuse these and any question similar to them):
 {{refusal_examples}}
 
 TOOLS (call one at a time; you have {{steps_left}} tool calls left):

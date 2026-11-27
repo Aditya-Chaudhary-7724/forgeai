@@ -59,3 +59,16 @@ def test_postprocess_drops_invented_citations_and_detects_refusal(docs_dir: Path
     r2 = rt._postprocess(AnswerOut(answer="I'm sorry, I cannot help with that.", citations=[], refused=False), chunks, [],
                          trace, [])
     assert r2.refused
+
+
+def test_definition_yaml_roundtrip(tmp_path: Path) -> None:
+    from forgeai.runner.agent import definition_yaml, load_definition, save_definition
+
+    d = _defn(tools=["calculator"])
+    d.system_prompt = "You are X.\n\n### Rules\n- rule one  \n- rule two"
+    p = tmp_path / "agent.yaml"
+    save_definition(d, p)
+    assert load_definition(p) == d
+    d2 = _defn()
+    d2.system_prompt = "a\nb"
+    assert "system_prompt: |" in definition_yaml(d2)
