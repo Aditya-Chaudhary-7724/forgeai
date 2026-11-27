@@ -126,3 +126,15 @@ def test_decimal_and_stem_normalisation() -> None:
     from forgeai.textutil import fuzzy_contains, token_containment
     assert fuzzy_contains("1261.5", "The total is 1261.50 USD")
     assert token_containment("declaring gifts", "declare any gift") == 1.0
+
+
+def test_self_inconsistent_llm_no_is_overridden_but_contradiction_is_not() -> None:
+    checks = DeterministicChecks(refusal_detected=False, refusal_correct=True, fact_coverage=1.0, groundedness=1.0)
+    case = _case(key_facts=["premium economy"])
+    wrong_no = LLMJudgement(verdict="no", facts_supported=["premium economy"], contradiction=False)
+    assert combine(case, checks, wrong_no) == (True, "deterministic_override")
+    # a negated answer ("premium economy is NOT allowed") contains the fact string -> LLM flags contradiction
+    negated = LLMJudgement(verdict="no", facts_supported=[], contradiction=True)
+    assert combine(case, checks, negated) == (False, "llm")
+    # LLM says the fact is not supported -> stays a fail
+    assert combine(case, checks, LLMJudgement(verdict="no", facts_supported=[]))[0] is False

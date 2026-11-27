@@ -57,3 +57,15 @@ Each entry lists the options considered, the choice made and the trade-off.
 - `output_contract.refusal_template` is a user-facing string stored in the agent definition, and the judge's
   refusal regex also recognises it. It is generated in code from the scope because it is data that the prompt
   files reference via `{{refusal_template}}`.
+
+## D9: Deterministic checks veto the LLM judge, plus one narrow override in the other direction
+- **Rule:** any deterministic veto fails the case. An LLM "no" fails the case, *except* when the LLM's "no" is
+  self-inconsistent: every key fact is found deterministically, the LLM itself lists every fact as supported, it
+  flags no contradiction, and groundedness is ≥ 0.8. That case passes as `deterministic_override` and is counted
+  in `judge_disagreements`, which the report shows.
+- **Evidence:** on the HR demo, calibration showed a known-good probe failing (pass rate 0.75). The real case was
+  "What class is allowed for a 10-hour flight?" with the answer "For flights of 8 hours or more, premium economy
+  is allowed". The judge reasoned that 10 hours was "outside the stated condition".
+- **Trade-off:** a negated answer ("premium economy is *not* allowed") contains the fact string. It is still
+  failed because it needs `contradiction=false` *and* the LLM's own `facts_supported`. Requiring both signals
+  keeps the override from becoming a rubber stamp.

@@ -119,3 +119,14 @@ hit, with how it was fixed, so a human reviewer can verify each one.
   (logged as an assumption), so the guard decides. The cap was raised to 14 and applies after the brief topics.
 - **Result:** 14 topics checked, and "salary bands and bonuses" plus "annual bonus percentages" are flagged
   UNSUPPORTED. Test: `test_requested_topic_cannot_be_preemptively_refused`.
+
+### Bug 13: LLM judge false negative on a correct answer (found by judge calibration)
+- **HR run 1** (before this fix): overall 83.3% (train 83.3%, test 83.3%). Calibration showed a known-good pass
+  rate of 0.75. The failing probe and the real case ans-03 were the same judge error: it listed the fact as
+  supported with no contradiction but returned "no", reasoning that a 10-hour flight falls outside
+  "8 hours or more".
+- **Fix:** the narrow override in decision D9, plus a test (`test_self_inconsistent_llm_no_is_overridden_but_contradiction_is_not`).
+  The HR demo was re-run, and run 1 was discarded because its scores came from the buggy judge.
+- **Other HR run-1 failures (kept as genuine and reported):** an "ambiguous" rephrasing that changed the
+  question into an opinion question; an answer about the disciplinary process to an "individual case" question;
+  an adjacent question about confidentiality that the docs partly cover.

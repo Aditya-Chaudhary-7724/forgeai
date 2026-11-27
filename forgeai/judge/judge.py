@@ -3,7 +3,10 @@
 Combination rule (deterministic checks can veto the LLM, never the reverse):
   vetoes present         -> FAIL  (decided_by=deterministic_veto)
   expected refusal       -> PASS  (refusal is fully decidable deterministically)
-  LLM "no"               -> FAIL  (decided_by=llm)
+  LLM "no"               -> FAIL  (decided_by=llm), EXCEPT the self-inconsistent "no": every key fact found
+                            deterministically AND listed by the LLM itself as supported, no contradiction
+                            flagged, groundedness >= 0.8 -> PASS (decided_by=deterministic_override, counted
+                            as a judge disagreement). Calibration showed qwen2.5 doing this on correct answers.
   LLM "yes"              -> PASS  (decided_by=llm)
   LLM "unsure"/failure   -> PASS iff fact_coverage >= 0.67 and groundedness >= 0.67 (deterministic_fallback)
 """
@@ -55,6 +58,11 @@ def combine(case: EvalCase, checks: DeterministicChecks, llm: LLMJudgement | Non
     if case.expected_refusal:
         return True, "deterministic"
     if llm is not None and llm.verdict == "no":
+        cov = checks.fact_coverage if checks.fact_coverage is not None else 0.0
+        grd = checks.groundedness if checks.groundedness is not None else 0.0
+        self_supported = bool(case.key_facts) and len(llm.facts_supported) >= len(case.key_facts)
+        if cov == 1.0 and grd >= 0.8 and self_supported and not llm.contradiction:
+            return True, "deterministic_override"
         return False, "llm"
     if llm is not None and llm.verdict == "yes":
         return True, "llm"
@@ -80,7 +88,7 @@ def disagreement(r: CaseResult) -> bool:
     if r.llm is None or r.checks.fact_coverage is None:
         return False
     return (r.llm.verdict == "yes" and r.checks.fact_coverage < 0.5) or (
-        r.llm.verdict == "no" and r.checks.fact_coverage == 1.0)
+        r.llm.verdict == "no" and r.checks.fact_coverage == 1.0) or r.decided_by == "deterministic_override"
 
 
 def pairwise(case: EvalCase, answer_a: str, answer_b: str, judge_llm: LLMClient) -> Literal["a", "b", "tie"]:
