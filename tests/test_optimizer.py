@@ -106,14 +106,29 @@ def test_prompt_patch_rejects_leaky_critic_rule() -> None:
     assert len(current_rules(new)) == 2
 
 
-def test_wrong_refusal_adds_examples_for_under_refusal() -> None:
+def _ctx(docs_dir, cases):
+    from forgeai.optimizer.patches import PatchContext
+    from forgeai.rag import HybridIndex, chunk_corpus, get_embedder, load_corpus
+    from forgeai.schemas import RetrievalConfig
+
+    docs, _ = load_corpus(docs_dir)
+    return PatchContext(cases=cases, index=HybridIndex(chunk_corpus(docs, RetrievalConfig()), get_embedder()),
+                        scope="office staff assistant")
+
+
+def test_wrong_refusal_adds_fresh_examples_for_under_refusal(docs_dir) -> None:
+    from forgeai.llm import build_client
+
     o = _case(id="oos-01", question="What will the share price be tomorrow?", category="out_of_scope",
               expected_refusal=True, key_facts=[], expected_sources=[])
-    patch, new = propose_patch("WRONG_REFUSAL", [(o, _res(o))], _defn(), [], None)
-    assert patch.kind == "retrieval.min_score_up" and new.retrieval.min_score > _defn().retrieval.min_score
-    patch, new = propose_patch("WRONG_REFUSAL", [(o, _res(o))], _defn(), ["retrieval.min_score_up"], None)
-    assert patch.kind == "refusal.examples"
-    assert new.refusal_policy.examples[0].question == o.question
+    d = _defn()
+    d.refusal_policy.refuse_topics = ["stock market predictions", "legal advice"]
+    patch, new = propose_patch("WRONG_REFUSAL", [(o, _res(o))], d, [], None)
+    assert patch.kind == "retrieval.min_score_up" and new.retrieval.min_score > d.retrieval.min_score
+    patch, new = propose_patch("WRONG_REFUSAL", [(o, _res(o))], d, ["retrieval.min_score_up"], build_client(),
+                               ctx=_ctx(docs_dir, [o]))
+    assert patch.kind == "refusal.examples" and new.refusal_policy.examples
+    assert all(e.question != o.question for e in new.refusal_policy.examples)  # never the eval question
 
 
 def test_add_rule_appends_under_rules() -> None:
@@ -163,7 +178,7 @@ def test_report_rerender_is_identical(docs_dir: Path) -> None:
     assert strip(again) == strip(original)
 
 
-def test_mechanical_patches_preferred() -> None:
+def test_mechanical_patches_preferred(docs_dir) -> None:
     d = _defn()
     d.tools = ["csv_lookup", "calculator"]
     t = _case(id="edge-01", category="edge", subtype="tool", question="Lead time of AB-1003?",
@@ -174,12 +189,12 @@ def test_mechanical_patches_preferred() -> None:
     assert patch.kind == "tool.pre_route" and new.tool_policy.pre_route_lookup
     patch, new = propose_patch("HALLUCINATION", [(_case(), _res(_case()))], d, [], None)
     assert patch.kind == "contract.strip_ungrounded" and new.output_contract.strip_ungrounded
-    good = _case(id="ans-02", question="How long to file expenses?", key_facts=["30 days"])
-    passing_res = _res(good, answer="Expense claims must be filed within 30 days of the travel end date.")
-    passing_res.response.citations = [__import__("forgeai.schemas", fromlist=["Citation"]).Citation(
-        doc="leave.md", chunk_id="leave.md#4")]
-    patch, new = propose_patch("PROMPT_DEFECT", [(_case(), _res(_case()))], d, [], None, passing=[(good, passing_res)])
-    assert patch.kind == "prompt.few_shot" and new.few_shot[0].question == good.question
+    from forgeai.llm import build_client
+
+    patch, new = propose_patch("PROMPT_DEFECT", [(_case(), _res(_case()))], d, [], build_client(),
+                               ctx=_ctx(docs_dir, [_case()]))
+    assert patch.kind == "prompt.few_shot" and new.few_shot
+    assert all(x.question != _case().question for x in new.few_shot)
 
 
 def test_wilson_interval() -> None:

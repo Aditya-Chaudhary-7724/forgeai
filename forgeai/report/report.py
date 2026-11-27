@@ -43,7 +43,8 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
                  initial: AgentDefinition, final: AgentDefinition, evalset: EvalSet, baseline: EvalRun,
                  final_run: EvalRun, iterations: IterationLog, calibration: CalibrationReport | None,
                  usage: UsageReport, wall_time_s: float, intake_log: list[str], tournament=None,  # type: ignore[no-untyped-def]
-                 review_log: list[str] | None = None, budget: dict | None = None) -> str:
+                 review_log: list[str] | None = None, budget: dict | None = None,
+                 leakage: dict | None = None) -> str:
     L: list[str] = []
     add = L.append
     b, f = baseline.scorecard, final_run.scorecard
@@ -257,6 +258,15 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
         add(f"| known good | PASS | {_pct(calibration.known_good_pass_rate)} passed | - |")
         add("\nThe gap between the full judge and the LLM-only rate shows what the deterministic vetoes add.\n")
 
+    # ------------------------------------------------------------ leakage
+    if leakage is not None:
+        add("## Prompt-example leakage check\n")
+        add(f"The final definition has {leakage.get('n_examples', 0)} prompt example(s) (refusal examples and "
+            f"few-shot). They were compared with all {leakage.get('n_cases', 0)} eval questions (train and "
+            f"held-out). The maximum cosine is {leakage.get('max_cosine', 0)} and the threshold is "
+            f"{leakage.get('threshold')}. Result: **{'PASS' if leakage.get('ok') else 'FAIL'}** "
+            f"({len(leakage.get('leaks', []))} leak(s)).\n")
+
     # ------------------------------------------------------------ spend
     add("## Token and latency spend\n")
     add("| stage | calls | cached | json retries | prompt tok | completion tok | live LLM latency (s) | cached calls' original latency (s) |")
@@ -315,7 +325,8 @@ def render_from_run(run_dir) -> str:  # type: ignore[no-untyped-def]
         calibration=CalibrationReport.model_validate(j("judge_calibration.json")) if cal.exists() else None,
         usage=UsageReport.model_validate(j("usage.json")), wall_time_s=float(summary["wall_time_s"]),
         intake_log=j("intake_transcript.json").get("selection_log", []),
-        tournament=_load_tournament(d), budget=summary.get("budget"), review_log=(j("requirements_review.json")["log"]
+        tournament=_load_tournament(d), budget=summary.get("budget"),
+        leakage=j("leakage_check.json") if (d / "leakage_check.json").exists() else None, review_log=(j("requirements_review.json")["log"]
                                                     if (d / "requirements_review.json").exists() else None))
 
 

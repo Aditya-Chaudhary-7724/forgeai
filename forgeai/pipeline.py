@@ -225,7 +225,7 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
     with usage.stage("optimize"):
         best_rt, final_run, it_log, iter_runs = optimize(
             runtime, evalset, baseline, judge_llm=judge_llm, critic_llm=llm, max_iters=cfg.max_iters,
-            patience=cfg.patience, min_gain=cfg.min_gain, notify=log, budget_ok=budget_ok)
+            patience=cfg.patience, min_gain=cfg.min_gain, notify=log, budget_ok=budget_ok, scope=req.scope)
     for rec in it_log.iterations:
         hooks.iteration(rec)
     for r in iter_runs:
@@ -233,6 +233,14 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
         hooks.eval_run(r)
     write_json(run_dir / "iteration_log.json", it_log)
     save_definition(best_rt.definition, run_dir / "agent_definition.yaml")
+    from forgeai.optimizer.examples import leakage_check
+
+    leakage = leakage_check(best_rt.definition, evalset.cases, best_rt.index)
+    write_json(run_dir / "leakage_check.json", leakage.model_dump() | {"ok": leakage.ok})
+    log(f"leakage check: {len(leakage.leaks)} leak(s) among {leakage.n_examples} prompt example(s), "
+        f"max cosine {leakage.max_cosine}")
+    if not leakage.ok:
+        raise RuntimeError(f"leakage check failed: {leakage.leaks[:3]}")
     final_run = final_run.model_copy(update={"label": "final"})
     write_json(run_dir / "eval_results_final.json", final_run)
     log(f"final: v{best_rt.definition.version} overall={final_run.scorecard.overall:.3f} "
@@ -247,7 +255,8 @@ def run_build(cfg: BuildConfig, hooks: BuildHooks | None = None) -> BuildResult:
                       requirements=req, groundability=ground, tools=selection, initial=defn,
                       final=best_rt.definition, evalset=evalset, baseline=baseline, final_run=final_run,
                       iterations=it_log, calibration=calibration, usage=rep, wall_time_s=time.time() - t0,
-                      intake_log=q_log, tournament=tournament, review_log=review_log, budget=budget)
+                      intake_log=q_log, tournament=tournament, review_log=review_log, budget=budget,
+                      leakage=leakage.model_dump() | {"ok": leakage.ok})
     (run_dir / "report.md").write_text(md, encoding="utf-8")
     summary = {
         "run_id": run_id, "agent_id": best_rt.definition.id, "model": s.model, "judge_model": s.judge_model,

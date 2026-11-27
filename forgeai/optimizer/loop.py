@@ -14,7 +14,8 @@ from typing import Callable
 from forgeai.evals.harness import evaluate, scorecard
 from forgeai.llm import LLMClient
 from forgeai.optimizer.classifier import classify_failure
-from forgeai.optimizer.patches import propose_patch
+from forgeai.optimizer.examples import leakage_check
+from forgeai.optimizer.patches import PatchContext, propose_patch
 from forgeai.runner.agent import AgentRuntime, definition_yaml
 from forgeai.schemas import (CandidateRecord, EvalRun, EvalSet, IterationLog, IterationRecord, Patch, ScoreSnapshot)
 
@@ -65,7 +66,8 @@ def explain(patch: Patch, before: EvalRun, after: EvalRun, targeted: list[str]) 
 def optimize(runtime: AgentRuntime, evalset: EvalSet, baseline: EvalRun, *, judge_llm: LLMClient | None,
              critic_llm: LLMClient | None, max_iters: int = 3, patience: int = 1, min_gain: float = 0.0,
              notify: Notify | None = None, budget_ok: Callable[[], bool] | None = None,
-             max_candidates: int = MAX_CANDIDATES) -> tuple[AgentRuntime, EvalRun, IterationLog, list[EvalRun]]:
+             max_candidates: int = MAX_CANDIDATES, scope: str = "",
+             ) -> tuple[AgentRuntime, EvalRun, IterationLog, list[EvalRun]]:
     log = IterationLog(max_iters=max_iters)
     best_rt, best_run = runtime, baseline
     history: list[str] = []
@@ -76,6 +78,7 @@ def optimize(runtime: AgentRuntime, evalset: EvalSet, baseline: EvalRun, *, judg
     test_cases = [c for c in evalset.cases if c.split == "test"]
     classifier = make_classifier(critic_llm)
     say = notify or (lambda _m: None)
+    ctx = PatchContext(cases=evalset.cases, index=runtime.index, scope=scope or runtime.definition.description)
 
     for it in range(1, max_iters + 1):
         if budget_ok is not None and not budget_ok():
@@ -86,7 +89,6 @@ def optimize(runtime: AgentRuntime, evalset: EvalSet, baseline: EvalRun, *, judg
         if not train_fail:
             log.stop_reason = "all train cases pass"
             break
-        passing = [(cases_by_id[r.case_id], r) for r in train_res if r.passed]
         counts = Counter(r.failure_class or "UNCLASSIFIED" for r in train_fail)
         ordered = sorted((c for c in counts if c in PRIORITY), key=lambda c: (-counts[c], PRIORITY.index(c)))
         proposals = []
@@ -94,7 +96,11 @@ def optimize(runtime: AgentRuntime, evalset: EvalSet, baseline: EvalRun, *, judg
             if len(proposals) >= max_candidates:
                 break
             failing = [(cases_by_id[r.case_id], r) for r in train_fail if r.failure_class == target]
-            prop = propose_patch(target, failing, best_rt.definition, history, critic_llm, passing=passing)
+            prop = propose_patch(target, failing, best_rt.definition, history, critic_llm, ctx=ctx)
+            if prop and not leakage_check(prop[1], evalset.cases, best_rt.index).ok:
+                say(f"iteration {it}: rejected {prop[0].kind}: a prompt example is a near-duplicate of an eval case")
+                history.append(prop[0].kind)
+                prop = None
             if prop:
                 proposals.append((target, prop, [r.case_id for r in train_fail if r.failure_class == target]))
         before = snapshot(best_run)
