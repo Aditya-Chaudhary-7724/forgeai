@@ -162,6 +162,15 @@ def eval_cmd(
         raise typer.Exit(1)
 
 
+@app.command()
+def report(run: Path = typer.Option(..., "--run", "-r", exists=True, file_okay=False, help="runs/<run_id>")) -> None:
+    """Re-render report.md from a run's artifacts (deterministic, no LLM calls)."""
+    from forgeai.report.report import render_from_run
+
+    (run / "report.md").write_text(render_from_run(run), encoding="utf-8")
+    console.print(f"wrote {run / 'report.md'}")
+
+
 def main() -> None:
     app()
 

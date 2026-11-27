@@ -155,7 +155,7 @@ class LLMClient:
             hit = self.cache.get(key)
             if hit is not None:
                 self.usage.record(prompt_tokens=hit.prompt_tokens, completion_tokens=hit.completion_tokens,
-                                  latency_s=0.0, cached=True)
+                                  latency_s=hit.latency_s, cached=True)
                 return hit
         try:
             out = self.backend.chat(self.model, messages, json_schema=json_schema, temperature=temperature,

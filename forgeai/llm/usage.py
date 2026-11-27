@@ -16,7 +16,8 @@ class StageUsage(BaseModel):
     json_retries: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
-    latency_s: float = 0.0
+    latency_s: float = 0.0  # live LLM latency in this run
+    cached_latency_s: float = 0.0  # original latency of calls served from the disk cache (time saved)
 
 
 class UsageReport(BaseModel):
@@ -62,6 +63,9 @@ class UsageTracker:
                 return
             s.calls += 1
             s.cached_calls += int(cached)
+            if cached:
+                s.cached_latency_s += latency_s
+                latency_s = 0.0
             s.failed_calls += int(failed)
             s.prompt_tokens += prompt_tokens
             s.completion_tokens += completion_tokens
@@ -78,7 +82,9 @@ class UsageTracker:
                 for f in StageUsage.model_fields:
                     setattr(total, f, getattr(total, f) + getattr(s, f))
             total.latency_s = round(total.latency_s, 2)
+            total.cached_latency_s = round(total.cached_latency_s, 2)
             stages = {k: v.model_copy() for k, v in self._stages.items()}
             for v in stages.values():
                 v.latency_s = round(v.latency_s, 2)
+                v.cached_latency_s = round(v.cached_latency_s, 2)
             return UsageReport(stages=stages, total=total)

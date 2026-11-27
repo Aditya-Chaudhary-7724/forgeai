@@ -130,3 +130,16 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Other HR run-1 failures (kept as genuine and reported):** an "ambiguous" rephrasing that changed the
   question into an opinion question; an answer about the disciplinary process to an "individual case" question;
   an adjacent question about confidentiality that the docs partly cover.
+
+### Bug 14: an answer-style requirement was extracted as a topic, causing a false gap (spares demo)
+- **Symptom:** "say which document or catalogue entry an answer comes from" became the topic "document reference",
+  which groundability flagged as UNSUPPORTED.
+- **Fix:** `intake/brief_topics` v2 excludes style and behaviour requirements (citing, tone, precision, format).
+  The run was aborted and redone.
+
+### Bug 15: a fully cached rerun reported 0 s LLM latency and 0.1 min wall time
+- The HR rerun after the judge fix hit the disk cache for all 133 calls. Temperature 0 and a fixed seed make it
+  deterministic, which is good, but the spend table was misleading.
+- **Fix:** cached calls now carry their original latency as `cached_latency_s` (shown separately), and the report
+  warns when calls were served from the cache. **The final demo runs were executed cold (`FORGEAI_LLM_CACHE=0`)**,
+  so their wall time and latency are real. `forgeai report --run <dir>` re-renders a report from artifacts.

@@ -143,3 +143,17 @@ def test_full_pipeline_offline(docs_dir: Path, tmp_path: Path) -> None:
     assert log["stop_reason"]
     for it in log["iterations"]:
         assert it["score_before"] is not None and "kept" in it
+
+
+def test_report_rerender_is_identical(docs_dir: Path) -> None:
+    from forgeai.config import get_settings
+    from forgeai.pipeline import BuildConfig, run_build
+    from forgeai.report.report import render_from_run
+
+    res = run_build(BuildConfig(brief="Staff assistant. It must answer:\n- sick leave\n- expense claims",
+                                docs_dir=docs_dir, max_iters=1, n_evals=20, run_id="rr", settings=get_settings()))
+    original = (res.run_dir / "report.md").read_text()
+    again = render_from_run(res.run_dir)
+    # wall time is rounded in build_summary; everything else must match exactly
+    strip = lambda t: "\n".join(x for x in t.splitlines() if "Wall time" not in x)  # noqa: E731
+    assert strip(again) == strip(original)
