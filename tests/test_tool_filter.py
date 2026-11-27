@@ -67,3 +67,12 @@ def test_policy_deadlines_do_not_imply_date_tool() -> None:
     req.canonical_capabilities = canonical_capabilities(req.required_capabilities)
     sel = decide_tools(req, "Answer questions about expense claim deadlines and notice periods.", _profile(), [])
     assert "current_date" not in sel.accepted
+
+
+def test_mentioning_a_percentage_is_not_a_calculation_request() -> None:
+    req = Requirements(scope="hr", required_capabilities=["numeric calculation"])
+    req.canonical_capabilities = canonical_capabilities(req.required_capabilities)
+    hr = "Staff ask what the salary band and annual bonus percentage is for each grade, and hotel prices."
+    assert "calculator" not in decide_tools(req, hr, _profile(), ["calculator"]).accepted
+    spares = "Look up parts and calculate order totals for a given quantity."
+    assert "calculator" in decide_tools(req, spares, _profile(csv=True), []).accepted

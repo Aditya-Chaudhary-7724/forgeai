@@ -15,8 +15,9 @@ from forgeai.schemas import CorpusProfile, Requirements, ToolDecision, ToolSelec
 
 # Evidence the *brief / clarifications* must contain for each tool.
 INTENT_PATTERNS: dict[str, str] = {
-    "calculator": r"calculat|\btotals?\b|\bsum\b|multipl|how much|\bcosts?\b|\bprices?\b|pricing|\bquotes?\b|"
-                  r"quotation|percent|discount|budget|estimat|\bspend",
+    # computation verbs only: merely mentioning a price/percentage/discount is not a request to calculate
+    "calculator": r"calculat|\bcompute|work(s|ing)? out|\btotals?\b|\bsum (of|up)\b|multipl|add(s|ing)? up|"
+                  r"how much (would|will|does|do|is) .{0,40}(cost|come to|total)",
     "weather": r"weather|forecast|temperature|\bwind\b|\bstorm|\brain\b|sea state",
     # "deadline" alone is NOT evidence: policy deadlines ("within 30 days") need no clock
     "current_date": r"\btoday\b|current date|today'?s date|days (until|left|remaining)|how long until|"

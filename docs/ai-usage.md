@@ -178,3 +178,18 @@ hit, with how it was fixed, so a human reviewer can verify each one.
   `test_verbatim_rescue_refuses_negated_facts`, `test_grade_schema_requires_every_fact`. The D9 override was
   removed because this fix covers it.
 - All demo runs were redone with this judge.
+
+### Verification V2: Streamlit UI against the live API
+- I started uvicorn (fake LLM backend, temp DB) and `streamlit run ui/app.py`, then created a build via
+  `POST /builds`.
+- Claude-in-Chrome could not reach the local servers (error page on both localhost and 127.0.0.1). I stopped after
+  two attempts and verified headlessly with `streamlit.testing.v1.AppTest` instead. The build list, scorecard
+  table, rendered report.md, chat (answer + citation `leave_policy.md#1`) and regression eval (metric shown) all
+  worked through the HTTP API. **To verify by hand:** run both servers and open http://localhost:8501.
+
+### Bug 19: HR agent got a calculator because the brief says "bonus percentage"
+- **Symptom:** in the cold final run the requirements LLM claimed "numeric calculation". The intent regex found
+  "percent" inside the *unsupportable* request ("annual bonus percentage"), so the calculator was attached.
+- **Fix:** calculator evidence now requires computation verbs (calculate, compute, work out, total, multiply, add
+  up, how much would … cost). Mentioning a price, percentage or discount no longer counts. Test:
+  `test_mentioning_a_percentage_is_not_a_calculation_request`. HR was re-run.
