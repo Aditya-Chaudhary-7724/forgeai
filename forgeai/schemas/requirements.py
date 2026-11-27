@@ -103,7 +103,7 @@ class GroundabilityItem(BaseModel):
     max_similarity: float
     evidence_chunk_ids: list[str] = Field(default_factory=list)
     reason: str
-    decided_by: Literal["llm", "similarity_veto", "fallback"]
+    decided_by: Literal["llm", "similarity_veto", "fallback", "column_match", "tool_match"]
 
 
 class GroundabilityReport(BaseModel):
