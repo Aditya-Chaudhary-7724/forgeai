@@ -104,3 +104,31 @@ def test_groundability_tool_match(docs_dir: Path) -> None:
     assert _tool_match("order totals for spare parts", ["calculator"], prof) == "calculator"
     assert _tool_match("order totals for spare parts", [], prof) is None
     assert _tool_match("pension contributions", ["calculator"], prof) is None
+
+
+def test_requested_topic_cannot_be_preemptively_refused() -> None:
+    from forgeai.intake.interviewer import merge_requested_topics
+    from forgeai.schemas import Requirements
+
+    req = Requirements(scope="hr", must_answer_topics=["annual leave"],
+                       must_refuse_topics=["legal advice", "salary bands and bonus percentages"])
+    out = merge_requested_topics(req, ["annual leave entitlement", "salary bands and bonus percentages per grade",
+                                       "code of conduct"])
+    assert "salary bands and bonus percentages" not in out.must_refuse_topics
+    assert "legal advice" in out.must_refuse_topics
+    assert any("salary" in t for t in out.must_answer_topics) and "code of conduct" in out.must_answer_topics
+    assert len([t for t in out.must_answer_topics if "annual leave" in t]) == 1
+
+
+def test_meta_topics_are_not_topics() -> None:
+    from forgeai.intake.interviewer import is_meta_topic
+
+    assert is_meta_topic("document source") and is_meta_topic("catalogue entry")
+    assert not is_meta_topic("part number") and not is_meta_topic("stock level")
+
+
+def test_core_topic_strips_generic_words() -> None:
+    from forgeai.intake.groundability import core_topic
+
+    assert core_topic("membership questions") == "membership"
+    assert core_topic("general information") == "general information"  # never empty

@@ -57,3 +57,16 @@ Each entry lists the options considered, the choice made and the trade-off.
 - `output_contract.refusal_template` is a user-facing string stored in the agent definition, and the judge's
   refusal regex also recognises it. It is generated in code from the scope because it is data that the prompt
   files reference via `{{refusal_template}}`.
+
+## D9: LLM judge = per-fact checklist; deterministic checks veto it; a narrow verbatim rescue
+- **Rule:** the judge prompt (`judge/grade` v3) returns one required boolean per reference fact plus
+  `contradiction` and `unsure`, and the verdict is computed in code. A fact the LLM marks "not stated" still counts
+  if its normalised text appears verbatim in the answer with no negation within 3 words. Any contradiction gives
+  "no". Deterministic vetoes always win. Rescues are counted as judge disagreements and shown in the report.
+- **Evidence:** calibration and demo cases where qwen2.5:7b failed correct answers (the HR "8 hours or more" case
+  and the spares "10-day discount / 30-day term" case). It also dropped facts from a free-form list.
+- **Options rejected:**
+  - Trusting the LLM verdict as is: false negatives would drive the optimizer to "fix" correct behaviour.
+  - Letting full deterministic coverage override any LLM "no": a negated answer ("premium economy is *not*
+    allowed") contains the fact string.
+  - One LLM call per fact: 2-3× the judge cost.

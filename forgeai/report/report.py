@@ -35,7 +35,13 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
     add(f"- **Eval set:** {len(evalset.cases)} cases ({n_train} train / {n_test} held-out test), "
         f"sha256 `{evalset.sha256[:16]}…`, frozen {evalset.frozen_at}")
     add(f"- **Wall time:** {wall_time_s / 60:.1f} min; **LLM calls:** {usage.total.calls} "
-        f"({usage.total.cached_calls} cached); **tokens:** {usage.total.prompt_tokens + usage.total.completion_tokens:,}\n")
+        f"({usage.total.cached_calls} served from the disk cache); **tokens:** "
+        f"{usage.total.prompt_tokens + usage.total.completion_tokens:,}")
+    if usage.total.cached_calls:
+        add(f"- **Note:** {usage.total.cached_calls} of {usage.total.calls} LLM calls were cache hits from an earlier "
+            f"identical run. Their original latency ({usage.total.cached_latency_s / 60:.1f} min) is listed separately "
+            "below, so the wall time understates a cold run.")
+    add("")
     add("## Brief\n")
     add("> " + "\n> ".join(brief.strip().splitlines()) + "\n")
 
@@ -189,14 +195,14 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
 
     # ------------------------------------------------------------ spend
     add("## Token and latency spend\n")
-    add("| stage | calls | cached | json retries | prompt tok | completion tok | LLM latency (s) |")
-    add("|---|---|---|---|---|---|---|")
+    add("| stage | calls | cached | json retries | prompt tok | completion tok | live LLM latency (s) | cached calls' original latency (s) |")
+    add("|---|---|---|---|---|---|---|---|")
     for name, s in usage.stages.items():
         add(f"| {name} | {s.calls} | {s.cached_calls} | {s.json_retries} | {s.prompt_tokens:,} | "
-            f"{s.completion_tokens:,} | {s.latency_s:.1f} |")
+            f"{s.completion_tokens:,} | {s.latency_s:.1f} | {s.cached_latency_s:.1f} |")
     t = usage.total
     add(f"| **total** | {t.calls} | {t.cached_calls} | {t.json_retries} | {t.prompt_tokens:,} | "
-        f"{t.completion_tokens:,} | {t.latency_s:.1f} |\n")
+        f"{t.completion_tokens:,} | {t.latency_s:.1f} | {t.cached_latency_s:.1f} |\n")
 
     # ------------------------------------------------------------ limitations
     add("## Limitations\n")
@@ -214,3 +220,34 @@ def build_report(*, run_id: str, brief: str, model: str, judge_model: str, profi
     ])
     add("")
     return "\n".join(L)
+
+
+def render_from_run(run_dir) -> str:  # type: ignore[no-untyped-def]
+    """Rebuild report.md purely from a run folder's artifacts (no LLM, no re-run)."""
+    import json
+    from pathlib import Path
+
+    from forgeai.runner.agent import load_definition
+    from forgeai.schemas import ToolDecision
+
+    d = Path(run_dir)
+
+    def j(name: str):  # type: ignore[no-untyped-def]
+        return json.loads((d / name).read_text(encoding="utf-8"))
+
+    summary = j("build_summary.json")
+    sel = j("tool_selection.json")
+    cal = d / "judge_calibration.json"
+    return build_report(
+        run_id=summary["run_id"], brief=(d / "brief.txt").read_text(encoding="utf-8"), model=summary["model"],
+        judge_model=summary["judge_model"], profile=CorpusProfile.model_validate(j("doc_profile.json")),
+        requirements=Requirements.model_validate(j("requirements.json")),
+        groundability=GroundabilityReport.model_validate(j("groundability.json")),
+        tools=ToolSelection(llm_proposed=sel["llm_proposed"], decisions=[ToolDecision(**x) for x in sel["decisions"]]),
+        initial=load_definition(d / "agent_definition.v1.yaml"), final=load_definition(d / "agent_definition.yaml"),
+        evalset=EvalSet.model_validate(j("evalset.json")), baseline=EvalRun.model_validate(j("eval_results_baseline.json")),
+        final_run=EvalRun.model_validate(j("eval_results_final.json")),
+        iterations=IterationLog.model_validate(j("iteration_log.json")),
+        calibration=CalibrationReport.model_validate(j("judge_calibration.json")) if cal.exists() else None,
+        usage=UsageReport.model_validate(j("usage.json")), wall_time_s=float(summary["wall_time_s"]),
+        intake_log=j("intake_transcript.json").get("selection_log", []))

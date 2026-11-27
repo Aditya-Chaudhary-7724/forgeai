@@ -3,7 +3,7 @@
 The LLM *proposes* tools; this filter *decides*. A tool is attached only if
 (a) its capability tag is among the requirements' canonical capabilities AND
 (b) independent evidence for it exists in the human-authored text (brief +
-clarification answers) or in the documents themselves. The LLM's own
+answers a human actually typed; NOT the LLM's unattended defaults) or in the documents themselves. The LLM's own
 capability list is not enough on its own, because small models over-claim.
 """
 
@@ -15,8 +15,9 @@ from forgeai.schemas import CorpusProfile, Requirements, ToolDecision, ToolSelec
 
 # Evidence the *brief / clarifications* must contain for each tool.
 INTENT_PATTERNS: dict[str, str] = {
-    "calculator": r"calculat|\btotals?\b|\bsum\b|multipl|how much|\bcosts?\b|\bprices?\b|pricing|\bquotes?\b|"
-                  r"quotation|percent|discount|budget|estimat|\bspend",
+    # computation verbs only: merely mentioning a price/percentage/discount is not a request to calculate
+    "calculator": r"calculat|\bcompute|work(s|ing)? out|\btotals?\b|\bsum (of|up)\b|multipl|add(s|ing)? up|"
+                  r"how much (would|will|does|do|is) .{0,40}(cost|come to|total)",
     "weather": r"weather|forecast|temperature|\bwind\b|\bstorm|\brain\b|sea state",
     # "deadline" alone is NOT evidence: policy deadlines ("within 30 days") need no clock
     "current_date": r"\btoday\b|current date|today'?s date|days (until|left|remaining)|how long until|"
@@ -25,9 +26,10 @@ INTENT_PATTERNS: dict[str, str] = {
 
 
 def _evidence_text(req: Requirements, brief: str) -> str:
+    # Only human-authored text counts. Unattended default answers are written by the LLM itself, so
+    # counting them would let the model's over-claiming back in (docs/ai-usage.md bug 16).
     answers = " ".join(c.answer for c in req.clarifications if c.source == "user")
-    defaults = " ".join(c.answer for c in req.clarifications if c.source == "default")
-    return f"{brief}\n{answers}\n{defaults}".lower()
+    return f"{brief}\n{answers}".lower()
 
 
 def decide_tools(req: Requirements, brief: str, profile: CorpusProfile, llm_proposed: list[str]) -> ToolSelection:

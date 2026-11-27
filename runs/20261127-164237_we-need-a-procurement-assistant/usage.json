@@ -1,0 +1,84 @@
+{
+  "stages": {
+    "intake": {
+      "calls": 6,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 3614,
+      "completion_tokens": 1050,
+      "latency_s": 42.85,
+      "cached_latency_s": 0.0
+    },
+    "generator": {
+      "calls": 2,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 1214,
+      "completion_tokens": 204,
+      "latency_s": 8.62,
+      "cached_latency_s": 0.0
+    },
+    "groundability": {
+      "calls": 6,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 8035,
+      "completion_tokens": 426,
+      "latency_s": 22.48,
+      "cached_latency_s": 0.0
+    },
+    "evals": {
+      "calls": 20,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 9521,
+      "completion_tokens": 1055,
+      "latency_s": 46.33,
+      "cached_latency_s": 0.0
+    },
+    "eval_baseline": {
+      "calls": 42,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 55434,
+      "completion_tokens": 2696,
+      "latency_s": 145.02,
+      "cached_latency_s": 0.0
+    },
+    "calibration": {
+      "calls": 8,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 2175,
+      "completion_tokens": 451,
+      "latency_s": 18.74,
+      "cached_latency_s": 0.0
+    },
+    "optimize": {
+      "calls": 43,
+      "cached_calls": 0,
+      "failed_calls": 0,
+      "json_retries": 0,
+      "prompt_tokens": 56278,
+      "completion_tokens": 2773,
+      "latency_s": 164.42,
+      "cached_latency_s": 0.0
+    }
+  },
+  "total": {
+    "calls": 127,
+    "cached_calls": 0,
+    "failed_calls": 0,
+    "json_retries": 0,
+    "prompt_tokens": 136271,
+    "completion_tokens": 8655,
+    "latency_s": 448.47,
+    "cached_latency_s": 0.0
+  }
+}

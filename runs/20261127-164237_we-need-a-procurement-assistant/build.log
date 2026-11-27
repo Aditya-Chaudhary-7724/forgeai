@@ -1,0 +1,21 @@
+[    0.0s] stage: profile
+[    6.1s] profiled 3 docs (tabular, 4330 words)
+[    6.1s] stage: interview
+[   25.6s] stage: requirements
+[   43.0s] stage: tools
+[   47.2s] tools accepted=['csv_lookup', 'calculator'] rejected=['weather', 'current_date']
+[   47.2s] stage: groundability
+[   74.6s] groundability: 11 supported, 0 partial, flagged gaps=['stock level']
+[   74.6s] stage: generate
+[   79.0s] stage: evals
+[  125.6s] eval set: 24 cases, 2 dropped, sha256 3b6a6da3d3a5
+[  125.6s] stage: baseline
+[  272.0s] baseline: overall=0.833 by_split={'test': 0.8571, 'train': 0.8235}
+[  272.0s] stage: calibration
+[  290.8s] judge calibration: catch={'hallucinated_fact': 1.0, 'wrong_refusal': 1.0} known_good_pass=1.0
+[  290.9s] stage: optimize
+[  292.9s] iteration 1: PROMPT_DEFECT x3 -> prompt.completeness_rule: completeness defect on 2 case(s) (llm_critic)
+[  456.7s] iteration 1: train score 0.824 -> 0.824 (+0.000); reverted (no gain) | held-out test 0.857 -> 0.857
+[  456.7s] final: v1 overall=0.833 by_split={'test': 0.8571, 'train': 0.8235} (early stop: 1 iteration(s) without train gain)
+[  456.7s] stage: report
+[  456.7s] done

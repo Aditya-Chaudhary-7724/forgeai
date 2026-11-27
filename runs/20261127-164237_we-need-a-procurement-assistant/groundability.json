@@ -1,0 +1,154 @@
+{
+  "thresholds": {
+    "low": 0.45,
+    "high": 0.6
+  },
+  "items": [
+    {
+      "topic": "part number",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6248,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#7",
+        "spares_catalogue.csv#3",
+        "spares_catalogue.csv#21",
+        "spares_catalogue.csv#29"
+      ],
+      "reason": "The evidence provides detailed information about various parts, including part numbers, descriptions, unit prices, lead times, and suppliers, which can answer typical questions about parts.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "part description",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6211,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#7"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:description",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "vessel class",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6465,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#29"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:vessel_class",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "unit price",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6506,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#0"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:unit_price",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "lead time",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.5532,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#4"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:lead_time_days",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "supplier",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.6381,
+      "evidence_chunk_ids": [
+        "spares_catalogue.csv#11",
+        "spares_catalogue.csv#29"
+      ],
+      "reason": "topic matches table column spares_catalogue.csv:supplier",
+      "decided_by": "column_match"
+    },
+    {
+      "topic": "payment terms",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7096,
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#3",
+        "supplier_terms_harbor_nordic.pdf#3",
+        "supplier_terms_marisupply_oceanparts.pdf#0",
+        "supplier_terms_harbor_nordic.pdf#0"
+      ],
+      "reason": "The evidence provides clear payment terms including the due date and any discounts available.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "volume discounts",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.7858,
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#1",
+        "supplier_terms_marisupply_oceanparts.pdf#4",
+        "supplier_terms_harbor_nordic.pdf#1"
+      ],
+      "reason": "The evidence provides specific volume discount policies for Marisupply Pte Ltd, Oceanparts BV, and Harbor Spares GmbH.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "delivery conditions",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6416,
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#2"
+      ],
+      "reason": "The evidence provides specific details about delivery conditions, including standard delivery time, express delivery options, and warranty periods.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "warranty conditions",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "max_similarity": 0.6768,
+      "evidence_chunk_ids": [
+        "supplier_terms_marisupply_oceanparts.pdf#5",
+        "supplier_terms_harbor_nordic.pdf#5"
+      ],
+      "reason": "Both documents provide clear information about warranty conditions, including the duration of the warranty and the returns policy.",
+      "decided_by": "llm"
+    },
+    {
+      "topic": "order total calculation",
+      "verdict": "SUPPORTED",
+      "llm_verdict": null,
+      "max_similarity": 0.5999,
+      "evidence_chunk_ids": [
+        "supplier_terms_harbor_nordic.pdf#4",
+        "supplier_terms_marisupply_oceanparts.pdf#2"
+      ],
+      "reason": "answerable with the attached 'calculator' tool over document values",
+      "decided_by": "tool_match"
+    },
+    {
+      "topic": "stock level",
+      "verdict": "UNSUPPORTED",
+      "llm_verdict": "UNSUPPORTED",
+      "max_similarity": 0.602,
+      "evidence_chunk_ids": [],
+      "reason": "The provided evidence does not contain any information related to stock levels.",
+      "decided_by": "llm"
+    }
+  ]
+}

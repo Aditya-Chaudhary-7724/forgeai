@@ -84,7 +84,7 @@ def test_llm_judge_sees_truncated_answer() -> None:
 
     def responder(messages, meta):
         seen["answer"] = meta["variables"]["answer"]
-        return '{"verdict": "yes", "facts_supported": [], "contradiction": false, "reasoning": "r"}'
+        return '{"fact_1": true, "fact_2": true, "contradiction": false, "unsure": false, "reasoning": "r"}'
 
     judge = LLMClient(FakeBackend(responder), "judge")
     long_answer = "You get 10 days with a medical certificate. " + "Extra words. " * 200
@@ -126,3 +126,46 @@ def test_decimal_and_stem_normalisation() -> None:
     from forgeai.textutil import fuzzy_contains, token_containment
     assert fuzzy_contains("1261.5", "The total is 1261.50 USD")
     assert token_containment("declaring gifts", "declare any gift") == 1.0
+
+
+def _grader(reply: dict) -> LLMClient:
+    import json as _json
+    return LLMClient(FakeBackend(lambda m, meta: _json.dumps(reply)), "judge")
+
+
+def test_per_fact_judge_verdicts() -> None:
+    from forgeai.judge.judge import llm_grade
+
+    case = _case(key_facts=["2% early-payment discount", "30 days"])
+    good = "A 2% early-payment discount applies within 10 days; otherwise payment is due in net 30 days."
+    # qwen confusion seen on the spares demo: says fact_2 not stated although "30 days" is verbatim in the answer
+    j = llm_grade(case, good, _grader({"fact_1": True, "fact_2": False, "contradiction": False, "unsure": False,
+                                       "reasoning": "r"}))
+    assert j.verdict == "yes" and "verbatim-match rescued" in j.reasoning
+    # a contradiction always wins, even when the fact strings are present ("not 30 days")
+    j = llm_grade(case, good, _grader({"fact_1": True, "fact_2": True, "contradiction": True, "unsure": False,
+                                       "reasoning": "r"}))
+    assert j.verdict == "no"
+    # a fact that is neither stated nor verbatim -> no
+    j = llm_grade(case, "A 2% discount applies.", _grader({"fact_1": True, "fact_2": False, "contradiction": False,
+                                                           "unsure": False, "reasoning": "r"}))
+    assert j.verdict == "no" and j.facts_supported == ["2% early-payment discount"]
+    j = llm_grade(case, good, _grader({"fact_1": True, "fact_2": True, "contradiction": False, "unsure": True,
+                                       "reasoning": "r"}))
+    assert j.verdict == "unsure"
+
+
+def test_grade_schema_requires_every_fact() -> None:
+    from forgeai.judge.judge import _grade_model
+
+    schema = _grade_model(3).model_json_schema()
+    assert {"fact_1", "fact_2", "fact_3", "contradiction", "unsure", "reasoning"} <= set(schema["required"])
+
+
+def test_verbatim_rescue_refuses_negated_facts() -> None:
+    from forgeai.judge.judge import verbatim_unnegated
+
+    assert verbatim_unnegated("30 days", "payment is due in net 30 days from invoice")
+    assert not verbatim_unnegated("premium economy", "Premium economy is not allowed; book economy.")
+    assert not verbatim_unnegated("medical certificate", "No medical certificate is needed.")
+    assert not verbatim_unnegated("14 days", "You get 12 days.")

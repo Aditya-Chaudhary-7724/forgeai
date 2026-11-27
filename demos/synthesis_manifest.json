@@ -1,0 +1,84 @@
+{
+  "hr_policy": {
+    "leave_policy.pdf": {
+      "title": "Leave Policy for Shore-Based Staff (HR-POL-01, revision 4)",
+      "required_facts": 17,
+      "repaired_facts": [
+        "2. Annual Leave: carried-forward days expire on 31 March",
+        "4. Parental Leave: 16 weeks of paid maternity leave",
+        "4. Parental Leave: 2 weeks of paid paternity leave",
+        "6. Requesting Leave: line manager approves or rejects within 3 working days",
+        "6. Requesting Leave: requests of more than 10 consecutive working days also need approval from the department head"
+      ]
+    },
+    "travel_expenses_policy.pdf": {
+      "title": "Business Travel and Expenses Policy (HR-POL-02)",
+      "required_facts": 14,
+      "repaired_facts": [
+        "1. Travel Approval: at least 7 days before departure",
+        "2. Flights: economy class for flights under 8 hours",
+        "2. Flights: premium economy is allowed for flights of 8 hours or more",
+        "2. Flights: booked through the corporate travel agent, Voyage Travel Services",
+        "3. Accommodation: hotel cost is capped at 180 USD per night",
+        "3. Accommodation: 250 USD per night in Rotterdam, London and Tokyo",
+        "4. Daily Allowance: meal per diem of 60 USD per day",
+        "4. Daily Allowance: no per diem is paid when meals are provided by the host",
+        "5. Ground Transport: taxis and ride-hailing are reimbursed for business purposes",
+        "5. Ground Transport: private car mileage is reimbursed at 0.45 USD per km",
+        "6. Expense Claims: itemised receipts are required for every expense above 20 USD",
+        "6. Expense Claims: approved claims are paid with the next monthly payroll"
+      ]
+    },
+    "code_of_conduct.pdf": {
+      "title": "Code of Conduct (HR-POL-03)",
+      "required_facts": 12,
+      "repaired_facts": [
+        "2. Gifts and Hospitality: gifts worth more than 75 USD must be declared to the Compliance Officer within 5 working days",
+        "3. Conflicts of Interest: declared in writing to the Compliance Officer",
+        "3. Conflicts of Interest: employees may not hold a financial interest in a supplier they deal with",
+        "4. Harassment and Bullying: zero tolerance for harassment",
+        "4. Harassment and Bullying: reported to HR or through the confidential Speak Up hotline",
+        "4. Harassment and Bullying: investigations start within 5 working days",
+        "5. Confidential Information: charter rates and customer data are confidential",
+        "6. Breaches: breaches may lead to disciplinary action up to and including dismissal",
+        "6. Breaches: the HR Director decides on disciplinary action"
+      ]
+    }
+  },
+  "ship_spares": {
+    "supplier_terms_marisupply_oceanparts.pdf": {
+      "title": "Supplier Terms of Trade: Marisupply Pte Ltd and Oceanparts BV",
+      "required_facts": 10,
+      "repaired_facts": [
+        "1. Marisupply Pte Ltd - Payment Terms: net 30 days from invoice date",
+        "1. Marisupply Pte Ltd - Payment Terms: 2% early-payment discount if paid within 10 days",
+        "2. Marisupply Pte Ltd - Volume Discount: 5% discount on orders above 10,000 USD",
+        "2. Marisupply Pte Ltd - Volume Discount: 8% discount on orders above 25,000 USD",
+        "3. Marisupply Pte Ltd - Delivery: delivered to Singapore warehouse free of charge",
+        "4. Oceanparts BV - Payment Terms: net 45 days from invoice date",
+        "5. Oceanparts BV - Volume Discount: 3% discount on orders above 15,000 USD",
+        "6. Oceanparts BV - Delivery and Warranty: delivery to Rotterdam within the quoted lead time",
+        "6. Oceanparts BV - Delivery and Warranty: 12 months warranty from installation"
+      ]
+    },
+    "supplier_terms_harbor_nordic.pdf": {
+      "title": "Supplier Terms of Trade: Harbor Spares GmbH and Nordic Marine Components",
+      "required_facts": 10,
+      "repaired_facts": [
+        "1. Harbor Spares GmbH - Payment Terms: net 60 days from invoice date",
+        "2. Harbor Spares GmbH - Volume Discount: 4% discount on orders above 20,000 USD",
+        "3. Harbor Spares GmbH - Delivery: express delivery available for a surcharge of 150 USD per order",
+        "3. Harbor Spares GmbH - Delivery: 18 months warranty from delivery",
+        "4. Nordic Marine Components - Payment Terms: net 30 days from invoice date",
+        "4. Nordic Marine Components - Payment Terms: payment in EUR or USD",
+        "5. Nordic Marine Components - Delivery: lead times are guaranteed; late delivery earns a credit of 1% per week of delay",
+        "5. Nordic Marine Components - Delivery: minimum order value of 1,000 USD",
+        "6. Returns Policy (all suppliers): unused parts may be returned within 60 days",
+        "6. Returns Policy (all suppliers): a restocking fee of 10% applies"
+      ]
+    }
+  },
+  "community_garden": {
+    "note": "hand-written markdown/txt/csv; no LLM synthesis"
+  }
+}

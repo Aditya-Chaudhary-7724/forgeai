@@ -46,14 +46,20 @@ def test_weather_accepted_only_with_brief_evidence() -> None:
     assert "weather" in sel.accepted
 
 
-def test_default_answers_count_but_unknown_tools_rejected() -> None:
-    req = Requirements(scope="x", required_capabilities=["date awareness"],
-                       clarifications=[Clarification(question="q", answer="Yes, it should know today's date",
-                                                     source="default")])
-    req.canonical_capabilities = canonical_capabilities(req.required_capabilities)
-    sel = decide_tools(req, "Policy assistant.", _profile(), ["web_search"])
-    assert "current_date" in sel.accepted
+def test_llm_default_answers_are_not_evidence_but_human_answers_are() -> None:
+    def req_with(source: str) -> Requirements:
+        r = Requirements(scope="x", required_capabilities=["date awareness"],
+                         clarifications=[Clarification(question="q", answer="Yes, it should know today's date",
+                                                       source=source)])  # type: ignore[arg-type]
+        r.canonical_capabilities = canonical_capabilities(r.required_capabilities)
+        return r
+
+    # unattended default = written by the LLM itself -> not independent evidence (spares demo bug)
+    sel = decide_tools(req_with("default"), "Policy assistant.", _profile(), ["current_date", "web_search"])
+    assert "current_date" not in sel.accepted
     assert any(d.tool == "web_search" and not d.accepted for d in sel.decisions)
+    # the same sentence typed by a human in the interview does count
+    assert "current_date" in decide_tools(req_with("user"), "Policy assistant.", _profile(), []).accepted
 
 
 def test_policy_deadlines_do_not_imply_date_tool() -> None:
@@ -61,3 +67,12 @@ def test_policy_deadlines_do_not_imply_date_tool() -> None:
     req.canonical_capabilities = canonical_capabilities(req.required_capabilities)
     sel = decide_tools(req, "Answer questions about expense claim deadlines and notice periods.", _profile(), [])
     assert "current_date" not in sel.accepted
+
+
+def test_mentioning_a_percentage_is_not_a_calculation_request() -> None:
+    req = Requirements(scope="hr", required_capabilities=["numeric calculation"])
+    req.canonical_capabilities = canonical_capabilities(req.required_capabilities)
+    hr = "Staff ask what the salary band and annual bonus percentage is for each grade, and hotel prices."
+    assert "calculator" not in decide_tools(req, hr, _profile(), ["calculator"]).accepted
+    spares = "Look up parts and calculate order totals for a given quantity."
+    assert "calculator" in decide_tools(req, spares, _profile(csv=True), []).accepted

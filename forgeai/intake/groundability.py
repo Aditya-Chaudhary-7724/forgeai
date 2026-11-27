@@ -23,6 +23,9 @@ from forgeai.tools.registry import REGISTRY
 
 # Calibrated per embedder family (see docs/ai-usage.md A3). The hash embedder is lexical, so lower.
 THRESHOLDS: dict[str, tuple[float, float]] = {"hash": (0.12, 0.25), "default": (0.45, 0.6)}
+# LLM says UNSUPPORTED but similarity is this high -> conflicting signals -> PARTIAL (never silently SUPPORTED).
+# Tuned on the three demo corpora (true gaps 0.55-0.60, false gaps 0.63-0.70); see docs/ai-usage.md A7.
+CONFLICT_SIM = {"hash": 0.5, "default": 0.68}
 EVIDENCE_K = 5
 # words too generic to prove a topic<->column match
 GENERIC = {"information", "info", "details", "data", "policy", "policies", "questions", "general", "about", "list",
@@ -78,10 +81,17 @@ def _tools_note(tools: list[str]) -> str:
     return "; ".join(f"{t}: {REGISTRY[t].description}" for t in tools if t in REGISTRY)
 
 
+def core_topic(topic: str) -> str:
+    """'membership questions' -> 'membership': generic words make the LLM look for literal Q&A."""
+    words = [w for w in topic.split() if w.lower().strip(",.") not in GENERIC]
+    return " ".join(words) or topic
+
+
 def check_topic(topic: str, index: HybridIndex, llm: LLMClient, th: _Thresholds,
                 profile: CorpusProfile | None = None, tools: list[str] | None = None) -> GroundabilityItem:
     cfg = RetrievalConfig(top_k=EVIDENCE_K, min_score=0.0)
-    hits = index.search([topic], cfg).hits
+    query = core_topic(topic)
+    hits = index.search([query], cfg).hits
     max_sim = max((h.dense_score for h in hits), default=0.0)
     ids = [h.chunk_id for h in hits]
     col = _column_match(topic, profile)
@@ -101,7 +111,7 @@ def check_topic(topic: str, index: HybridIndex, llm: LLMClient, th: _Thresholds,
                                  reason=f"best evidence similarity {max_sim:.2f} < {th.low} threshold")
     evidence = "\n\n".join(f"[chunk id: {cid}]\n{index.by_id[cid].text[:1200]}" for cid in ids)
     try:
-        v = llm.json("intake/groundability", GroundabilityLLMVerdict, max_tokens=300, topic=topic, evidence=evidence,
+        v = llm.json("intake/groundability", GroundabilityLLMVerdict, max_tokens=300, topic=query, evidence=evidence,
                      tools=_tools_note(tools or []))
     except LLMError as exc:
         verdict = "SUPPORTED" if max_sim >= th.high else "PARTIAL"
@@ -114,6 +124,8 @@ def check_topic(topic: str, index: HybridIndex, llm: LLMClient, th: _Thresholds,
         verdict, reason = "PARTIAL", f"{reason} [downgraded: LLM cited no retrieved chunk]"
     elif verdict == "SUPPORTED" and max_sim < th.high:
         verdict, reason = "PARTIAL", f"{reason} [downgraded: similarity {max_sim:.2f} < {th.high}]"
+    elif verdict == "UNSUPPORTED" and max_sim >= CONFLICT_SIM.get(index.embedder.name, CONFLICT_SIM["default"]):
+        verdict, reason = "PARTIAL", f"{reason} [conflict: LLM says unsupported but similarity {max_sim:.2f} is high]"
     return GroundabilityItem(topic=topic, verdict=verdict, llm_verdict=v.verdict, max_similarity=round(max_sim, 4),
                              evidence_chunk_ids=valid, decided_by="llm", reason=reason)
 
