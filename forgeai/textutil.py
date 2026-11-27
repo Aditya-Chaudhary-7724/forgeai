@@ -52,7 +52,7 @@ def stem(t: str) -> str:
 
 def token_containment(needle: str, haystack: str) -> float:
     """Fraction of the needle's content tokens present (after light stemming) in the haystack."""
-    n = [t for t in tokens(needle, drop_stopwords=True) if len(t) > 1] or tokens(needle)  # drop "s" of "today's"
+    n = [t for t in tokens(needle, drop_stopwords=True) if len(t) > 1 or t.isdigit()] or tokens(needle)  # drop "s" of "today's"
     if not n:
         return 0.0
     h = {stem(t) for t in tokens(haystack)}
