@@ -12,16 +12,25 @@ from typing import Any, Callable, Protocol
 import httpx
 
 
-class RateLimitError(RuntimeError):
-    """The provider kept answering 429 (or asked us to wait longer than we are willing to).
+class ProviderFatalError(RuntimeError):
+    """The provider can't serve *any* call right now (quota, bad key, unknown model).
 
-    Deliberately NOT an ``LLMError``: every pipeline stage has an ``except LLMError`` fallback, and a
-    quota problem must abort the build loudly instead of silently degrading it into fallback output.
+    Deliberately NOT an ``LLMError``: every pipeline stage has an ``except LLMError`` fallback, which is
+    right for one bad generation but wrong here. Without this, a build on a bad key "succeeds" at 0%
+    (seen in the hosted-container test), and a quota stop is scored as agent failures.
     """
+
+
+class RateLimitError(ProviderFatalError):
+    """The provider kept answering 429 (or asked us to wait longer than we are willing to)."""
 
     def __init__(self, message: str, retry_after: float | None = None) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+
+
+class ProviderConfigError(ProviderFatalError):
+    """401/403/404: wrong API key, no access, or a model the provider no longer serves."""
 
 
 _DURATION_RE = re.compile(r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m(?!s))?(?:(\d+(?:\.\d+)?)s)?(?:(\d+)ms)?$")
@@ -166,6 +175,9 @@ class OpenAICompatBackend:
             self.rate_limit_waits += 1
             self._sleep(wait)
             attempt += 1
+        if r.status_code in (401, 403, 404):
+            raise ProviderConfigError(f"{self.name}:{model} rejected the request (HTTP {r.status_code}: "
+                                      f"{_error_message(r)}). Check the API key and that the model is still served.")
         r.raise_for_status()
         data = r.json()
         usage = data.get("usage") or {}
@@ -175,6 +187,13 @@ class OpenAICompatBackend:
             completion_tokens=int(usage.get("completion_tokens", 0)),
             latency_s=time.perf_counter() - t0,
         )
+
+
+def _error_message(r: httpx.Response) -> str:
+    try:
+        return str((r.json().get("error") or {}).get("message") or r.reason_phrase)[:200]
+    except (json.JSONDecodeError, AttributeError):
+        return r.reason_phrase
 
 
 def _failed_generation(r: httpx.Response) -> str | None:

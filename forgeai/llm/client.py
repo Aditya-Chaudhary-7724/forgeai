@@ -20,7 +20,7 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from forgeai.config import Settings, get_settings
-from forgeai.llm.backends import (Backend, FakeBackend, OllamaBackend, OpenAICompatBackend, RateLimitError,
+from forgeai.llm.backends import (Backend, FakeBackend, OllamaBackend, OpenAICompatBackend, ProviderFatalError,
                                   RawCompletion)
 from forgeai.llm.usage import UsageTracker
 from forgeai.prompts import load_prompt
@@ -161,7 +161,7 @@ class LLMClient:
         try:
             out = self.backend.chat(self.model, messages, json_schema=json_schema, temperature=temperature,
                                     max_tokens=max_tokens, meta=meta or {})
-        except RateLimitError:  # propagate as-is: stages fall back on LLMError, a quota problem must abort
+        except ProviderFatalError:  # propagate as-is: stages fall back on LLMError; quota/bad key must abort
             self.usage.record(failed=True)
             raise
         except Exception as exc:  # network / server errors are surfaced, not swallowed

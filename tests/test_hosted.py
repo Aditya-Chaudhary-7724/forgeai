@@ -219,3 +219,42 @@ def test_groq_key_alias(monkeypatch) -> None:
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
     assert get_settings().openai_api_key == "gsk_test"
+
+
+@pytest.mark.parametrize("code", [401, 403, 404])
+def test_bad_key_or_retired_model_is_fatal_not_a_fallback(code) -> None:
+    from forgeai.llm.backends import ProviderConfigError
+
+    err = {"error": {"message": "The model `x` does not exist"}}
+    b, _ = _backend([httpx.Response(code, json=err)], [])
+    with pytest.raises(ProviderConfigError, match="does not exist"):
+        try:
+            LLMClient(b, "m").json_messages([{"role": "user", "content": "q"}], EvalCase)
+        except LLMError:
+            pytest.fail("a bad key must not reach the stage fallbacks")
+
+
+async def test_build_on_a_bad_key_fails_instead_of_succeeding_at_zero(monkeypatch, docs_dir: Path) -> None:
+    """Regression: in the hosted container a dummy key produced status=succeeded with a 0% scorecard."""
+    from forgeai.llm import client as client_mod
+    from forgeai.llm.backends import ProviderConfigError
+
+    class Rejecting:
+        name = "openai"
+        native_schema = False
+
+        def chat(self, *a, **k):  # type: ignore[no-untyped-def]
+            raise ProviderConfigError("openai:m rejected the request (HTTP 401: Invalid API Key)")
+
+    monkeypatch.setattr(client_mod, "build_backend", lambda settings: Rejecting())
+    app = create_app(get_settings())
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        r = await c.post("/builds", headers=AUTH, data={"brief": "Answer staff questions about leave."},
+                         files=_files(docs_dir, 2))
+        bid = r.json()["build_id"]
+        for _ in range(300):
+            b = (await c.get(f"/builds/{bid}", headers=AUTH)).json()
+            if b["status"] in ("succeeded", "failed"):
+                break
+            await asyncio.sleep(0.1)
+    assert b["status"] == "failed" and b["error"].startswith("ProviderConfigError")

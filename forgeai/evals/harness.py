@@ -7,7 +7,7 @@ from typing import Callable, Iterable
 
 from forgeai.judge.judge import disagreement, judge_case
 from forgeai.llm import LLMClient
-from forgeai.llm.backends import RateLimitError
+from forgeai.llm.backends import ProviderFatalError
 from forgeai.runner.agent import AgentRuntime
 from forgeai.schemas import (AgentResponse, CaseResult, DeterministicChecks, EvalCase, EvalRun, EvalSet, Scorecard)
 
@@ -48,7 +48,7 @@ def evaluate(runtime: AgentRuntime, cases: Iterable[EvalCase], *, judge_llm: LLM
                      if h.chunk_id in runtime.index.by_id]
             res = judge_case(case, resp, texts, judge_llm=judge_llm, embedder=runtime.embedder,
                              refusal_template=oc.refusal_template, must_cite=oc.must_cite_sources)
-        except RateLimitError:  # a quota problem is not an agent failure: never let it become a 0 score
+        except ProviderFatalError:  # quota / bad key is not an agent failure: never let it become a 0 score
             raise
         except Exception as exc:  # one broken case must not kill the run; it is recorded as a failure
             res = CaseResult(case_id=case.id, category=case.category, subtype=case.subtype, split=case.split,

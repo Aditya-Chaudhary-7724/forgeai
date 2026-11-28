@@ -27,7 +27,7 @@ from forgeai.api.models import (BuildAccepted, BuildStatus, ChatRequest, ChatRes
                                 EvalCreated, EvalRequest, ServerConfig)
 from forgeai.config import FAST_PROFILE, Settings, get_settings
 from forgeai.db import Repository, init_db, session_factory
-from forgeai.llm.backends import RateLimitError
+from forgeai.llm.backends import ProviderConfigError, RateLimitError
 from forgeai.llm.client import LLMError
 from forgeai.rag.loaders import SUPPORTED_SUFFIXES
 
@@ -130,6 +130,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def _rate_limited(request: Request, exc: RateLimitError) -> JSONResponse:
         headers = {"Retry-After": str(int(exc.retry_after) + 1)} if exc.retry_after else {}
         return JSONResponse(status_code=429, content={"detail": f"{RATE_LIMIT_MSG} ({exc})"}, headers=headers)
+
+    @app.exception_handler(ProviderConfigError)
+    async def _provider_config(request: Request, exc: ProviderConfigError) -> JSONResponse:
+        return JSONResponse(status_code=502, content={"detail": f"LLM provider error: {exc}"})
 
     @app.exception_handler(LLMError)
     async def _llm_failed(request: Request, exc: LLMError) -> JSONResponse:  # provider down / bad key / bad model
