@@ -16,6 +16,7 @@ uvicorn forgeai.api.main:app --reload         # API (needs FORGEAI_API_KEY)
 alembic upgrade head                          # migrations (DATABASE_URL)
 docker compose up                             # api + postgres + ollama
 python scripts/synthesize_demo_docs.py        # regenerate demo corpora
+deploy/hf-space/prepare_space.sh <dir>        # stage the HF Docker Space (see deploy/hf-space/DEPLOY.md)
 ```
 
 ## Architecture (one module per stage)
@@ -33,7 +34,11 @@ python scripts/synthesize_demo_docs.py        # regenerate demo corpora
 - `forgeai/optimizer/`: classifier, targeted patches and the keep/revert loop (train split only).
 - `forgeai/report/`: deterministic `report.md`.
 - `forgeai/pipeline.py`: `run_build`, shared by the CLI and the API.
-- `forgeai/api/` (FastAPI) and `forgeai/db/` (SQLAlchemy 2.0, migrations in `migrations/`).
+- `forgeai/api/` (FastAPI; `seed.py` registers existing runs as builds) and `forgeai/db/` (SQLAlchemy 2.0,
+  migrations in `migrations/`).
+- `deploy/hf-space/`: the hosted demo (one container: private API + public Streamlit, Groq backend).
+- Provider-wide LLM failures (`ProviderFatalError`: rate limit, bad key, retired model) are NOT `LLMError`s, so
+  they must never be caught by stage fallbacks. Re-raise them anywhere you add a broad `except`.
 
 ## Conventions
 - **No agent frameworks.** Every step is hand-rolled and visible in traces.
