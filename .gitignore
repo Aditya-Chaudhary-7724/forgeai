@@ -32,3 +32,4 @@ models/
 # Build scratch (API uploads etc.)
 uploads/
 .claude/
+.claude/
