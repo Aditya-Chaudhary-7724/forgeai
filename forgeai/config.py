@@ -5,6 +5,7 @@ Every knob lives here so CLI, API and tests share one source of truth.
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -13,6 +14,10 @@ from dotenv import load_dotenv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(REPO_ROOT / ".env", override=False)
+
+
+# Live-demo profile shared by `forgeai build --fast` and the API's FORGEAI_FORCE_FAST (hosted demo).
+FAST_PROFILE = {"model": "qwen2.5:3b", "n_evals": 20, "max_iters": 1}
 
 
 def _env(name: str, default: str) -> str:
@@ -32,7 +37,14 @@ class Settings:
     openai_base_url: str = field(
         default_factory=lambda: _env("OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
     )
-    openai_api_key: str = field(default_factory=lambda: _env("OPENAI_API_KEY", ""))
+    # GROQ_API_KEY is accepted as an alias so a Groq key can be set under its usual name (e.g. a HF Space secret)
+    openai_api_key: str = field(default_factory=lambda: _env("OPENAI_API_KEY", _env("GROQ_API_KEY", "")))
+    # json_object (portable) | json_schema (provider-side best-effort schema; only some models support it)
+    openai_json_mode: str = field(default_factory=lambda: _env("FORGEAI_OPENAI_JSON_MODE", "json_object"))
+    # extra JSON merged into every /chat/completions body, e.g. {"reasoning_effort": "low"} for gpt-oss models
+    openai_extra_body: dict = field(default_factory=lambda: json.loads(_env("FORGEAI_OPENAI_EXTRA_BODY", "{}")))
+    rate_limit_retries: int = field(default_factory=lambda: int(_env("FORGEAI_RATE_LIMIT_RETRIES", "5")))
+    rate_limit_max_wait: float = field(default_factory=lambda: float(_env("FORGEAI_RATE_LIMIT_MAX_WAIT", "60")))
     llm_timeout: float = field(default_factory=lambda: float(_env("FORGEAI_LLM_TIMEOUT", "180")))
     llm_cache: bool = field(default_factory=lambda: _env("FORGEAI_LLM_CACHE", "1") == "1")
 
@@ -57,6 +69,11 @@ class Settings:
     max_upload_files: int = field(
         default_factory=lambda: int(_env("FORGEAI_MAX_UPLOAD_FILES", "30"))
     )
+    # Hosted-demo guards (0 = off). force_fast pins every API build to the fast profile.
+    force_fast: bool = field(default_factory=lambda: _env("FORGEAI_FORCE_FAST", "0") == "1")
+    max_active_builds: int = field(default_factory=lambda: int(_env("FORGEAI_MAX_ACTIVE_BUILDS", "0")))
+    max_builds_per_day: int = field(default_factory=lambda: int(_env("FORGEAI_MAX_BUILDS_PER_DAY", "0")))
+    preload_agents: bool = field(default_factory=lambda: _env("FORGEAI_PRELOAD_AGENTS", "0") == "1")
     http_timeout: float = field(default_factory=lambda: float(_env("FORGEAI_HTTP_TIMEOUT", "8")))
 
     def with_overrides(self, **kwargs: object) -> "Settings":
