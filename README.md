@@ -7,7 +7,7 @@ pass or the budget runs out. Everything runs locally on a 7B model (Ollama, `qwe
 are used: the agent loop, tool calling, RAG and judge are hand-rolled so every step can be explained.
 
 - Demo video: <link>
-- Hosted app: <link>
+- Hosted app: <link> (Hugging Face Space; see [Hosted app](#hosted-app-hugging-face-space))
 
 ```text
 brief.txt + docs/ ──► forgeai build ──► runs/<run_id>/
@@ -231,13 +231,40 @@ Further reading: [docs/decisions.md](docs/decisions.md) (design choices),
 [docs/ai-usage.md](docs/ai-usage.md) (every assumption and bug hit while building),
 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md), [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md).
 
-## Hosting (HF Spaces / Render) with the OpenAI-compatible backend
+## Hosted app (Hugging Face Space)
 
-Small hosts cannot run a 7B model, so set `FORGEAI_LLM_BACKEND=openai`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`,
-`OPENAI_API_KEY=...` and `FORGEAI_MODEL=llama-3.1-8b-instant` (a similar-size model).
+A Docker Space under [`deploy/hf-space/`](deploy/hf-space/) runs the full factory with Groq as the LLM. Exact
+deployment steps are in [`deploy/hf-space/DEPLOY.md`](deploy/hf-space/DEPLOY.md).
 
-- **Render:** create a Web Service from this repo with the Docker runtime. Add the env vars above plus
-  `FORGEAI_API_KEY` and a Render Postgres `DATABASE_URL`. The Dockerfile CMD migrates and serves on port 8000.
-- **HF Spaces (Docker SDK):** use the same image. Set the variables as Space secrets and expose port 8000 (or set
-  `app_port: 8000` in the Space README). For the UI, run `streamlit run ui/app.py` as a second Space, with
-  `FORGEAI_API_URL` pointing at the API Space.
+- **One container:**
+  - FastAPI on `127.0.0.1:8000`: private and bearer-protected;
+  - Streamlit on `0.0.0.0:7860`: public, and talks to the API internally.
+  - SQLite for state; `bge-small` on CPU, baked into the image at build time.
+- **Chat works immediately.** The three leak-free demo agents (`runs/fast_profile_7b/`) are bundled, registered
+  as finished builds at startup (`python -m forgeai.api.seed`), and their indexes are built before the first
+  question. They were *built* on `qwen2.5:7b` and are *served* on Groq, so live answers can differ from the
+  committed scores. The UI shows both models.
+- **The Build tab is pinned to the fast profile** (`FORGEAI_FORCE_FAST=1`: 20 evals, 1 iteration).
+  - One build runs at a time, with at most 5 per day.
+  - Uploads are limited to 5 files of 5 MB each, enforced by both the API and the UI.
+- **Model: `openai/gpt-oss-20b`** by default, configurable with `FORGEAI_MODEL`. Groq retired
+  `llama-3.1-8b-instant` for free and developer tiers on 2026-08-16, and no Llama or Qwen 8B-class model is
+  still served there. gpt-oss-20b is Groq's named replacement and its fastest production chat model.
+- **The free tier is tight:** about 30 RPM, 8K TPM and 200K tokens/day, while a fast build uses 80–160K
+  tokens. Expect about one hosted build per day, taking 10–20 minutes.
+  - **On a 429:** the backend honours Groq's reset headers with backoff. A wait that is too long (an
+    exhausted daily quota) fails fast as `RateLimitError`, and the UI says the free-tier limit was hit.
+  - **Bad key or retired model:** fails as `ProviderConfigError` (HTTP 502), instead of being
+    silently "handled" by the per-stage fallbacks (decision D12).
+- **Secrets:** `GROQ_API_KEY` (required) and `FORGEAI_API_KEY` (optional) come only from Space secrets.
+  Nothing secret is in the image or the code.
+
+To run the same image locally:
+
+```bash
+deploy/hf-space/prepare_space.sh /tmp/forgeai-space && cd /tmp/forgeai-space
+docker build -t forgeai-space . && docker run --rm -p 7860:7860 -e GROQ_API_KEY="$GROQ_API_KEY" forgeai-space
+```
+
+The same OpenAI-compatible settings also work without the Space: set `FORGEAI_LLM_BACKEND=openai` and
+`GROQ_API_KEY` for the CLI or the root `Dockerfile` (on Render, for example).

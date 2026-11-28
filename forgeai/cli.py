@@ -11,11 +11,10 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from forgeai.config import get_settings
+from forgeai.config import FAST_PROFILE, get_settings
 
 app = typer.Typer(add_completion=False, help="ForgeAI: brief + documents -> tested, self-improving RAG agent.")
 console = Console()
-FAST_PROFILE = {"model": "qwen2.5:3b", "n_evals": 20, "max_iters": 1}
 
 
 @app.callback()

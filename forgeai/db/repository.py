@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from forgeai.db.models import Build, ChangeLog, EvalResultRow, Iteration
@@ -28,6 +29,18 @@ class Repository:
     def list_builds(self, limit: int = 50) -> list[Build]:
         with self.sf() as s:
             return list(s.scalars(select(Build).order_by(Build.created_at.desc()).limit(limit)))
+
+    def count_builds(self, *, since: datetime | None = None, statuses: tuple[str, ...] | None = None,
+                     exclude_prefix: str | None = None) -> int:
+        q = select(func.count()).select_from(Build)
+        if since is not None:
+            q = q.where(Build.created_at >= since)
+        if statuses:
+            q = q.where(Build.status.in_(statuses))
+        if exclude_prefix:
+            q = q.where(~Build.id.startswith(exclude_prefix))
+        with self.sf() as s:
+            return int(s.scalar(q) or 0)
 
     def update_build(self, build_id: str, **fields: Any) -> None:
         with self.sf.begin() as s:

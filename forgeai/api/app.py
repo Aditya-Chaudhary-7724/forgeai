@@ -13,7 +13,7 @@ import shutil
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated
 
@@ -24,9 +24,11 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from forgeai import __version__
 from forgeai.api.models import (BuildAccepted, BuildStatus, ChatRequest, ChatResponse, ErrorBody, EvalCaseSummary,
-                                EvalCreated, EvalRequest)
-from forgeai.config import Settings, get_settings
+                                EvalCreated, EvalRequest, ServerConfig)
+from forgeai.config import FAST_PROFILE, Settings, get_settings
 from forgeai.db import Repository, init_db, session_factory
+from forgeai.llm.backends import ProviderConfigError, RateLimitError
+from forgeai.llm.client import LLMError
 from forgeai.rag.loaders import SUPPORTED_SUFFIXES
 
 log = logging.getLogger("forgeai.api")
@@ -60,7 +62,10 @@ def require_api_key(request: Request,
 
 
 Auth = Depends(require_api_key)
-ERRORS = {401: {"model": ErrorBody}, 404: {"model": ErrorBody}, 409: {"model": ErrorBody}}
+ERRORS = {401: {"model": ErrorBody}, 404: {"model": ErrorBody}, 409: {"model": ErrorBody}, 429: {"model": ErrorBody},
+          502: {"model": ErrorBody}}
+RATE_LIMIT_MSG = ("LLM provider rate limit reached (free-tier quota?). Wait a minute and retry; daily token quotas "
+                  "reset after up to 24 h.")
 
 
 def _run_build_job(state: AppState, build_id: str, brief: str, docs_dir: Path, opts: dict) -> None:
@@ -96,12 +101,44 @@ def _run_build_job(state: AppState, build_id: str, brief: str, docs_dir: Path, o
         repo.log(build_id, f"failed: {exc}", stage=current["stage"])
 
 
+def _preload(state: AppState) -> None:
+    from forgeai.runner import AgentRuntime
+
+    for b in state.repo.list_builds(100):
+        if b.status != "succeeded" or not b.run_dir:
+            continue
+        try:
+            rt = AgentRuntime.from_path(Path(b.run_dir) / "agent_definition.yaml", settings=state.settings)
+        except Exception:  # a broken run must not stop the server; chat will report it
+            log.exception("preload of %s failed", b.id)
+            continue
+        with state.lock:
+            state.runtimes.setdefault(b.id, rt)
+        log.info("preloaded agent %s (%d chunks)", b.id, len(rt.index.by_id))
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     app = FastAPI(title="ForgeAI API", version=__version__,
                   description="Turn a brief + documents into a tested, self-improving RAG agent. "
                               "All endpoints except /health need `Authorization: Bearer <FORGEAI_API_KEY>`.")
     app.state.forge = AppState(settings)
+    if settings.preload_agents:  # build retrieval indexes for finished agents now, so the first chat is fast
+        threading.Thread(target=_preload, args=(app.state.forge,), daemon=True, name="forgeai-preload").start()
+
+    @app.exception_handler(RateLimitError)
+    async def _rate_limited(request: Request, exc: RateLimitError) -> JSONResponse:
+        headers = {"Retry-After": str(int(exc.retry_after) + 1)} if exc.retry_after else {}
+        return JSONResponse(status_code=429, content={"detail": f"{RATE_LIMIT_MSG} ({exc})"}, headers=headers)
+
+    @app.exception_handler(ProviderConfigError)
+    async def _provider_config(request: Request, exc: ProviderConfigError) -> JSONResponse:
+        return JSONResponse(status_code=502, content={"detail": f"LLM provider error: {exc}"})
+
+    @app.exception_handler(LLMError)
+    async def _llm_failed(request: Request, exc: LLMError) -> JSONResponse:  # provider down / bad key / bad model
+        log.warning("LLM error on %s: %s", request.url.path, exc)
+        return JSONResponse(status_code=502, content={"detail": f"LLM provider error: {str(exc)[:300]}"})
 
     @app.exception_handler(Exception)
     async def _unhandled(request: Request, exc: Exception) -> JSONResponse:  # never leak tracebacks
@@ -127,6 +164,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def health() -> dict:
         return {"status": "ok", "version": __version__}
 
+    @app.get("/config", response_model=ServerConfig, tags=["meta"], dependencies=[Auth])
+    async def server_config() -> ServerConfig:
+        s = state().settings
+        return ServerConfig(llm_backend=s.llm_backend, model=s.model, judge_model=s.judge_model,
+                            llm_key_configured=s.llm_backend != "openai" or bool(s.openai_api_key),
+                            force_fast=s.force_fast, fast_profile={k: v for k, v in FAST_PROFILE.items() if k != "model"},
+                            max_upload_files=s.max_upload_files, max_upload_mb=s.max_upload_mb,
+                            max_active_builds=s.max_active_builds, max_builds_per_day=s.max_builds_per_day)
+
     @app.post("/builds", status_code=202, response_model=BuildAccepted, tags=["builds"],
               responses={**ERRORS, 400: {"model": ErrorBody}, 413: {"model": ErrorBody}}, dependencies=[Auth])
     async def create_build(
@@ -144,6 +190,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(400, "at least one document is required")
         if len(files) > st.settings.max_upload_files:
             raise HTTPException(400, f"too many files (max {st.settings.max_upload_files})")
+        if st.settings.max_active_builds and st.repo.count_builds(statuses=("queued", "running")) \
+                >= st.settings.max_active_builds:
+            raise HTTPException(429, "another build is already running on this server; try again when it finishes",
+                                headers={"Retry-After": "120"})
+        if st.settings.max_builds_per_day and st.repo.count_builds(
+                since=datetime.now(timezone.utc) - timedelta(days=1), exclude_prefix="demo-") \
+                >= st.settings.max_builds_per_day:
+            raise HTTPException(429, f"daily build limit reached ({st.settings.max_builds_per_day}/24 h on this server)",
+                                headers={"Retry-After": "3600"})
+        if st.settings.force_fast:  # hosted demo: every build uses the fast profile, on the server's model
+            max_iters, n_evals, model = FAST_PROFILE["max_iters"], FAST_PROFILE["n_evals"], None
         build_id = uuid.uuid4().hex
         docs_dir = st.uploads / build_id / "docs"
         docs_dir.mkdir(parents=True, exist_ok=True)

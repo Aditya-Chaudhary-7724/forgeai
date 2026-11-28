@@ -16,6 +16,21 @@ class BuildAccepted(BaseModel):
     status_url: str
 
 
+class ServerConfig(BaseModel):
+    """Non-secret server settings the UI needs to render limits honestly."""
+
+    llm_backend: str
+    model: str
+    judge_model: str
+    llm_key_configured: bool
+    force_fast: bool
+    fast_profile: dict[str, Any]
+    max_upload_files: int
+    max_upload_mb: int
+    max_active_builds: int
+    max_builds_per_day: int
+
+
 class BuildStatus(BaseModel):
     build_id: str
     status: Literal["queued", "running", "succeeded", "failed"]

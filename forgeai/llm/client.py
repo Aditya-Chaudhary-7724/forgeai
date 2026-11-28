@@ -20,7 +20,8 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from forgeai.config import Settings, get_settings
-from forgeai.llm.backends import Backend, FakeBackend, OllamaBackend, OpenAICompatBackend, RawCompletion
+from forgeai.llm.backends import (Backend, FakeBackend, OllamaBackend, OpenAICompatBackend, ProviderFatalError,
+                                  RawCompletion)
 from forgeai.llm.usage import UsageTracker
 from forgeai.prompts import load_prompt
 
@@ -160,6 +161,9 @@ class LLMClient:
         try:
             out = self.backend.chat(self.model, messages, json_schema=json_schema, temperature=temperature,
                                     max_tokens=max_tokens, meta=meta or {})
+        except ProviderFatalError:  # propagate as-is: stages fall back on LLMError; quota/bad key must abort
+            self.usage.record(failed=True)
+            raise
         except Exception as exc:  # network / server errors are surfaced, not swallowed
             self.usage.record(failed=True)
             raise LLMError(f"{self.backend.name}:{self.model} call failed: {exc}") from exc
@@ -193,7 +197,8 @@ class LLMClient:
         meta: dict[str, Any] | None = None,
     ) -> T:
         json_schema = schema.model_json_schema()
-        convo = list(messages)
+        convo = _with_schema_hint(messages, json_schema) if not getattr(self.backend, "native_schema", True) \
+            else list(messages)
         last_text = ""
         last_err = ""
         for attempt in range(self.max_json_retries + 1):
@@ -226,6 +231,17 @@ class LLMClient:
                         meta={"prompt": prompt_name, "variables": variables}).text
 
 
+def _with_schema_hint(messages: list[dict[str, str]], json_schema: dict[str, Any]) -> list[dict[str, str]]:
+    """For backends that only guarantee *some* JSON: state the schema up front (prompts/llm/json_schema_hint)."""
+    hint = load_prompt("llm/json_schema_hint").render(schema=json.dumps(json_schema)[:3000])[-1]["content"]
+    out = [dict(m) for m in messages]
+    if out and out[0]["role"] == "system":
+        out[0]["content"] = out[0]["content"] + "\n\n" + hint
+    else:
+        out.insert(0, {"role": "system", "content": hint})
+    return out
+
+
 def _short_error(exc: Exception) -> str:
     if isinstance(exc, ValidationError):
         return "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()[:8])
@@ -236,7 +252,11 @@ def build_backend(settings: Settings) -> Backend:
     if settings.llm_backend == "ollama":
         return OllamaBackend(settings.ollama_host, num_ctx=settings.num_ctx, timeout=settings.llm_timeout)
     if settings.llm_backend == "openai":
-        return OpenAICompatBackend(settings.openai_base_url, settings.openai_api_key, timeout=settings.llm_timeout)
+        if not settings.openai_api_key:  # LLMError so the API answers 502 with a clear message, not a bare 500
+            raise LLMError("openai backend is not configured: set OPENAI_API_KEY (or GROQ_API_KEY)")
+        return OpenAICompatBackend(settings.openai_base_url, settings.openai_api_key, timeout=settings.llm_timeout,
+                                   max_retries=settings.rate_limit_retries, max_wait=settings.rate_limit_max_wait,
+                                   extra_body=settings.openai_extra_body, json_mode=settings.openai_json_mode)
     if settings.llm_backend == "fake":
         from forgeai.llm.fake import heuristic_responder
 

@@ -100,3 +100,43 @@ Each entry lists the options considered, the choice made and the trade-off.
   less, and that is the honest measurement. Cosine 0.85 on bge-small catches paraphrases while leaving
   same-topic but different questions alone. The threshold is a judgement call, and both the threshold and the
   maximum observed cosine are printed in every report.
+
+## D12: Provider-wide failures bypass the per-stage fallbacks
+- **Problem:** every LLM stage catches `LLMError` and falls back to something deterministic. That is right for one
+  bad generation and wrong when *no* call can succeed. In the hosted container, a dummy Groq key produced a build
+  with `status=succeeded` and a 0% scorecard, and chat showed a polite refusal.
+- **Choice:**
+  - `ProviderFatalError` (a `RuntimeError`, deliberately *not* an `LLMError`) has two subclasses:
+    - `RateLimitError`: 429 after retries, or a provider-requested wait above `FORGEAI_RATE_LIMIT_MAX_WAIT`;
+    - `ProviderConfigError`: 401/403/404, i.e. a bad key, no access or a retired model.
+  - `LLMClient` re-raises them unwrapped, the eval harness re-raises instead of recording a failed case, and the
+    API maps them to 429 and 502. A build that hits one ends as `failed`, with the provider's message.
+- **429 handling:** use the provider's own reset hints (`Retry-After`, `x-ratelimit-reset-*`), otherwise
+  exponential backoff with jitter, up to 5 retries.
+- **Trade-off:**
+  - Builds become all-or-nothing on provider health: there is no partial build when the quota runs out
+    halfway. A partial build would have been scored on fallback output, which is worse than no score.
+  - Transient 5xx are still retried and then surface as an ordinary `LLMError`, so a single flaky call can
+    still fall back.
+
+## D13: Hosted demo on HF Spaces: one container, Groq, forced fast profile
+- **Choice:** one Docker Space runs uvicorn on 127.0.0.1 and Streamlit on 7860 (`deploy/hf-space/`).
+  - The UI only calls the API, exactly as it does locally, and uses a server-side key that never reaches the
+    browser.
+  - Storage is SQLite, not Postgres: one process with a single build worker, and a free Space has no managed
+    database.
+  - bge-small is baked into the image, and `HF_HUB_OFFLINE=1` keeps cold starts at about 3 s locally.
+  - The three leak-free demo agents are registered at startup by `forgeai.api.seed`, which re-points their
+    definition at the serving model, and their indexes are preloaded.
+- **Model:** `openai/gpt-oss-20b`. Groq retired `llama-3.1-8b-instant` for free and developer tiers on
+  2026-08-16, and no Llama or Qwen 8B-class model remains there. gpt-oss-20b is the named replacement and the
+  fastest production chat model. It uses `reasoning_effort: low` (`FORGEAI_OPENAI_EXTRA_BODY`).
+- **JSON mode:** `json_object` mode only guarantees *some* JSON, so the schema is stated up front
+  (`prompts/llm/json_schema_hint.md`). Groq's `json_validate_failed` 400 feeds the normal validate-and-retry
+  loop.
+- **Trade-off:**
+  - The bundled agents' scores were measured on qwen2.5:7b, not on the model serving them, and the UI says so.
+  - On the free tier (8K TPM, 200K TPD) a fast build of 80–160K tokens is about one per day. Hence the forced
+    fast profile, one active build, a cap of 5 per day, and explicit rate-limit messages.
+  - XSRF is disabled in Streamlit because Spaces embed the app cross-origin. The API it fronts is private.
+

@@ -316,3 +316,42 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Spares:** 75.0% → 80.0%. `tool.pre_route` was kept (+0.077 train); the min_score candidate had no effect.
   0 leaks. Took 8.8 min. This is **lower** than the earlier leak-era 7B fast run (85%): one case, within noise.
 - Full builds were not re-run, as instructed. The README marks the contaminated full finals (spares, garden).
+
+## Phase 10: Hugging Face Space deployment
+
+### Observation O3: the requested Groq model no longer exists on the free tier
+- **Request:** default to a Llama or Qwen 8B-class instant model.
+- **What Groq's docs say on 2026-11-28:**
+  - The deprecations page retired `llama-3.1-8b-instant` (and `llama-3.3-70b-versatile`) for free and
+    developer tiers on 2026-08-16, and recommends `openai/gpt-oss-20b`.
+  - The models page still lists llama-3.1-8b-instant, but under an "Enterprise" tier with ContactSales pricing.
+  - The only Qwen model is `qwen/qwen3.8-27b`, a Preview model at about 10× the price.
+- **Assumption logged:** the default is `openai/gpt-oss-20b` with `reasoning_effort: low`, configurable with
+  `FORGEAI_MODEL`.
+- **Not verified:** I had no real Groq key, so a live call with that model ID wasn't possible. The dummy-key
+  container test reached Groq (HTTP 401 "Invalid API Key"), but Groq checks auth before the model, so the
+  model ID is still unconfirmed. If it is wrong, it now fails loudly (404 → `ProviderConfigError`).
+
+### Bug 23: a hosted build on a bad key "succeeded" with 0%
+- **Found by** the local container test with `GROQ_API_KEY=dummy`: `POST /builds` ended `succeeded`, with a 0.0
+  final score.
+- **Cause:** each 401 became an `LLMError`, and every stage's fallback absorbed it. Requirements, evals and
+  judging all ran on fallback output. Chat showed the runner's safe refusal, hiding the real error.
+- **Fix:** decision D12. `ProviderConfigError` and `RateLimitError` bypass `except LLMError` and the harness.
+  A rebuilt container now fails the build at the `profile` stage with "HTTP 401: Invalid API Key", and chat
+  returns 502. Regression tests are in `tests/test_hosted.py`.
+
+### Verification V5: the Space image, run locally (2026-11-28)
+- **Build:** `prepare_space.sh` staged 1.6 MB, and `docker build` succeeded in about 2 min (arm64; HF builds
+  amd64). The image is 2.8 GB, mostly torch CPU.
+- **Run:** `docker run -p 7860:7860 -e GROQ_API_KEY=dummy`:
+  - the UI was healthy within about 3–6 s, three `seeded demo-…` lines appeared, and an ephemeral API key was
+    generated;
+  - port 8000 is not reachable from the host, and `/builds` without a bearer token gives 401;
+  - `/config` reports the forced fast profile and the 5×5 MB upload limits, with no secret in it;
+  - a chat retrieval was answered in 0.19 s because the index was preloaded;
+  - Streamlit `AppTest` inside the container: no exceptions, three agents listed, the fast-profile notice
+    shown, and "Ask" showed the provider-failure message.
+- **Not tested:** a real Groq answer or build (no key), the actual HF build, and the iframe upload path on
+  Spaces.
+
