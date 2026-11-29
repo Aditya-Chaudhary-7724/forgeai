@@ -171,6 +171,15 @@ def _tools(v: dict[str, Any]) -> dict[str, Any]:
     return {"tools": [{"name": n, "reason": "fake"} for n in names]}
 
 
+@handler("generator/location")
+def _location(v: dict[str, Any]) -> dict[str, Any]:
+    # only finds an explicit "in <City>, <Country>" phrase; cannot infer countries like a real model
+    m = re.search(r"\b(?:in|at) ([A-Z][a-z]+), ([A-Z][A-Za-z ]+?)\b(?:[.,;]|$)", str(v["brief"]))
+    if not m:
+        return {"city": "", "country": "", "country_code": "", "evidence": ""}
+    return {"city": m.group(1), "country": m.group(2), "country_code": "", "evidence": m.group(0)}
+
+
 @handler("generator/persona_variant")
 def _persona_variant(v: dict[str, Any]) -> dict[str, Any]:
     style = str(v["style"]).split(";")[0]

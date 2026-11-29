@@ -105,7 +105,7 @@ class AgentRuntime:
         self.docs = _docs if _docs is not None else load_corpus(docs_dir)[0]
         self._index_cache: dict[tuple[int, int, int], HybridIndex] = _index_cache if _index_cache is not None else {}
         self.index = self._get_index(definition.retrieval)
-        self.tool_ctx = ToolContext(docs_dir=docs_dir, settings=self.settings)
+        self.tool_ctx = ToolContext(docs_dir=docs_dir, settings=self.settings, tool_config=definition.tool_config)
         self._id_values = self._csv_id_values()
 
     # ------------------------------------------------------------------ setup
@@ -212,8 +212,14 @@ class AgentRuntime:
             t = REGISTRY[name]
             props = ", ".join(f"{k}: {v.get('type', 'any')}" for k, v in t.args_schema.get("properties", {}).items())
             req = t.args_schema.get("required", [])
+            example = t.example_args
+            home = self.definition.tool_config.weather.default_location if name == "weather" else None
+            if home is not None:
+                example = {"location": home.label()}
             out.append(f"- {t.name}: {t.description}\n  args: {{{props}}} required: {req}\n"
-                       f"  example: {json.dumps({'action': 'call_tool', 'tool': t.name, 'args': t.example_args})}")
+                       f"  example: {json.dumps({'action': 'call_tool', 'tool': t.name, 'args': example})}")
+            if home is not None:
+                out.append(f"  default location: {home.label()} (where this agent's users are)")
         csvs = [d.file for d in self.docs if d.doc_type == "csv"]
         if "csv_lookup" in self.definition.tools and csvs:
             cols = {d.file: list(d.table.columns) for d in self.docs if d.table is not None}
@@ -286,6 +292,25 @@ class AgentRuntime:
         resp.latency_s = round(time.perf_counter() - t0, 3)
         return resp
 
+    @staticmethod
+    def _state_tool_locations(answer: str, calls: list[ToolCall], notes: list[str]) -> str:
+        """A tool result that reports a resolved ``location`` must be named in the answer (models tend to echo
+        the place from the question instead, e.g. a site name the tool did not actually use)."""
+        for c in calls:
+            res = c.result if isinstance(c.result, dict) else {}
+            place = str(res.get("location") or "")
+            city = place.split(",")[0].strip()
+            if not city or re.search(r"(?<!\w)" + re.escape(city) + r"(?!\w)", answer, re.I):
+                continue
+            asked = str(res.get("requested_location") or "").strip()
+            if asked and asked.casefold() in answer.casefold():
+                answer = re.sub(re.escape(asked), place, answer, count=1, flags=re.I)
+                notes.append(f"{c.tool}: answer named '{asked}' but the result is for '{place}'; corrected")
+            else:
+                answer = f"{answer.rstrip()} (Location: {place}.)"
+                notes.append(f"{c.tool}: answer did not name the resolved location '{place}'; appended")
+        return answer
+
     def _postprocess(self, out: AnswerOut, chunks: list[Chunk], calls: list[ToolCall], trace: RetrievalTrace,
                      notes: list[str]) -> AgentResponse:
         oc = self.definition.output_contract
@@ -329,6 +354,8 @@ class AgentRuntime:
                     notes.append("nothing grounded remained: refusal")
                 else:
                     answer = kept + ("." if not kept.endswith((".", "!", "?")) else "")
+        if not refused:
+            answer = self._state_tool_locations(answer, calls, notes)
         words = answer.split()
         if len(words) > oc.max_length:
             answer = " ".join(words[: oc.max_length]) + " …"

@@ -1,6 +1,7 @@
 """Agent generator: requirements + doc profile -> AgentDefinition.
 
 LLM drafts: persona paragraph and tool proposals.
+LLM extracts (checked): the weather tool's default location, when weather is granted.
 Deterministic: retrieval params (from the doc profile), tool decision,
 system prompt assembly, output contract and refusal policy.
 """
@@ -14,12 +15,13 @@ import statistics
 from pydantic import BaseModel, Field
 
 from forgeai.llm import LLMClient, LLMError
+from forgeai.generator.location import extract_default_location
 from forgeai.generator.tool_filter import decide_tools
 from forgeai.prompts import load_prompt
 from forgeai.rag.chunker import split_sections
 from forgeai.rag.loaders import LoadedDoc
 from forgeai.schemas import (AgentDefinition, CorpusProfile, HybridWeights, Knowledge, OutputContract, RefusalPolicy,
-                             Requirements, RetrievalConfig, ToolSelection)
+                             Requirements, RetrievalConfig, ToolConfig, ToolSelection, WeatherToolConfig)
 from forgeai.tools.registry import REGISTRY, tool_specs
 
 MAX_PERSONA_WORDS = 160
@@ -152,11 +154,17 @@ def generate_agent(req: Requirements, profile: CorpusProfile, docs: list[LoadedD
         format=fmt, must_cite_sources=True, max_length=150,
         refusal_template="I'm sorry, I can't help with that. It is not covered by the documents I have access to.",
     )
+    tool_config, location_note = ToolConfig(), ""
+    if "weather" in selection.accepted:
+        home, location_note = extract_default_location(brief, req, docs, llm)
+        tool_config = ToolConfig(weather=WeatherToolConfig(default_location=home))
     defn = AgentDefinition(
         id=agent_id, version=1, name=name, description=desc, model=model, system_prompt=system_prompt,
         retrieval=retrieval, tools=selection.accepted, output_contract=contract,
         refusal_policy=RefusalPolicy(refuse_topics=refuse_topics, refuse_when_not_in_documents=True),
-        knowledge=Knowledge(docs_dir="docs", files=[d.file for d in profile.docs]),
+        tool_config=tool_config, knowledge=Knowledge(docs_dir="docs", files=[d.file for d in profile.docs]),
     )
     notes = {"retrieval_rationale": retrieval_why, "persona_notes": persona_notes}
+    if location_note:
+        notes["location_note"] = location_note
     return defn, selection, notes

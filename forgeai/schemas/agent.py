@@ -49,6 +49,26 @@ class ToolPolicy(BaseModel):
                                                               "question names a value from a CSV id column")
 
 
+class Location(BaseModel):
+    """A place the agent serves, e.g. where its site is. ``country_code`` is ISO 3166-1 alpha-2 when known."""
+
+    city: str
+    country: str
+    country_code: str = ""
+
+    def label(self) -> str:
+        return f"{self.city}, {self.country}"
+
+
+class WeatherToolConfig(BaseModel):
+    default_location: Location | None = Field(default=None, description="used when the model passes a vague or "
+                                                                         "site name, and enforced on the result")
+
+
+class ToolConfig(BaseModel):
+    weather: WeatherToolConfig = Field(default_factory=WeatherToolConfig)
+
+
 class FewShotExample(BaseModel):
     question: str
     answer: str
@@ -71,6 +91,7 @@ class AgentDefinition(BaseModel):
     output_contract: OutputContract = Field(default_factory=OutputContract)
     refusal_policy: RefusalPolicy = Field(default_factory=RefusalPolicy)
     tool_policy: ToolPolicy = Field(default_factory=ToolPolicy)
+    tool_config: ToolConfig = Field(default_factory=ToolConfig)
     few_shot: list[FewShotExample] = Field(default_factory=list)
     knowledge: Knowledge = Field(default_factory=Knowledge)
 

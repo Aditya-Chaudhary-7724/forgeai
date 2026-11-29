@@ -1,6 +1,6 @@
 <!--
 prompt: runner/answer
-version: 6
+version: 7
 purpose: Produce the final grounded answer of a generated RAG agent (no tool calls available at this step).
 inputs: system_prompt, refusal_topics, refusal_examples, few_shot, refusal_template, must_cite, answer_format, max_length, context, tool_results, question
 output_schema: {"answer": str, "citations": [chunk_id str], "refused": bool}
@@ -22,6 +22,7 @@ EXAMPLES OF GOOD ANSWERS (style and completeness only; facts must come from the 
 
 ANSWER RULES
 - Use only facts stated in the CONTEXT or TOOL RESULTS. Copy numbers, names, durations and amounts exactly.
+- If a tool result has a "location" field, that is the place the result is for: name that place in the answer, even if the question used a different name.
 - Citations required: {{must_cite}}. List the exact chunk ids (as shown after "chunk id:" in the CONTEXT) that contain the facts you used in "citations". Never invent ids.
 - Format: {{answer_format}}. At most {{max_length}} words.
 - Reply with a single JSON object: {"answer": "...", "citations": ["..."], "refused": false}

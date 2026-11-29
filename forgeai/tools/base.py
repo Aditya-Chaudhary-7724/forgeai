@@ -7,12 +7,14 @@ from pathlib import Path
 from typing import Any, Callable
 
 from forgeai.config import Settings, get_settings
+from forgeai.schemas.agent import ToolConfig
 
 
 @dataclass
 class ToolContext:
     docs_dir: Path
     settings: Settings = field(default_factory=get_settings)
+    tool_config: ToolConfig | None = None  # per-agent tool settings from the definition
 
 
 class ToolError(Exception):
