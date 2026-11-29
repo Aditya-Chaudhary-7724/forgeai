@@ -1,5 +1,7 @@
 # Deploying ForgeAI to Streamlit Community Cloud
 
+**Live app:** https://forgeai-aditya.streamlit.app/
+
 Streamlit Community Cloud is free and deploys straight from your **public GitHub repo**. There is no Docker,
 and each app gets about 1 GB of RAM. Once the repo is pushed, deploying takes about 5 minutes.
 
@@ -63,7 +65,7 @@ So the peak is under half of the ~1 GB limit. Some caveats:
    | **Repository** | `<your-github-user>/forgeai` |
    | **Branch** | `main` |
    | **Main file path** | `deploy/streamlit-cloud/app.py` |
-   | **App URL** (optional) | e.g. `forgeai-demo` → `https://forgeai-demo.streamlit.app` |
+   | **App URL** (optional) | `forgeai-aditya` → `https://forgeai-aditya.streamlit.app/` |
 5. Click **Advanced settings**, then:
    - **Python version:** choose **3.12**, the version the requirements were tested on.
    - **Secrets:** paste the TOML below with your real key:
