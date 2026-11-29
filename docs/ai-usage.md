@@ -453,3 +453,41 @@ replaces it: free, no Docker, about 1 GB of RAM, deployed from the public GitHub
 - **Not verified here:** I still have no Groq key, so I neither reproduced the 400 nor confirmed which request
   field causes it (json_object mode, `reasoning_effort`, or the schema-hint message). Root-causing it needs the
   400's response body from the app logs.
+
+## Phase 13: final README pass
+
+### Verification V7: manual testing session on the hosted app (https://forgeai-aditya.streamlit.app/)
+- **Who and how:** the user tested by hand in the deployed Streamlit Cloud app, which ran the pre-phase-12
+  code (origin/main at `384b667`). The phase-12 fixes below came out of this session.
+- **Model issues found first:**
+  - `openai/gpt-oss-*` returned **HTTP 400** with ForgeAI's request format.
+  - `llama-3.3-70b-versatile` returned **HTTP 404** (no longer served).
+  - Both surfaced as explicit "rejected the request" errors, which is the D12 behaviour, not silent fallbacks.
+  - The app was switched to `FORGEAI_MODEL = qwen/qwen3.8-27b` (O4).
+- **Passed on the hosted app** (with qwen3.8-27b):
+
+  | agent | question | result |
+  |---|---|---|
+  | demo-hr-policy | annual leave | 21 days (25 after 5 years), cites `leave_policy.pdf` |
+  | demo-hr-policy | weather in Mumbai | refused (no weather tool) |
+  | demo-ship-spares | price of BW-13278 | 2012.33 via `csv_lookup`, cites `spares_catalogue.csv` |
+  | demo-ship-spares | cost of 6 × BW-13278 | 12,073.98 via `csv_lookup` + `calculator` |
+  | demo-ship-spares | stock of BW-13278 | refused (flagged gap) |
+  | demo-garden | soil test results | refused (flagged gap) |
+
+- **Failed:** demo-garden's weather question geocoded "Greenfield" to the **United States** instead of
+  Leeds, UK (bug 25).
+  - Fixed in `a42ca56`.
+  - Re-verified with one live call in this phase, locally only (no Groq key here): `forgeai chat` on the
+    patched demo-garden with qwen2.5:7b and live open-meteo. The tool resolved to "Leeds, England, United
+    Kingdom", and the answer names it.
+  - **Still to do:** verify on the hosted app after the next push or redeploy.
+- **README audit:** `scripts/check_readme.py` (new) checks four things:
+  - every quoted score against `runs/*/report.md`, exactly as printed;
+  - that README paths exist;
+  - the quoted test count against `pytest --co`;
+  - basic Mermaid structure (header, balanced brackets, subgraph/end).
+
+  It found that HR's held-out "100%" was printed as "100.0%" in the reports, which is now fixed. The full
+  Mermaid renderer was not run (it would need a download of `@mermaid-js/mermaid-cli`), and the diagram is
+  unchanged in this pass.
