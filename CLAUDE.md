@@ -16,6 +16,7 @@ uvicorn forgeai.api.main:app --reload         # API (needs FORGEAI_API_KEY)
 alembic upgrade head                          # migrations (DATABASE_URL)
 docker compose up                             # api + postgres + ollama
 python scripts/synthesize_demo_docs.py        # regenerate demo corpora
+python scripts/check_readme.py --pytest       # README scores/paths/test count vs the repo
 streamlit run deploy/streamlit-cloud/app.py   # hosted profile: in-process API, fastembed, Groq (DEPLOY.md there)
 deploy/hf-space/prepare_space.sh <dir>        # stage the Docker Space (any container host)
 ```
