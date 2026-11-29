@@ -16,7 +16,8 @@ uvicorn forgeai.api.main:app --reload         # API (needs FORGEAI_API_KEY)
 alembic upgrade head                          # migrations (DATABASE_URL)
 docker compose up                             # api + postgres + ollama
 python scripts/synthesize_demo_docs.py        # regenerate demo corpora
-deploy/hf-space/prepare_space.sh <dir>        # stage the HF Docker Space (see deploy/hf-space/DEPLOY.md)
+streamlit run deploy/streamlit-cloud/app.py   # hosted profile: in-process API, fastembed, Groq (DEPLOY.md there)
+deploy/hf-space/prepare_space.sh <dir>        # stage the Docker Space (any container host)
 ```
 
 ## Architecture (one module per stage)
@@ -36,7 +37,11 @@ deploy/hf-space/prepare_space.sh <dir>        # stage the HF Docker Space (see d
 - `forgeai/pipeline.py`: `run_build`, shared by the CLI and the API.
 - `forgeai/api/` (FastAPI; `seed.py` registers existing runs as builds) and `forgeai/db/` (SQLAlchemy 2.0,
   migrations in `migrations/`).
-- `deploy/hf-space/`: the hosted demo (one container: private API + public Streamlit, Groq backend).
+- `forgeai/webui.py`: the one Streamlit UI. `ui/app.py` (HTTP) and `deploy/streamlit-cloud/app.py` (in-process
+  API via `forgeai/api/inprocess.py`) only differ in the client factory they pass.
+- `deploy/streamlit-cloud/`: the hosted demo (Streamlit Community Cloud). It has its own torch-free
+  requirements.txt; keep it pinned and lightweight (~1 GB RAM limit).
+- `deploy/hf-space/`: the Docker deployment (private API + public Streamlit in one container).
 - Provider-wide LLM failures (`ProviderFatalError`: rate limit, bad key, retired model) are NOT `LLMError`s, so
   they must never be caught by stage fallbacks. Re-raise them anywhere you add a broad `except`.
 

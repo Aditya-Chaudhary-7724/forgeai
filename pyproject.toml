@@ -18,6 +18,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "pytest-asyncio"]
 ui = ["streamlit"]
+# torch-free embeddings (ONNX): FORGEAI_EMBED_BACKEND=fastembed
+lite = ["fastembed"]
 
 [project.scripts]
 forgeai = "forgeai.cli:app"

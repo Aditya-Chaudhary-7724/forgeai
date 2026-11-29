@@ -355,3 +355,57 @@ hit, with how it was fixed, so a human reviewer can verify each one.
 - **Not tested:** a real Groq answer or build (no key), the actual HF build, and the iframe upload path on
   Spaces.
 
+## Phase 11: Streamlit Community Cloud
+
+### Change: HF Spaces dropped (decision D15)
+Docker Spaces now need a paid plan. The phase-10 Space was never deployed, and Streamlit Community Cloud
+replaces it: free, no Docker, about 1 GB of RAM, deployed from the public GitHub repo.
+
+### Verification V6: fastembed vs sentence-transformers retrieval (`scripts/compare_embedders.py`)
+- **Set-up:** same model `BAAI/bge-small-en-v1.5`. fastembed serves it as `Qdrant/bge-small-en-v1.5-onnx-Q`.
+  The test covers all 20 eval questions of each of the three leak-free demos, with each agent's own
+  retrieval config.
+
+| run (chunks) | dense overlap@5 | hybrid overlap@5 | top-1 agreement | evidence recall ST / FE |
+|---|---|---|---|---|
+| HR (18) | 1.00 | 1.00 | 1.00 | 1.00 / 1.00 |
+| garden (7) | 1.00 | 1.00 | 1.00 | 1.00 / 1.00 |
+| spares (42) | 0.99 | 1.00 | 0.95 | 1.00 / 1.00 |
+
+- **Raw vectors:** chunk cosine between backends is 0.99999 (minimum 0.99999), and the max absolute
+  difference is 3.5e-4. Despite the "-Q" name, the export isn't lossy in any way that matters here.
+- **Caveat: the demo corpora are tiny**, so overlap@5 is easy to satisfy. I re-ran with 60-word chunks
+  (29 / 13 / 165 chunks) at k = 5, 3 and 1: dense and hybrid overlap and top-1 agreement were all 1.00.
+  Evidence recall drops there, identically for both backends, because the eval's evidence ids refer to the
+  original chunking.
+- **Conclusion:** the switch doesn't change retrieval on these corpora. I didn't test larger or non-English
+  corpora.
+
+### Bug 24: the Cloud profile spiked to 745 MiB at boot
+- **First measurement:** the run (clean torch-free venv, cold boot, three chats, a full fast build on
+  qwen2.5:3b, `/usr/bin/time -l`) peaked at 745 MiB. That was entirely while the three demo indexes were
+  built. The build itself never went above ~250 MB.
+- **Isolated cause:** ONNX Runtime activation memory scales with batch × 512 tokens. For 64 max-length
+  passages:
+
+  | batch | peak RSS | time |
+  |---|---|---|
+  | 32 (fastembed's default as called) | 944 MB | 3.8 s |
+  | 8 | 404 MB | 3.5 s |
+  | 4 | 307 MB | 3.6 s |
+
+- **Fix:** `FORGEAI_EMBED_BATCH`. fastembed defaults to 4 and sentence-transformers keeps 32. Re-measured
+  end to end: **peak 473 MiB** (max RSS 496 MB), with the build succeeding in 195 s.
+- **Not measured:** Linux RSS on Cloud itself, and Streamlit's web server overhead (AppTest has none). Both
+  should add well under the ~500 MB of headroom.
+
+### Assumptions logged
+- **In-process API (D14):** I chose this over uvicorn in a thread from the Cloud docs (one `streamlit run`
+  process; `runOnSave` forced on, so reloads happen on every push). I didn't try a uvicorn thread on Cloud
+  itself.
+- **Not tested:** a deploy on Community Cloud itself (it needs the public repo pushed, which only you do), a
+  real Groq call (no key), and the Cloud install of `requirements.txt` (uv on Debian 11; tested locally only
+  with pip on macOS).
+- **Secrets:** `st.secrets` is copied into `os.environ` (secrets win over env vars) before forgeai reads its
+  settings. Only top-level scalar keys with known prefixes are copied, and only their names are logged.
+

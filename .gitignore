@@ -33,3 +33,6 @@ models/
 uploads/
 .claude/
 .claude/
+
+# Streamlit secrets (Community Cloud secrets are pasted in the app settings, never committed)
+.streamlit/secrets.toml

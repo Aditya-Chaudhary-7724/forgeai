@@ -1,0 +1,22 @@
+# Streamlit Community Cloud installs THIS file (it sits next to the entrypoint, so the root
+# requirements.txt, which includes torch, is ignored). Lightweight on purpose: no torch or
+# sentence-transformers. Embeddings use fastembed (ONNX). Streamlit itself is preinstalled, but pinned here
+# for reproducibility.
+streamlit==1.67.0
+fastembed==0.9.1
+onnxruntime==1.32.0
+fastapi==0.165.0
+starlette==1.10.0
+python-multipart==0.0.34
+httpx==0.29.0
+pydantic==2.14.4
+PyYAML==6.0.4
+python-dotenv==1.2.4
+numpy==2.5.5
+pandas==3.1.1
+faiss-cpu==1.16.0
+rank-bm25==0.2.2
+pypdf==7.2.0
+SQLAlchemy==2.1.9
+requests==2.34.2
+httpx2==2.16.2
