@@ -111,8 +111,8 @@ Then open `https://huggingface.co/spaces/<hf-user>/forgeai`:
 
 | variable | default | notes |
 |---|---|---|
-| `FORGEAI_MODEL` / `FORGEAI_JUDGE_MODEL` | `openai/gpt-oss-20b` | Any chat model Groq serves; check <https://console.groq.com/docs/models>. |
-| `FORGEAI_OPENAI_EXTRA_BODY` | `{"reasoning_effort":"low"}` | Extra request fields. Set it to `{}` for a model that isn't gpt-oss. |
+| `FORGEAI_MODEL` / `FORGEAI_JUDGE_MODEL` | `qwen/qwen3.8-27b` | Any chat model Groq serves; check <https://console.groq.com/docs/models>. |
+| `FORGEAI_OPENAI_EXTRA_BODY` | unset (`{"reasoning_effort":"low"}` for gpt-oss models) | Extra request fields. |
 | `FORGEAI_OPENAI_JSON_MODE` | `json_object` | `json_schema` = Groq structured outputs (only some models). |
 | `OPENAI_BASE_URL` | `https://api.groq.com/openai/v1` | Any OpenAI-compatible endpoint works. |
 | `FORGEAI_RATE_LIMIT_RETRIES` / `_MAX_WAIT` | `5` / `60` s | 429 retries. A longer requested wait (e.g. the daily quota) fails fast with a clear message. |
@@ -123,7 +123,13 @@ Then open `https://huggingface.co/spaces/<hf-user>/forgeai`:
 
 Changing a variable restarts the Space; no rebuild is needed.
 
-## Why `openai/gpt-oss-20b` and not a Llama/Qwen 8B instant model
+## Model choice
+
+**Update (phase 12): the default is now `qwen/qwen3.8-27b`.** On the deployed Streamlit Cloud app the
+gpt-oss models returned HTTP 400 with ForgeAI's request format, and `llama-3.3-70b-versatile` is no longer
+served. The original phase-10 reasoning follows.
+
+### Phase 10: why `openai/gpt-oss-20b` and not a Llama/Qwen 8B instant model
 
 This was checked against Groq's docs on 2026-11-28:
 

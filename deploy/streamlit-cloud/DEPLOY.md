@@ -8,7 +8,7 @@ and each app gets about 1 GB of RAM. Once the repo is pushed, deploying takes ab
 ```
 streamlit run deploy/streamlit-cloud/app.py        (one process, started from the repo root)
 ├── st.secrets → os.environ   GROQ_API_KEY, FORGEAI_MODEL, … (secrets win; env vars are the fallback)
-├── hosted defaults           Groq + openai/gpt-oss-20b, fastembed (ONNX) embeddings, SQLite in /tmp,
+├── hosted defaults           Groq + qwen/qwen3.8-27b, fastembed (ONNX) embeddings, SQLite in /tmp,
 │                             forced fast profile, 1 build at a time, ≤5 builds/day, 5 files × 5 MB
 ├── FastAPI app, in-process   same endpoints/auth/limits, called through an ASGI client (no port)
 ├── 3 demo agents             runs/fast_profile_7b/* registered + indexes built once per process
@@ -69,9 +69,9 @@ So the peak is under half of the ~1 GB limit. Some caveats:
    - **Secrets:** paste the TOML below with your real key:
      ```toml
      GROQ_API_KEY = "gsk_your_key_here"
+     FORGEAI_MODEL = "qwen/qwen3.8-27b"   # recommended (also the default); see "Which model" below
 
      # optional overrides (defaults shown)
-     # FORGEAI_MODEL = "openai/gpt-oss-20b"
      # FORGEAI_MAX_BUILDS_PER_DAY = "5"
      ```
    - Click **Save**.
@@ -86,13 +86,15 @@ So the peak is under half of the ~1 GB limit. Some caveats:
      the policy document.
    - Pick `demo-ship-spares` and ask about a part number from the catalogue. You should see a
      `csv_lookup` tool call.
+   - Pick `demo-garden` and ask *"What's the weather at the gardens right now?"*. The answer should name
+     **Leeds, England, United Kingdom** (the agent's default location), never a Greenfield elsewhere.
    - Ask any agent something out of scope. It should refuse.
 2. **Build a new agent:** the tab says builds use the fast profile (20 evals, 1 iteration). Upload 1–5
    documents, write a brief, then click **Start build** and follow it in **Builds & report**.
    - It takes 10–20 minutes on Groq's free tier.
    - A second build while one is running returns *"another build is already running"*.
 3. **Logs:** in the app, open **Manage app** (lower-right corner). Look for a line like
-   `forgeai: secrets applied=['GROQ_API_KEY'] model=openai/gpt-oss-20b embed=fastembed agents preloaded=3`.
+   `forgeai: secrets applied=['GROQ_API_KEY'] model=qwen/qwen3.8-27b embed=fastembed agents preloaded=3`.
    It shows secret *names* only, never values.
 
 ## Configuration (all optional, set in the Secrets TOML)
@@ -100,19 +102,27 @@ So the peak is under half of the ~1 GB limit. Some caveats:
 | key | default | notes |
 |---|---|---|
 | `GROQ_API_KEY` | none | Required for chat and builds. |
-| `FORGEAI_MODEL` / `FORGEAI_JUDGE_MODEL` | `openai/gpt-oss-20b` | Any Groq chat model (<https://console.groq.com/docs/models>). |
-| `FORGEAI_OPENAI_EXTRA_BODY` | `{"reasoning_effort": "low"}` for gpt-oss, otherwise unset | Extra request fields. |
+| `FORGEAI_MODEL` / `FORGEAI_JUDGE_MODEL` | `qwen/qwen3.8-27b` | **Recommended.** Any Groq chat model (<https://console.groq.com/docs/models>); see below. |
+| `FORGEAI_OPENAI_EXTRA_BODY` | unset (`{"reasoning_effort": "low"}` only if a gpt-oss model is chosen) | Extra request fields. |
 | `OPENAI_BASE_URL` | `https://api.groq.com/openai/v1` | Any OpenAI-compatible endpoint. |
 | `FORGEAI_MAX_BUILDS_PER_DAY` | `5` | Per rolling 24 h; demo agents don't count. |
 | `FORGEAI_MAX_UPLOAD_FILES` / `FORGEAI_MAX_UPLOAD_MB` | `5` / `5` | Enforced by the API and the UI. |
 | `FORGEAI_RATE_LIMIT_MAX_WAIT` | `60` | Longest Groq-requested wait before a build stops with "rate limit reached". |
+
+### Which model
+
+Use **`FORGEAI_MODEL = "qwen/qwen3.8-27b"`** (the default since phase 12). Found on the deployed app:
+- `openai/gpt-oss-20b` / `openai/gpt-oss-120b` returned **HTTP 400** with ForgeAI's request format, so every
+  chat and build failed. The exact cause wasn't pinned down; see `docs/ai-usage.md` O4.
+- `llama-3.3-70b-versatile` is no longer served on the free tier (HTTP 404).
 
 Write values as TOML strings (`"5"`). To change secrets later: **Manage app** → **⋮** → **Settings** →
 **Secrets**. Saving restarts the app.
 
 ## Free-tier limits (Groq)
 
-Groq's base limits for gpt-oss-20b are about 30 requests/min, 8K tokens/min and 200K tokens/day.
+Groq's free-tier limits are per model and change over time; check yours at
+<https://console.groq.com/settings/limits>. At the ~8K tokens/min and ~200K tokens/day typical of the free tier:
 - **Builds:** a fast build uses 80–160K tokens, so expect **about one build per day per key**.
 - **Chat:** costs about 1–3K tokens per question.
 - **On a 429:** ForgeAI waits as long as Groq's reset headers say, and retries.
@@ -135,6 +145,7 @@ Groq's base limits for gpt-oss-20b are about 30 requests/min, 8K tokens/min and 
 | "No LLM API key is configured" banner | Add `GROQ_API_KEY` to Secrets, then Save; the app restarts. |
 | Chat: "rejected the request (HTTP 401)" | The key is wrong or revoked. Replace it in Secrets. |
 | Chat: "rejected the request (HTTP 404)" | Groq no longer serves the model. Set `FORGEAI_MODEL`. |
+| Chat: "rejected the request (HTTP 400)" on a gpt-oss model | Switch to `FORGEAI_MODEL = "qwen/qwen3.8-27b"`. |
 | "rate limit reached" | The free-tier limit was hit. Wait a minute; the daily quota can take up to 24 h. |
 | `ModuleNotFoundError` during install | Check that **Main file path** is exactly `deploy/streamlit-cloud/app.py`, so Cloud picks up the requirements file next to it. |
 | App killed / "Oh no" after a big upload | Memory limit. Keep the default 5 MB × 5 file caps. |

@@ -255,8 +255,10 @@ The hosted demo runs on **Streamlit Community Cloud** (free, deployed from this 
   both models.
 - **The Build tab is pinned to the fast profile** (20 evals, 1 iteration). One build runs at a time, with at
   most 5 per day, and uploads are limited to 5 files of 5 MB each.
-- **Model:** `openai/gpt-oss-20b` on Groq by default. Groq retired `llama-3.1-8b-instant` for free and developer
-  tiers on 2026-08-16. Change it with `FORGEAI_MODEL` in the app's secrets.
+- **Model:** recommended **`FORGEAI_MODEL = "qwen/qwen3.8-27b"`** (the default). On the hosted app the gpt-oss
+  models returned HTTP 400 with ForgeAI's request format, and `llama-3.3-70b-versatile` is no longer served
+  (`llama-3.1-8b-instant` was retired for free tiers on 2026-08-16). Change it with `FORGEAI_MODEL` in the
+  app's secrets.
 - **Secrets:** `GROQ_API_KEY` and `FORGEAI_MODEL` are read from `st.secrets`, falling back to environment
   variables. Nothing secret is in the repo.
 - **Free tier:** about 30 RPM, 8K TPM and 200K tokens/day, while a fast build uses 80–160K tokens, so expect

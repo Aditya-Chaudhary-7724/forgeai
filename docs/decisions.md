@@ -128,7 +128,7 @@ Each entry lists the options considered, the choice made and the trade-off.
   - bge-small is baked into the image, and `HF_HUB_OFFLINE=1` keeps cold starts at about 3 s locally.
   - The three leak-free demo agents are registered at startup by `forgeai.api.seed`, which re-points their
     definition at the serving model, and their indexes are preloaded.
-- **Model:** `openai/gpt-oss-20b`. Groq retired `llama-3.1-8b-instant` for free and developer tiers on
+- **Model (superseded in phase 12 by `qwen/qwen3.8-27b`, see `docs/ai-usage.md` O4):** `openai/gpt-oss-20b`. Groq retired `llama-3.1-8b-instant` for free and developer tiers on
   2026-08-16, and no Llama or Qwen 8B-class model remains there. gpt-oss-20b is the named replacement and the
   fastest production chat model. It uses `reasoning_effort: low` (`FORGEAI_OPENAI_EXTRA_BODY`).
 - **JSON mode:** `json_object` mode only guarantees *some* JSON, so the schema is stated up front
@@ -181,3 +181,28 @@ Each entry lists the options considered, the choice made and the trade-off.
 - **Replacement:** Streamlit Community Cloud (D14). It is free, deploys from the public GitHub repo and has
   no Docker, so the stack had to fit in one lightweight process. That meant fastembed in place of torch
   (bug 24) and the in-process API.
+
+## D16: The weather tool's location comes from the agent definition, and the tool overrides the model
+- **Context:** demo-garden called `weather("Greenfield")` (the organisation's name) and got Greenfield, USA,
+  although the brief puts the gardens in Leeds. The model picks the argument, and a geocoder resolves any
+  bare name to *some* town.
+- **Decision:**
+  - At generation time, when `weather` is granted, `generator/location` (LLM) extracts the users' city and
+    country into `tool_config.weather.default_location`. A deterministic check keeps it only if the city
+    literally appears in the brief, requirements or docs. The country may be inferred (briefs say "Leeds",
+    not "Leeds, UK").
+  - In the tool:
+    - a vague argument ("here", "the site") uses the default;
+    - geocoding always filters by country (`countryCode`, plus a name/initials/region match on the results);
+    - when the resolved city or country differs from the default, the default is used, a warning is logged,
+      and the result gets a `location_fallback` flag.
+  - The runner shows the model the default location in the tool list. A deterministic answer post-check also
+    makes sure the answer names the resolved `location`: it replaces the echoed requested name, or appends
+    "(Location: …)".
+- **Why override instead of trust:** the deployed agent serves one site. A wrong-country answer is worse than
+  not answering a question about another city. Agents without a default location keep the old behaviour, plus
+  "City, Country" parsing.
+- **Why the rejected place is not in the tool result:** in a live check, qwen2.5:7b echoed "Greenfield, Wales"
+  from a detailed fallback message, so that detail goes to the log only.
+- **Trade-off:** an agent with a default location can't report weather for anywhere else. Asking for
+  "Paris, France" returns Leeds, and the answer names Leeds.
