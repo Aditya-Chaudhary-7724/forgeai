@@ -49,6 +49,12 @@ refusal_policy:
   examples: []
 tool_policy:
   pre_route_lookup: false
+tool_config:
+  weather:
+    default_location:
+      city: Leeds
+      country: United Kingdom
+      country_code: GB
 few_shot: []
 knowledge:
   docs_dir: docs

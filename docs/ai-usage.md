@@ -409,3 +409,47 @@ replaces it: free, no Docker, about 1 GB of RAM, deployed from the public GitHub
 - **Secrets:** `st.secrets` is copied into `os.environ` (secrets win over env vars) before forgeai reads its
   settings. Only top-level scalar keys with known prefixes are copied, and only their names are logged.
 
+
+## Phase 12: weather location and model on the hosted app
+
+### Bug 25: demo-garden reported the weather for Greenfield, USA instead of Leeds, UK
+- **Found by:** manual testing on the hosted Streamlit Cloud app (by the user, not by evals). The question
+  "What's the weather at the gardens right now?" led to `weather({'location': 'Greenfield'})`, which was
+  geocoded to "Greenfield, United States". The brief says the gardens are in Leeds.
+- **Root cause:**
+  - The model passed the organisation's name as the location.
+  - The tool sent the bare name to open-meteo (`count=1`, no country), and the first hit is a US town.
+  - Nothing in the definition said where the agent is: "Leeds" was in the brief but was lost in the
+    requirements summary.
+  - The eval set has no case that checks *which* place the weather is for, so evals could not catch it.
+- **Fix (D16):**
+  - `tool_config.weather.default_location` is extracted at generation time, and the city must appear in the
+    source text.
+  - Geocoding is country-filtered, with a default fallback plus a logged warning when the resolved
+    city/country differs.
+  - The runner post-check makes the answer name the resolved place.
+- **Demo patch:** only the committed demo-garden `agent_definition.yaml` was patched (Leeds, United Kingdom,
+  GB). Nothing was rebuilt, so its eval results and `agent_definition.v1.yaml` are unchanged.
+- **Regression test:** `tests/test_weather_location.py` uses a fake geocoder in which US towns rank first,
+  as they do in the real search.
+- **Live check:** one real chat call, using qwen2.5:7b on Ollama and live open-meteo.
+  - **Before the answer post-check:** the model called `weather("Greenfield, United Kingdom")`. The tool
+    resolved that to Greenfield, Wales, rejected it and reported Leeds (4.9 °C). The answer still said
+    "Greenfield, United Kingdom", and after one more change it quoted "Greenfield, Wales" from the fallback
+    message.
+  - **Final run:** the tool result is for Leeds, England, United Kingdom, and the answer names it, through
+    the appended "(Location: …)". The 7B model still drops the place name on its own, so the post-check does
+    the work; the answer-prompt rule (runner/answer v7) is for stronger models.
+- **Not fixed (separate issue):** in the same answer, the model guessed "possibly overcast or rainy" for
+  `weather_code` 0 (clear sky). The tool returns the raw WMO code without a description.
+
+### Observation O4: gpt-oss models return HTTP 400 on the hosted app; recommended model is now qwen/qwen3.8-27b
+- **Reported by the user from the deployed app:**
+  - `openai/gpt-oss-*` returned HTTP 400 with ForgeAI's request format.
+  - `llama-3.3-70b-versatile` is no longer served.
+- **Change:** the hosted default (`forgeai/api/inprocess.py`, HF Dockerfile) is now `qwen/qwen3.8-27b`.
+  `reasoning_effort: low` is still added only for gpt-oss models, in both the Cloud defaults and `start.sh`.
+  DEPLOY.md and the README recommend `FORGEAI_MODEL = "qwen/qwen3.8-27b"`.
+- **Not verified here:** I still have no Groq key, so I neither reproduced the 400 nor confirmed which request
+  field causes it (json_object mode, `reasoning_effort`, or the schema-hint message). Root-causing it needs the
+  400's response body from the app logs.

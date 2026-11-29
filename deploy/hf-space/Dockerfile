@@ -40,8 +40,8 @@ RUN pip install --user --no-deps -e . && chmod +x start.sh
 ENV HF_HUB_OFFLINE=1 \
     FORGEAI_LLM_BACKEND=openai \
     OPENAI_BASE_URL=https://api.groq.com/openai/v1 \
-    FORGEAI_MODEL=openai/gpt-oss-20b \
-    FORGEAI_JUDGE_MODEL=openai/gpt-oss-20b \
+    FORGEAI_MODEL=qwen/qwen3.8-27b \
+    FORGEAI_JUDGE_MODEL=qwen/qwen3.8-27b \
     FORGEAI_LLM_TIMEOUT=90 \
     FORGEAI_RATE_LIMIT_RETRIES=5 \
     FORGEAI_RATE_LIMIT_MAX_WAIT=60 \

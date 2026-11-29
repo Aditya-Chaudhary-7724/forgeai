@@ -10,8 +10,10 @@ mkdir -p "$DATA"
 export DATABASE_URL="${DATABASE_URL:-sqlite:///$DATA/forgeai.db}"
 export FORGEAI_RUNS_DIR="${FORGEAI_RUNS_DIR:-$DATA/runs}"
 export FORGEAI_CACHE_DIR="${FORGEAI_CACHE_DIR:-$DATA/cache}"
-# gpt-oss models: low reasoning effort keeps latency and token spend down. Set the variable to {} for other models.
-if [ -z "${FORGEAI_OPENAI_EXTRA_BODY+x}" ]; then export FORGEAI_OPENAI_EXTRA_BODY='{"reasoning_effort":"low"}'; fi
+# gpt-oss models only: low reasoning effort keeps latency and token spend down (other models reject the field).
+case "${FORGEAI_MODEL:-}" in
+  openai/gpt-oss*) if [ -z "${FORGEAI_OPENAI_EXTRA_BODY+x}" ]; then export FORGEAI_OPENAI_EXTRA_BODY='{"reasoning_effort":"low"}'; fi ;;
+esac
 
 if [ -z "${GROQ_API_KEY:-}${OPENAI_API_KEY:-}" ]; then
   echo "WARNING: GROQ_API_KEY is not set (add it as a Space secret). The UI will start, but chat and builds will fail."
