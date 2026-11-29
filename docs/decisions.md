@@ -204,5 +204,15 @@ Each entry lists the options considered, the choice made and the trade-off.
   "City, Country" parsing.
 - **Why the rejected place is not in the tool result:** in a live check, qwen2.5:7b echoed "Greenfield, Wales"
   from a detailed fallback message, so that detail goes to the log only.
-- **Trade-off:** an agent with a default location can't report weather for anywhere else. Asking for
-  "Paris, France" returns Leeds, and the answer names Leeds.
+- **Trade-off:** an agent with a default location can't report weather for anywhere else.
+  - **Phase 12:** "Paris, France" silently returned Leeds.
+  - **Phase 14:** a request that geocodes to a *different real place* returns `out_of_area` with a message
+    worded from `default_location` (`site` + city + country, e.g. "I can only report weather for the gardens
+    in Leeds, United Kingdom.").
+  - The runner uses that message as the answer, so the model can neither refuse with the generic template
+    nor invent the weather.
+  - Vague phrases ("here", "the gardens") and words from the agent's own name ("Greenfield") still mean the
+    default location.
+  - Names the geocoder cannot find still fall back to the default, with a logged warning.
+- **Weather codes (phase 14):** `weather_code` is mapped to its WMO description (`conditions`). Unknown codes
+  become "unknown conditions", so the model never has to interpret the number.

@@ -491,3 +491,44 @@ replaces it: free, no Docker, about 1 GB of RAM, deployed from the public GitHub
   It found that HR's held-out "100%" was printed as "100.0%" in the reports, which is now fixed. The full
   Mermaid renderer was not run (it would need a download of `@mermaid-js/mermaid-cli`), and the diagram is
   unchanged in this pass.
+
+## Phase 14: weather polish
+
+Both issues were found during the live check of the Leeds fix (bug 25), which used qwen2.5:7b and live
+open-meteo.
+
+### Bug 26: the model guessed the weather conditions from the raw WMO code
+- **Symptom:** the tool returned `weather_code: 0` (clear sky). The answer said conditions were "possibly
+  overcast or rainy".
+- **Cause:** the tool passed only the number, and a 7B model doesn't know the WMO table.
+- **Fix:** `WMO_CODES` in `forgeai/tools/weather.py` maps all 28 codes open-meteo documents to text and adds
+  `conditions` to the result. Unknown codes give "unknown conditions".
+- **Test:** `test_weather_codes_are_described`.
+- **Live re-check:** the answer now says "clear sky" for code 0.
+
+### Bug 27: requests for another place silently returned the default location's weather
+- **Symptom:** after the phase-12 fix, "Paris, France" on the Leeds garden agent returned Leeds's weather.
+  Only the location name in the answer showed what had happened.
+- **Fix:**
+  - A request that geocodes to a different real place now returns `out_of_area` with a message built from
+    `default_location`, using the new `site` field (optional, extracted as "the <noun>", 2nd version of the
+    `generator/location` prompt).
+  - The runner uses that message as the answer, and no weather is reported.
+  - Vague phrases ("here", "the gardens") and the agent's own name ("Greenfield") still use the default.
+- **Ambiguity resolved:** I treat words from the agent's name as a site reference, because the original bug
+  was the model passing the organisation's name.
+- **Demo patch:** only the committed demo-garden definition was patched, with `site: the gardens`. Nothing was
+  rebuilt.
+- **Tests:**
+  - `test_explicit_other_place_returns_out_of_area_message`;
+  - `test_site_name_uses_default_location`;
+  - `test_demo_garden_chat_end_to_end` (fake LLM plus fake geocoder through the real runner).
+- **Live re-check** (qwen2.5:7b):
+  - "What's the weather in Paris?" → `weather("Paris, France")` → out_of_area → "I can only report weather
+    for the gardens in Leeds, United Kingdom."
+  - "What's the weather at the gardens right now?" → `weather("Greenfield, United Kingdom")` → Leeds, clear
+    sky, 5.3 °C.
+- **Not verified on the hosted app** (not deployed yet).
+- **Known limit:** the geocoder doesn't know the site name. The site question's answer still opened with "at
+  Greenfield Community Gardens", the organisation's name, before the appended "(Location: Leeds, England,
+  United Kingdom.)". That is accurate, but it reads awkwardly.
