@@ -55,6 +55,11 @@ class Settings:
         default_factory=lambda: _env("FORGEAI_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
     )
 
+    # passages per embedding batch; empty = backend default (32 torch, 4 fastembed). On ONNX, activation memory
+    # grows with batch x 512 tokens: 32 peaked at 944 MB vs 307 MB for 4, at the same speed (docs/ai-usage.md bug 24)
+    embed_batch_size: int | None = field(
+        default_factory=lambda: int(v) if (v := _env("FORGEAI_EMBED_BATCH", "")) else None)
+
     runs_dir: Path = field(default_factory=lambda: Path(_env("FORGEAI_RUNS_DIR", "runs")))
     cache_dir: Path = field(default_factory=lambda: Path(_env("FORGEAI_CACHE_DIR", ".cache")))
     prompts_dir: Path = field(

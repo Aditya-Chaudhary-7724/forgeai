@@ -1,0 +1,9 @@
+# Read by `streamlit run` from the repo root: locally (ui/app.py) and on Streamlit Community Cloud
+# (deploy/streamlit-cloud/app.py; Cloud only reads the config at the repo root).
+[server]
+# Per-file upload cap in MB. It bounds memory on the 1 GB Cloud box. The API enforces its own, stricter
+# FORGEAI_MAX_UPLOAD_MB (5 on Cloud, 10 locally).
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

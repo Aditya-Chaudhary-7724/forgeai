@@ -14,6 +14,7 @@ def test_backend_switch(monkeypatch) -> None:
     e = emb.get_embedder(get_settings())
     assert isinstance(e, emb.FastEmbedEmbedder) and e.name == "BAAI/bge-small-en-v1.5"
     assert "fastembed__" in e.cache_path.name  # separate from sentence-transformers' cache
+    assert e.batch_size == 4  # memory-safe ONNX default
     monkeypatch.setenv("FORGEAI_EMBED_BACKEND", "nope")
     with pytest.raises(ValueError, match="nope"):
         emb.get_embedder(get_settings())

@@ -52,9 +52,11 @@ class _CachedEmbedder:
     """Shared logic: BGE query prefix, L2 normalisation and a per-backend on-disk passage cache."""
 
     _lock = threading.Lock()
+    default_batch_size = 32
 
-    def __init__(self, model_name: str, cache_path: Path) -> None:
+    def __init__(self, model_name: str, cache_path: Path, batch_size: int | None = None) -> None:
         self.name = model_name
+        self.batch_size = batch_size or self.default_batch_size
         self.cache_path = cache_path
         self._cache: dict[str, np.ndarray] | None = None
         self.dim = 0
@@ -107,10 +109,10 @@ class SentenceTransformerEmbedder(_CachedEmbedder):
 
     _models: dict[str, object] = {}
 
-    def __init__(self, model_name: str, cache_dir: Path) -> None:
+    def __init__(self, model_name: str, cache_dir: Path, batch_size: int | None = None) -> None:
         import torch  # noqa: F401  - must be loaded before faiss (docs/ai-usage.md, bug #1)
 
-        super().__init__(model_name, cache_dir / "emb" / (model_name.replace("/", "__") + ".npz"))
+        super().__init__(model_name, cache_dir / "emb" / (model_name.replace("/", "__") + ".npz"), batch_size)
 
     def _model(self):  # type: ignore[no-untyped-def]
         with self._lock:
@@ -121,7 +123,7 @@ class SentenceTransformerEmbedder(_CachedEmbedder):
             return self._models[self.name]
 
     def _encode(self, texts: list[str]) -> np.ndarray:
-        return self._model().encode(texts, normalize_embeddings=True, batch_size=32,  # type: ignore[attr-defined]
+        return self._model().encode(texts, normalize_embeddings=True, batch_size=self.batch_size,  # type: ignore[attr-defined]
                                     show_progress_bar=False)
 
 
@@ -134,9 +136,11 @@ class FastEmbedEmbedder(_CachedEmbedder):
     """
 
     _models: dict[str, object] = {}
+    default_batch_size = 4  # ONNX activation memory scales with batch x seq len; 4 is as fast as 32 on CPU
 
-    def __init__(self, model_name: str, cache_dir: Path) -> None:
-        super().__init__(model_name, cache_dir / "emb" / ("fastembed__" + model_name.replace("/", "__") + ".npz"))
+    def __init__(self, model_name: str, cache_dir: Path, batch_size: int | None = None) -> None:
+        super().__init__(model_name, cache_dir / "emb" / ("fastembed__" + model_name.replace("/", "__") + ".npz"),
+                         batch_size)
         self.model_dir = cache_dir / "fastembed"
 
     def _model(self):  # type: ignore[no-untyped-def]
@@ -148,7 +152,7 @@ class FastEmbedEmbedder(_CachedEmbedder):
             return self._models[self.name]
 
     def _encode(self, texts: list[str]) -> np.ndarray:
-        return np.stack(list(self._model().embed(texts, batch_size=32)))  # type: ignore[attr-defined]
+        return np.stack(list(self._model().embed(texts, batch_size=self.batch_size)))  # type: ignore[attr-defined]
 
 
 EMBED_BACKENDS = ("sentence-transformers", "fastembed", "hash")
@@ -164,9 +168,10 @@ def get_embedder(settings: Settings | None = None) -> Embedder:
         if settings.embed_backend == "hash":
             _EMBEDDERS[key] = HashEmbedder()
         elif settings.embed_backend == "fastembed":
-            _EMBEDDERS[key] = FastEmbedEmbedder(settings.embed_model, settings.cache_dir)
+            _EMBEDDERS[key] = FastEmbedEmbedder(settings.embed_model, settings.cache_dir, settings.embed_batch_size)
         elif settings.embed_backend == "sentence-transformers":
-            _EMBEDDERS[key] = SentenceTransformerEmbedder(settings.embed_model, settings.cache_dir)
+            _EMBEDDERS[key] = SentenceTransformerEmbedder(settings.embed_model, settings.cache_dir,
+                                                          settings.embed_batch_size)
         else:
             raise ValueError(f"unknown FORGEAI_EMBED_BACKEND={settings.embed_backend!r} (choose from {EMBED_BACKENDS})")
     return _EMBEDDERS[key]
