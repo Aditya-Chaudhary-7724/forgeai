@@ -7,7 +7,7 @@ pass or the budget runs out. Everything runs locally on a 7B model (Ollama, `qwe
 are used: the agent loop, tool calling, RAG and judge are hand-rolled so every step can be explained.
 
 - Demo video: <link>
-- Hosted app: <link> (Hugging Face Space; see [Hosted app](#hosted-app-hugging-face-space))
+- Hosted app: <link> (Streamlit Community Cloud; see [Hosted app](#hosted-app-streamlit-community-cloud))
 
 ```text
 brief.txt + docs/ ──► forgeai build ──► runs/<run_id>/
@@ -231,40 +231,44 @@ Further reading: [docs/decisions.md](docs/decisions.md) (design choices),
 [docs/ai-usage.md](docs/ai-usage.md) (every assumption and bug hit while building),
 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md), [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md).
 
-## Hosted app (Hugging Face Space)
+## Hosted app (Streamlit Community Cloud)
 
-A Docker Space under [`deploy/hf-space/`](deploy/hf-space/) runs the full factory with Groq as the LLM. Exact
-deployment steps are in [`deploy/hf-space/DEPLOY.md`](deploy/hf-space/DEPLOY.md).
+The hosted demo runs on **Streamlit Community Cloud** (free, deployed from this public repo). The entrypoint is
+[`deploy/streamlit-cloud/app.py`](deploy/streamlit-cloud/app.py). Click-by-click steps are in
+[`deploy/streamlit-cloud/DEPLOY.md`](deploy/streamlit-cloud/DEPLOY.md).
 
-- **One container:**
-  - FastAPI on `127.0.0.1:8000`: private and bearer-protected;
-  - Streamlit on `0.0.0.0:7860`: public, and talks to the API internally.
-  - SQLite for state; `bge-small` on CPU, baked into the image at build time.
-- **Chat works immediately.** The three leak-free demo agents (`runs/fast_profile_7b/`) are bundled, registered
-  as finished builds at startup (`python -m forgeai.api.seed`), and their indexes are built before the first
-  question. They were *built* on `qwen2.5:7b` and are *served* on Groq, so live answers can differ from the
-  committed scores. The UI shows both models.
-- **The Build tab is pinned to the fast profile** (`FORGEAI_FORCE_FAST=1`: 20 evals, 1 iteration).
-  - One build runs at a time, with at most 5 per day.
-  - Uploads are limited to 5 files of 5 MB each, enforced by both the API and the UI.
-- **Model: `openai/gpt-oss-20b`** by default, configurable with `FORGEAI_MODEL`. Groq retired
-  `llama-3.1-8b-instant` for free and developer tiers on 2026-08-16, and no Llama or Qwen 8B-class model is
-  still served there. gpt-oss-20b is Groq's named replacement and its fastest production chat model.
-- **The free tier is tight:** about 30 RPM, 8K TPM and 200K tokens/day, while a fast build uses 80–160K
-  tokens. Expect about one hosted build per day, taking 10–20 minutes.
-  - **On a 429:** the backend honours Groq's reset headers with backoff. A wait that is too long (an
-    exhausted daily quota) fails fast as `RateLimitError`, and the UI says the free-tier limit was hit.
-  - **Bad key or retired model:** fails as `ProviderConfigError` (HTTP 502), instead of being
-    silently "handled" by the per-stage fallbacks (decision D12).
-- **Secrets:** `GROQ_API_KEY` (required) and `FORGEAI_API_KEY` (optional) come only from Space secrets.
-  Nothing secret is in the image or the code.
+- **One process, no Docker.**
+  - The FastAPI app runs **in-process** and the UI calls it through an ASGI client, so auth, validation,
+    caps and error mapping are the same as locally. There is no port or server thread (decision D14).
+  - The UI is the same module as the local one (`forgeai/webui.py`).
+  - SQLite in `/tmp`.
+- **Lightweight dependencies.** `deploy/streamlit-cloud/requirements.txt` has no torch or
+  sentence-transformers. Embeddings use **fastembed** (ONNX Runtime) with the same `BAAI/bge-small-en-v1.5`,
+  selected by `FORGEAI_EMBED_BACKEND=fastembed`. Local runs keep sentence-transformers by default.
+  - **Retrieval agreement** (`scripts/compare_embedders.py`, all three demos): overlap@5 is 1.00 on hybrid
+    retrieval and 0.99–1.00 on dense, top-1 agrees 95–100%, and chunk cosine between the two backends is
+    0.99999. It stays at 1.00 when re-chunked into 60-word chunks (up to 165 chunks).
+  - **Memory:** peak RSS is **473 MiB** for a cold boot, three demo chats and a full fast build in one process (clean venv, `/usr/bin/time -l`), against the ~1 GB limit. The first attempt peaked at 745 MiB; capping ONNX's embedding batch at 4 fixed it (`docs/ai-usage.md` bug 24).
+- **Chat works immediately.** The three leak-free demo agents (`runs/fast_profile_7b/`) are registered and
+  their indexes built once per process. The first visit after a cold start waits about 30 s. They were *built*
+  on `qwen2.5:7b` and are *served* on Groq, so live answers can differ from the committed scores; the UI shows
+  both models.
+- **The Build tab is pinned to the fast profile** (20 evals, 1 iteration). One build runs at a time, with at
+  most 5 per day, and uploads are limited to 5 files of 5 MB each.
+- **Model:** `openai/gpt-oss-20b` on Groq by default. Groq retired `llama-3.1-8b-instant` for free and developer
+  tiers on 2026-08-16. Change it with `FORGEAI_MODEL` in the app's secrets.
+- **Secrets:** `GROQ_API_KEY` and `FORGEAI_MODEL` are read from `st.secrets`, falling back to environment
+  variables. Nothing secret is in the repo.
+- **Free tier:** about 30 RPM, 8K TPM and 200K tokens/day, while a fast build uses 80–160K tokens, so expect
+  about one build per day.
+  - **On a 429:** Groq's reset headers are honoured with backoff. An exhausted quota stops the build with a
+    clear message, and it is never scored on fallback output (D12).
+  - **Bad key or retired model:** a clear 502 instead of a silent fallback.
 
-To run the same image locally:
+To run the Cloud profile locally: `pip install -r deploy/streamlit-cloud/requirements.txt`, then
+`GROQ_API_KEY=... streamlit run deploy/streamlit-cloud/app.py`.
 
-```bash
-deploy/hf-space/prepare_space.sh /tmp/forgeai-space && cd /tmp/forgeai-space
-docker build -t forgeai-space . && docker run --rm -p 7860:7860 -e GROQ_API_KEY="$GROQ_API_KEY" forgeai-space
-```
-
-The same OpenAI-compatible settings also work without the Space: set `FORGEAI_LLM_BACKEND=openai` and
-`GROQ_API_KEY` for the CLI or the root `Dockerfile` (on Render, for example).
+**Earlier attempt: Hugging Face Spaces.** Phase 10 built a Docker Space (`deploy/hf-space/`: one container
+running a private uvicorn API and the public Streamlit UI). It was tested with a local `docker build` and
+`docker run`, but it was dropped before deployment because HF Docker Spaces now need a paid plan (D15). The
+folder still works on any container host.

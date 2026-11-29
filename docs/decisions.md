@@ -140,3 +140,44 @@ Each entry lists the options considered, the choice made and the trade-off.
     fast profile, one active build, a cap of 5 per day, and explicit rate-limit messages.
   - XSRF is disabled in Streamlit because Spaces embed the app cross-origin. The API it fronts is private.
 
+
+## D14: Streamlit Community Cloud: the API runs in-process through an ASGI client, not uvicorn in a thread
+- **Context:** Community Cloud runs exactly one `streamlit run` process from the repo root, with about 1 GB of
+  RAM, no Docker and no second service. The UI must still reach the API.
+- **Options considered:**
+  1. **uvicorn in a background thread on 127.0.0.1.** This needs a free port. Signal handlers only install
+     from the main thread, so it needs workarounds. Streamlit re-executes the script on every interaction
+     and hot-reloads on every git push (`server.runOnSave` is forced on). The server therefore has to be
+     guarded with `st.cache_resource`, a reload can leave an orphaned server still holding the port, and a
+     server that dies leaves a UI pointing at nothing. Nothing in the Cloud docs promises loopback ports.
+  2. **Call the core functions directly.** This is robust, but the UI would need a second code path that
+     bypasses auth, validation, upload limits, the 429/502 mapping and the build queue. Those are exactly the
+     behaviours the hosted demo depends on.
+  3. **Chosen: the same FastAPI app, driven in-process** (`forgeai/api/inprocess.py`, Starlette's
+     `TestClient`).
+- **What the chosen option gives:**
+  - Every UI request goes through the real ASGI stack: bearer auth, form and size validation, the forced
+    fast profile, the one-build-at-a-time and daily caps, and the exception handlers.
+  - There is no socket, port or server lifecycle to manage.
+  - The app and its single build-worker thread are created once per process in `st.cache_resource`, so a
+    background build keeps running across reruns and across visitors.
+  - The UI code is shared (`forgeai/webui.py`): the local `ui/app.py` passes an httpx client factory and the
+    Cloud entrypoint passes the in-process one.
+- **Trade-off:**
+  - `TestClient` is named for tests. It is used here only as a thin, public ASGI-to-httpx bridge (with
+    `httpx2` installed, as Starlette now recommends), and it starts a short-lived event-loop portal per
+    request. That costs about a millisecond, which is negligible next to an LLM call.
+  - The API isn't reachable from outside the process, which is a feature on a public demo.
+  - Builds share the process with the UI. That is why the build caps and the embedding memory fix
+    (bug 24) matter.
+
+## D15: The Hugging Face Space attempt was dropped (Docker Spaces now need a paid plan)
+- **Phase 10** built a working Docker Space (`deploy/hf-space/`). It was tested locally with
+  `docker build` and `docker run`.
+- **Why it was dropped:** before deploying, the user found that HF Spaces with the Docker SDK are now behind
+  a paid plan, so the Space was never deployed.
+- **What stays:** the folder is kept as a ready Docker deployment for any host that runs containers (a paid
+  Space, Render, Fly). The provider-error handling it led to (D12, bug 23) applies everywhere.
+- **Replacement:** Streamlit Community Cloud (D14). It is free, deploys from the public GitHub repo and has
+  no Docker, so the stack had to fit in one lightweight process. That meant fastembed in place of torch
+  (bug 24) and the in-process API.
