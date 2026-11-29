@@ -92,6 +92,10 @@ def _step(v: dict[str, Any]) -> dict[str, Any]:
             return {"action": "call_tool", "tool": "calculator",
                     "args": {"expression": expr.group(1).replace("x", "*").replace("×", "*")},
                     "answer": "", "citations": [], "refused": False}
+        if "- weather" in tools and re.search(r"\bweather\b", q, re.I):
+            place = re.search(r"\bin ([A-Z][a-z]+)", q)
+            return {"action": "call_tool", "tool": "weather", "args": {"location": place.group(1) if place else "here"},
+                    "answer": "", "citations": [], "refused": False}
         if "- current_date" in tools and re.search(r"\btoday\b|\bdate\b", q, re.I):
             return {"action": "call_tool", "tool": "current_date", "args": {},
                     "answer": "", "citations": [], "refused": False}
@@ -176,8 +180,10 @@ def _location(v: dict[str, Any]) -> dict[str, Any]:
     # only finds an explicit "in <City>, <Country>" phrase; cannot infer countries like a real model
     m = re.search(r"\b(?:in|at) ([A-Z][a-z]+), ([A-Z][A-Za-z ]+?)\b(?:[.,;]|$)", str(v["brief"]))
     if not m:
-        return {"city": "", "country": "", "country_code": "", "evidence": ""}
-    return {"city": m.group(1), "country": m.group(2), "country_code": "", "evidence": m.group(0)}
+        return {"city": "", "country": "", "country_code": "", "site": "", "evidence": ""}
+    site = re.search(r"\b(?:our|the) ([a-z]+) in " + m.group(1), str(v["brief"]))
+    return {"city": m.group(1), "country": m.group(2), "country_code": "",
+            "site": f"the {site.group(1)}" if site else "", "evidence": m.group(0)}
 
 
 @handler("generator/persona_variant")

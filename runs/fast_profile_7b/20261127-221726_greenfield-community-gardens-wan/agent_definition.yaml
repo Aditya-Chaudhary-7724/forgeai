@@ -55,6 +55,7 @@ tool_config:
       city: Leeds
       country: United Kingdom
       country_code: GB
+      site: the gardens
 few_shot: []
 knowledge:
   docs_dir: docs

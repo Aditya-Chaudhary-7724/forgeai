@@ -55,9 +55,13 @@ class Location(BaseModel):
     city: str
     country: str
     country_code: str = ""
+    site: str = Field(default="", description="how users refer to the place, e.g. 'the depot'; used in messages")
 
     def label(self) -> str:
         return f"{self.city}, {self.country}"
+
+    def described(self) -> str:
+        return f"{self.site} in {self.label()}" if self.site else self.label()
 
 
 class WeatherToolConfig(BaseModel):

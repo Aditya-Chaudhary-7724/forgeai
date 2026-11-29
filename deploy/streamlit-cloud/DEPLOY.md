@@ -89,7 +89,9 @@ So the peak is under half of the ~1 GB limit. Some caveats:
    - Pick `demo-ship-spares` and ask about a part number from the catalogue. You should see a
      `csv_lookup` tool call.
    - Pick `demo-garden` and ask *"What's the weather at the gardens right now?"*. The answer should name
-     **Leeds, England, United Kingdom** (the agent's default location), never a Greenfield elsewhere.
+     **Leeds, England, United Kingdom** (the agent's default location), never a Greenfield elsewhere. Then ask
+     *"What's the weather in Paris?"*. It should answer *"I can only report weather for the gardens in Leeds,
+     United Kingdom."*
    - Ask any agent something out of scope. It should refuse.
 2. **Build a new agent:** the tab says builds use the fast profile (20 evals, 1 iteration). Upload 1–5
    documents, write a brief, then click **Start build** and follow it in **Builds & report**.

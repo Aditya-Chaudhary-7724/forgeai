@@ -58,7 +58,7 @@ ollama pull qwen2.5:7b            # optional: qwen2.5:3b for quick dev runs
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e ".[dev,ui]"
 cp .env.example .env              # set FORGEAI_API_KEY for the API
-pytest -q                         # 169 offline tests, a few seconds (fake LLM + hash embedder)
+pytest -q                         # 172 offline tests, a few seconds (fake LLM + hash embedder)
 
 forgeai build --brief demos/hr_policy/brief.txt --docs demos/hr_policy/docs --unattended
 forgeai chat  --agent runs/<run_id>
@@ -152,8 +152,11 @@ UI: `FORGEAI_API_KEY=... streamlit run ui/app.py`. It calls the API only, never 
   1.00. Peak memory is 473 MiB against the ~1 GB limit.
 - **Weather default location** (phase 12, bug 25): the generator stores the agent's city and country in
   `tool_config.weather.default_location`. The tool then geocodes with a country filter and falls back to
-  that location when a request resolves elsewhere. The regression test is `tests/test_weather_location.py`
-  (D16).
+  that location for site names. The regression test is `tests/test_weather_location.py` (D16).
+  - Phase 14 adds two things:
+    - a request for another place (e.g. Paris) gets a message worded from the default location, never
+      another city's weather;
+    - WMO weather codes come back as text ("clear sky", "light rain").
 - **Hosted model** (phase 12): the default is now `qwen/qwen3.8-27b`. The gpt-oss models returned HTTP 400
   with ForgeAI's request format, and `llama-3.3-70b-versatile` is no longer served.
 
@@ -247,7 +250,7 @@ number of kept patches: each kept patch adds an iteration with two candidate eva
   the only patch with a leak-free gain so far, and every measured gain is within the confidence intervals.
 - Runs are not bit-for-bit reproducible across machines, even with Ollama at temperature 0 and a seed.
 - The weather tool needs internet access, and the containerised Ollama on macOS is CPU-only. An agent with a
-  default location only reports weather for that location (D16).
+  default location only reports weather for that location. It says so when asked about another place (D16).
 - Hosted builds are limited by Groq's free tier (about one per day). Run full builds locally.
 
 Further reading: [docs/decisions.md](docs/decisions.md) (design choices),
@@ -312,6 +315,7 @@ Verified manually on the hosted app, except the garden weather line (see the not
 | `demo-ship-spares` | "How much would 6 of BW-13278 cost?" | 12,073.98 via `csv_lookup` + `calculator` |
 | `demo-ship-spares` | "How many BW-13278 are in stock?" | refused (flagged gap: stock level) |
 | `demo-garden` | "What's the weather at the gardens right now?" | `weather` tool, resolved to **Leeds, UK**. Fixed in `a42ca56`, verified locally with one live call (open-meteo + qwen2.5:7b); verify on the hosted app after redeploy |
+| `demo-garden` | "What's the weather in Paris?" | explains it only covers Leeds, UK: "I can only report weather for the gardens in Leeds, United Kingdom." Added in phase 14, verified locally with one live call; verify on the hosted app after redeploy |
 | `demo-garden` | "What are the soil test results for my plot?" | refused (flagged gap) |
 
 To run the hosted profile locally: `pip install -r deploy/streamlit-cloud/requirements.txt`, then

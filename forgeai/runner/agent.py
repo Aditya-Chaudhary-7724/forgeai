@@ -105,7 +105,8 @@ class AgentRuntime:
         self.docs = _docs if _docs is not None else load_corpus(docs_dir)[0]
         self._index_cache: dict[tuple[int, int, int], HybridIndex] = _index_cache if _index_cache is not None else {}
         self.index = self._get_index(definition.retrieval)
-        self.tool_ctx = ToolContext(docs_dir=docs_dir, settings=self.settings, tool_config=definition.tool_config)
+        self.tool_ctx = ToolContext(docs_dir=docs_dir, settings=self.settings, tool_config=definition.tool_config,
+                                    agent_name=definition.name)
         self._id_values = self._csv_id_values()
 
     # ------------------------------------------------------------------ setup
@@ -354,6 +355,12 @@ class AgentRuntime:
                     notes.append("nothing grounded remained: refusal")
                 else:
                     answer = kept + ("." if not kept.endswith((".", "!", "?")) else "")
+        area = [c.result["message"] for c in calls if isinstance(c.result, dict) and c.result.get("out_of_area")]
+        got_weather = any(isinstance(c.result, dict) and c.result.get("location") for c in calls)
+        if area and not got_weather and area[0].casefold() not in answer.casefold():
+            # explicit request for another place: say what the agent covers instead of a refusal or a guess
+            answer, refused, cites = area[0], True, []
+            notes.append("tool reported an out-of-area request; answer replaced by its message")
         if not refused:
             answer = self._state_tool_locations(answer, calls, notes)
         words = answer.split()
