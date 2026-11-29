@@ -21,6 +21,7 @@ class LocationOut(BaseModel):  # LLM-facing: no defaults
     city: str
     country: str
     country_code: str
+    site: str
     evidence: str
 
 
@@ -49,8 +50,11 @@ def check_location(out: LocationOut, source_text: str) -> tuple[Location | None,
     code = out.country_code.strip().upper()
     if not re.fullmatch(r"[A-Z]{2}", code):
         code = ""
-    return Location(city=city, country=country, country_code=code), f"default location {city}, {country} " \
-                                                                    f"({code or 'no code'}); evidence {out.evidence!r}"
+    site = out.site.strip()
+    if len(site.split()) > 5 or not re.match(r"^(the|our|my) ", site, re.I):
+        site = ""  # only a short "the <noun>" phrase is safe to put in user-facing messages
+    loc = Location(city=city, country=country, country_code=code, site=site.lower())
+    return loc, f"default location {loc.described()} ({code or 'no code'}); evidence {out.evidence!r}"
 
 
 def extract_default_location(brief: str, req: Requirements, docs: list[LoadedDoc],

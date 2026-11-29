@@ -15,6 +15,7 @@ class ToolContext:
     docs_dir: Path
     settings: Settings = field(default_factory=get_settings)
     tool_config: ToolConfig | None = None  # per-agent tool settings from the definition
+    agent_name: str = ""  # lets tools recognise the organisation/site name in arguments
 
 
 class ToolError(Exception):
