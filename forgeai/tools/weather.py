@@ -6,8 +6,11 @@ Location handling (the model is not trusted to name the right place):
 - a vague request ("here", "on site", empty) uses the default location directly;
 - geocoding always filters by country (from the default location, or from a "City, Country" argument), so a
   bare name never silently resolves to a same-named town on another continent;
-- deterministic check: if the place a request resolves to is not the default location's city/country, the
-  default location is used instead, a warning is logged and ``location_fallback`` is set in the result;
+- a request that names the organisation/site (words of the agent name, e.g. 'Greenfield') uses the default;
+- deterministic check: a request that resolves to a *different* real place returns an ``out_of_area`` result
+  with a message worded from the default location (never another city's weather, never silently the default);
+  a name the geocoder cannot find uses the default, with a logged warning and ``location_fallback``;
+- ``weather_code`` is mapped to a WMO description (``conditions``) so the model never has to guess;
 - the result's ``location`` is the place actually used, so the answer can state it.
 """
 
@@ -28,9 +31,30 @@ GEOCODE_CANDIDATES = 10
 
 log = logging.getLogger(__name__)
 
+# WMO weather interpretation codes, as returned by open-meteo's `weather_code`.
+WMO_CODES: dict[int, str] = {
+    0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "depositing rime fog",
+    51: "light drizzle", 53: "moderate drizzle", 55: "dense drizzle", 56: "light freezing drizzle",
+    57: "dense freezing drizzle", 61: "light rain", 63: "moderate rain", 65: "heavy rain",
+    66: "light freezing rain", 67: "heavy freezing rain", 71: "light snow", 73: "moderate snow", 75: "heavy snow",
+    77: "snow grains", 80: "light rain showers", 81: "moderate rain showers", 82: "violent rain showers",
+    85: "light snow showers", 86: "heavy snow showers", 95: "thunderstorm", 96: "thunderstorm with light hail",
+    99: "thunderstorm with heavy hail",
+}
+UNKNOWN_CONDITIONS = "unknown conditions"
+
+
+def describe_code(code: Any) -> str:
+    try:
+        return WMO_CODES.get(int(code), UNKNOWN_CONDITIONS)
+    except (TypeError, ValueError):
+        return UNKNOWN_CONDITIONS
+
 # Deictic / placeholder phrases that do not name a place at all.
 _VAGUE = re.compile(r"^(?:(?:the |our |my |your |this |current |local )?(?:here|there|site|location|area|place|"
                     r"premises|venue|office|local|nearby|on site|onsite)|(?:right )?here|near me|local area)$", re.I)
+# "the gardens", "our depot": a determiner plus lower-case common nouns (not "The Hague").
+_SITE_PHRASE = re.compile(r"^(?:the|our|my|your|this)(?: [a-z][a-z'-]*){1,3}$")
 
 
 def _norm(s: str) -> str:
@@ -56,7 +80,21 @@ def country_matches(place: dict[str, Any], country: str, country_code: str = "")
 
 
 def is_vague(location: str) -> bool:
-    return not location.strip() or bool(_VAGUE.match(location.strip()))
+    loc = location.strip()
+    return not loc or bool(_VAGUE.match(loc)) or bool(_SITE_PHRASE.match(loc))
+
+
+def names_the_site(location: str, agent_name: str, default: Location) -> bool:
+    """The argument is the organisation/site name (e.g. 'Greenfield' for 'Greenfield Community Gardens')."""
+    name = _norm(split_place(location)[0])
+    if not name:
+        return False
+    site_words = set(_norm(f"{agent_name} {default.site}").split())
+    return set(name.split()) <= site_words
+
+
+class OutOfArea(Exception):
+    """The user explicitly asked about a place other than the agent's default location."""
 
 
 def split_place(location: str) -> tuple[str, str]:
@@ -94,21 +132,32 @@ def _matches_default(place: dict[str, Any], default: Location) -> bool:
             and country_matches(place, default.country, default.country_code))
 
 
-def resolve(location: str, default: Location | None, timeout: float) -> tuple[dict[str, Any], str | None]:
-    """Pick the place to report on. Returns (geocoder result, warning or None)."""
+def resolve(location: str, default: Location | None, timeout: float,
+            agent_name: str = "") -> tuple[dict[str, Any], str | None]:
+    """Pick the place to report on. Returns (geocoder result, fallback warning or None).
+
+    With a default location: vague or site-name arguments use it; an argument that geocodes to the default
+    city is kept; one that geocodes to a *different* real place raises OutOfArea; one the geocoder cannot
+    find at all is treated as a site name (default location, with a logged warning).
+    """
     if default is not None:
         warning = None
-        if not is_vague(location):  # a vague request just uses the default, no warning
+        if not is_vague(location) and not names_the_site(location, agent_name, default):
             name, country = split_place(location)
             same_country = not country or country_matches(
                 {"country": default.country, "country_code": default.country_code}, country)
             code = default.country_code if same_country else ""
             place = geocode(name, country or default.country, code, timeout)
+            if place is None and not country:  # maybe a city abroad: look it up without the default country
+                place = geocode(name, "", "", timeout)
             if place is not None and _matches_default(place, default):
                 return place, None
-            got = place_label(place) if place else "no match"
-            warning = (f"requested location '{location}' resolved to {got}, not the agent's default location "
-                       f"{default.label()}; used the default location instead")
+            if place is not None:
+                log.warning("weather: requested %r resolved to %s, outside the agent's area %s",
+                            location, place_label(place), default.label())
+                raise OutOfArea(place_label(place))
+            warning = (f"requested location '{location}' was not found; used the agent's default location "
+                       f"{default.label()} instead")
             log.warning("weather: %s", warning)
         place = geocode(default.city, default.country, default.country_code, timeout)
         if place is None:
@@ -123,12 +172,21 @@ def resolve(location: str, default: Location | None, timeout: float) -> tuple[di
     return place, None
 
 
+def out_of_area_message(default: Location) -> str:
+    return f"I can only report weather for {default.described()}."
+
+
 def _run(args: dict[str, Any], ctx: ToolContext) -> dict[str, Any]:
     location = str(args.get("location") or "").strip()[:100]
     default = ctx.tool_config.weather.default_location if ctx.tool_config else None
     timeout = ctx.settings.http_timeout
     try:
-        place, warning = resolve(location, default, timeout)
+        try:
+            place, warning = resolve(location, default, timeout, ctx.agent_name)
+        except OutOfArea as exc:
+            assert default is not None
+            return {"out_of_area": True, "requested_location": location, "resolved_to": str(exc),
+                    "available_location": default.label(), "message": out_of_area_message(default)}
         f = requests.get(FORECAST_URL, timeout=timeout, params={
             "latitude": place["latitude"], "longitude": place["longitude"],
             "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
@@ -141,6 +199,7 @@ def _run(args: dict[str, Any], ctx: ToolContext) -> dict[str, Any]:
         "location": place_label(place), "requested_location": location,
         "temperature_c": cur.get("temperature_2m"), "humidity_pct": cur.get("relative_humidity_2m"),
         "wind_kmh": cur.get("wind_speed_10m"), "weather_code": cur.get("weather_code"),
+        "conditions": describe_code(cur.get("weather_code")),
         "observed_at": cur.get("time"),
     }
     if warning:
