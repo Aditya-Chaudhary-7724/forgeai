@@ -2,7 +2,7 @@
 
 One process with no Docker and no open port:
   * secrets come from st.secrets (falling back to the environment) and are copied into os.environ;
-  * hosted defaults: Groq (openai/gpt-oss-20b), fastembed/ONNX embeddings, SQLite in a temp dir,
+  * hosted defaults: Groq (qwen/qwen3.8-27b), fastembed/ONNX embeddings, SQLite in a temp dir,
     forced fast profile, one build at a time;
   * the FastAPI app runs in-process (forgeai.api.inprocess), and the UI talks to it through an ASGI client;
   * the three committed demo agents are registered and their indexes built once per process.

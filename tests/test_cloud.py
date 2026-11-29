@@ -38,14 +38,13 @@ def test_hosted_defaults_fill_only_unset(monkeypatch, tmp_path) -> None:
               "FORGEAI_OPENAI_EXTRA_BODY", "FORGEAI_FORCE_FAST"):
         monkeypatch.delenv(k, raising=False)
     hosted_defaults(tmp_path / "d")
-    assert os.environ["FORGEAI_LLM_BACKEND"] == "openai" and os.environ["FORGEAI_MODEL"] == "openai/gpt-oss-20b"
+    assert os.environ["FORGEAI_LLM_BACKEND"] == "openai" and os.environ["FORGEAI_MODEL"] == "qwen/qwen3.8-27b"
     assert os.environ["FORGEAI_EMBED_BACKEND"] == "fastembed" and os.environ["FORGEAI_FORCE_FAST"] == "1"
-    assert "reasoning_effort" in os.environ["FORGEAI_OPENAI_EXTRA_BODY"]
+    assert "FORGEAI_OPENAI_EXTRA_BODY" not in os.environ  # reasoning_effort is only added for gpt-oss models
     assert len(os.environ["FORGEAI_API_KEY"]) >= 32  # random per boot
-    monkeypatch.setenv("FORGEAI_MODEL", "qwen/qwen3.8-27b")
-    monkeypatch.delenv("FORGEAI_OPENAI_EXTRA_BODY")
+    monkeypatch.setenv("FORGEAI_MODEL", "openai/gpt-oss-20b")
     hosted_defaults(tmp_path / "d")
-    assert "FORGEAI_OPENAI_EXTRA_BODY" not in os.environ  # gpt-oss-only parameter is not forced on other models
+    assert "reasoning_effort" in os.environ["FORGEAI_OPENAI_EXTRA_BODY"]  # still set if gpt-oss is chosen
 
 
 def test_in_process_api_keeps_http_contract() -> None:

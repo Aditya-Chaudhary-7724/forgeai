@@ -19,7 +19,8 @@ from starlette.testclient import TestClient
 from forgeai.config import Settings, get_settings
 
 ENV_PREFIXES = ("FORGEAI_", "GROQ_", "OPENAI_", "DATABASE_URL", "HF_")
-GROQ_DEFAULT_MODEL = "openai/gpt-oss-20b"
+# gpt-oss-20b returned HTTP 400 on the hosted app with this client's requests; llama-3.3-70b is no longer served
+GROQ_DEFAULT_MODEL = "qwen/qwen3.8-27b"
 
 
 def apply_secrets(secrets_map: Mapping[str, Any]) -> list[str]:
